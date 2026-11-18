@@ -20,7 +20,7 @@ content.json:
     "capabilities": ["Corporate Strategy", "Commercial Modelling"],
     "roles": [{"title": "Senior Manager, Strategy", "org": "Acme", "location": "Australia",
                "dates": "2023 – 2025", "intro": "One line on scope.", "bullets": ["…"]}],
-    "early_career": "Analyst, Foo; Engineer, Bar",
+    "early_career": "Analyst, Foo; Engineer, Bar",   # or a list of lines to break it evenly
     "education": ["MBA, Some University", "Bachelor of …"],
     "extra_sections": [{"heading": "Certifications", "bullets": ["…"]}]
   },
@@ -233,7 +233,9 @@ def build_resume(c, out):
             role_block(doc, role, style)
     if rs.get("early_career"):
         section_heading(doc, H["early_career"], style)
-        doc.add_paragraph(rs["early_career"])  # plain, no bold, no years by default
+        ec = rs["early_career"]
+        for line in (ec if isinstance(ec, list) else [ec]):
+            doc.add_paragraph(line)  # plain, no bold, no years by default
     for extra in rs.get("extra_sections", []):
         section_heading(doc, extra["heading"], style)
         if extra.get("text"):

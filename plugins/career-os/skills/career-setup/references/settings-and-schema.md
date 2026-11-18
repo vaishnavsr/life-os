@@ -79,7 +79,9 @@ If the user already has their own life or career structure in Notion (for exampl
   "writing_rules": [
     "Write money in the owner's currency; show converted figures as local currency first with the original in brackets.",
     "Research briefs use full sentences, not bullet fragments.",
-    "Resume maximum 2 pages; cover letter 1 page."
+    "Resume maximum 2 pages; cover letter 1 page.",
+    "No orphan words: a bullet or paragraph must not end with one or two words alone on its last line; tighten the wording instead.",
+    "No generic claims (e.g. 'uses AI tools daily'); cite something specific the owner built or did."
   ],
   "age_bias": {
     "state_total_years": "senior_only",
@@ -97,7 +99,9 @@ If the user already has their own life or career structure in Notion (for exampl
       "resume": {"template": "TEMPLATE-Resume.docx (file name on the Templates page)",
                  "prototypes": {"name": 0, "contact": 1, "heading": 2, "body": 3, "label": 5, "bullet": 6,
                                 "role_title": 13, "role_intro": 14, "spacer": 19},
-                 "keep_contact": true, "name_text": null, "spacer_after_role": true},
+                 "keep_contact": true, "name_text": null, "spacer_after_role": true,
+                 "section_spacer": null, "spacer_before": [],
+                 "capabilities_align": null, "capabilities_nowrap": false},
       "cover_letter": {"template": "TEMPLATE-Cover_Letter.docx",
                        "prototypes": {"date": 0, "subject": 2, "salutation": 4, "body": 6, "closing": 15,
                                       "signature": 17, "blank": 1, "address_table": 0}}

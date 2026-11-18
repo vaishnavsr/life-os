@@ -16,6 +16,7 @@ Search Notion for the page "Career OS – Settings" (legacy title: "Job Search O
 - **Age bias**: if `age_bias.state_total_years` is "senior_only", state total years of experience only when the job title contains one of `age_bias.senior_titles`. Never put years on the early-career line unless `early_career_years` is true.
 - Resume 2 pages maximum; cover letter 1 page.
 - Never invent experience, numbers, employers or credentials. Only use what's in My Experiences or the owner profile.
+- No generic claims such as "uses AI tools daily" or "strong communicator". Name the specific thing the user built or did, taken from My Experiences, or leave the claim out.
 - Never submit an application or contact an employer.
 
 ## Steps
@@ -34,7 +35,7 @@ Search Notion for the page "Career OS – Settings" (legacy title: "Job Search O
    Attach useful public files (annual report PDFs) to ADD. INFO.
 4. **Pick stories.** Query My Experiences and map the job's requirements to the strongest stories. Prefer recent, quantified and relevant ones. Note in the brief which stories you used.
 5. **Draft.** Write the content, then build the files:
-   - **own mode** (`template.mode` = "own", the default when the user supplied a Word file): fetch the Templates page with include_file_urls=true. Download the template .docx files straight away, because the URLs expire in minutes. Write `map.json` from `settings.template.map`, setting each `template` path to the downloaded file. Write the content JSON (same format as build_docs.py) and run `scripts/fill_template.py map.json content.json OUT_DIR`. This keeps the user's fonts, spacing, shading and header/footer exactly.
+   - **own mode** (`template.mode` = "own", the default when the user supplied a Word file): fetch the Templates page with include_file_urls=true. Download the template .docx files straight away, because the URLs expire in minutes. Write `map.json` from `settings.template.map`, setting each `template` path to the downloaded file. Write the content JSON (same format as build_docs.py) and run `scripts/fill_template.py map.json content.json OUT_DIR`. This keeps the user's fonts, spacing, shading and header/footer exactly. Optional map keys handle layout rules: `section_spacer` and `spacer_before` add a blank line before chosen sections, `capabilities_align` centres the capabilities paragraph, and `capabilities_nowrap` keeps each capability on one line. Headings, role titles and intros are always kept with the next paragraph. `early_career` can be a list of lines to break it evenly.
    - **builtin mode** (`template.mode` = "builtin"): write a content JSON and run `scripts/build_docs.py content.json OUT_DIR` (format in the script's docstring), passing `style` from settings (font, accent_hex, page_size) and the owner contact details.
    - **script mode** (legacy): download the template and reference build script from the Templates page, adapt the script's content sections and run it.
    - **Resume content, any mode**:
@@ -51,7 +52,12 @@ Search Notion for the page "Career OS – Settings" (legacy title: "Job Search O
      4. one role-specific angle;
      5. close.
      Sign with the owner's preferred name.
-   - **Check the result.** Convert each DOCX to PDF with LibreOffice, one file per conversion call, because converting two at once can fail silently. Render the pages with pdftoppm and look at every page. Trim until the resume fits 2 pages and the cover letter 1 page. Check the footer page count reads correctly.
+   - **Check the result.** Convert each DOCX to PDF with LibreOffice, one file per conversion call, because converting two at once can fail silently. Render the pages with pdftoppm and look at every page, and fix what you find before attaching:
+     - the resume fits 2 pages and the cover letter 1 page (trim words, never shrink fonts or margins);
+     - no role title, heading or intro line sits alone at the bottom of a page;
+     - **no orphan words**: no bullet, summary, role intro or cover letter paragraph ends with one or two words alone on its last line. Tighten the wording until every last line is reasonably full;
+     - each core capability stays whole on one line, if `capabilities_nowrap` is set;
+     - the footer page count reads correctly.
    - **File names**: `<YEAR>-Resume-<Employer>-<Role>-<Initials>` and `<YEAR>-Cover_Letter-<Employer>-<Role>-<Initials>`, each as .docx and .pdf, with underscores instead of spaces.
 6. **Attach.** For each file, call notion-create-file-upload, then POST the file as multipart field `file` to the returned upload_url with the returned headers (curl). Set APP - CV (resume PDF and DOCX) and APP - CL (cover letter PDF and DOCX), keeping existing ADD. INFO. files. Set STATUS to 01 - DRAFT.
 7. **Deliver.** Notion is the home for the files. If the user is present, also send the PDFs with SendUserFile. If `local_folder.enabled` and the device tools answer, copy the files there too; otherwise skip silently.

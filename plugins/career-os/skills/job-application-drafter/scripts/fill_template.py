@@ -16,7 +16,12 @@ map.json says which paragraph in the user's file is the example of each kind
     "role_title_pattern": "title_bold_org_plain",   # or "all_bold"
     "date_tab_inches": null,         # right tab for dates; null = text width
     "spacer_after_role": true,
-    "uppercase_headings": true
+    "uppercase_headings": true,
+    "section_spacer": null,          # optional prototype key (e.g. "blank") for a blank line before sections
+    "spacer_before": [],             # sections that get it: selected_impact, capabilities, experience,
+                                     #   early_career, education
+    "capabilities_align": null,      # optional "center" to centre the core capabilities paragraph
+    "capabilities_nowrap": false     # keep each capability whole on one line (non-breaking spaces/hyphens)
   },
   "cover_letter": {
     "template": "/path/TEMPLATE-Cover_Letter.docx",
@@ -27,6 +32,8 @@ map.json says which paragraph in the user's file is the example of each kind
   }
 }
 Omitted prototypes fall back to "body" ("label" falls back to "body" in bold).
+Headings, labels, role titles and role intros are always kept with the next paragraph,
+so a title never sits alone at the bottom of a page.
 
 content.json uses the same format as build_docs.py (owner, files, resume, cover_letter).
 """
@@ -37,6 +44,7 @@ from pathlib import Path
 
 import docx
 from docx.enum.text import WD_TAB_ALIGNMENT
+from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.text.paragraph import Paragraph
@@ -170,22 +178,42 @@ def fill_resume(m, c, out):
     rs, owner = c["resume"], c["owner"]
     H = {**HEADINGS, **rs.get("headings", {})}
     up = m.get("uppercase_headings", True)
-    head = lambda t: f.add("heading", [(t.upper() if up else t, True)])
+    spacer_kind = m.get("section_spacer")
+    spacer_before = set(m.get("spacer_before", []))
+
+    def gap(section):
+        if spacer_kind and section in spacer_before and spacer_kind in f.proto:
+            f.add(spacer_kind, [])
+
+    def keep(p):
+        p.paragraph_format.keep_with_next = True
+        return p
+
+    def head(t, section=None):
+        gap(section)
+        return keep(f.add("heading", [(t.upper() if up else t, True)]))
     f.add("name", [(m.get("name_text") or owner["name"].upper(), None)])
     if m.get("keep_contact", True) and "contact" in f.proto:
         f.add("contact", keep_original=True)
     else:
         f.add("contact", [("  |  ".join(x["text"] if isinstance(x, dict) else x for x in owner.get("contact", [])), None)])
     if rs.get("summary"):
-        head(H["summary"]); f.add("body", [(rs["summary"], False)])
+        head(H["summary"], "summary"); f.add("body", [(rs["summary"], False)])
     if rs.get("selected_impact"):
-        f.add("label", [(H["selected_impact"], True)])
+        gap("selected_impact")
+        keep(f.add("label", [(H["selected_impact"], True)]))
         for b in rs["selected_impact"]:
             f.add("bullet", [(b, False)])
     if rs.get("capabilities"):
-        head(H["capabilities"]); f.add("body", [(" | ".join(rs["capabilities"]), False)])
+        head(H["capabilities"], "capabilities")
+        caps = rs["capabilities"]
+        if m.get("capabilities_nowrap"):
+            caps = [c.replace(" ", "\u00a0").replace("-", "\u2011") for c in caps]
+        cp = f.add("body", [(" | ".join(caps), False)])
+        if m.get("capabilities_align") == "center":
+            cp.alignment = WD_ALIGN_PARAGRAPH.CENTER
     if rs.get("roles"):
-        head(H["experience"])
+        head(H["experience"], "experience")
         for role in rs["roles"]:
             org = ", ".join(x for x in [role.get("org"), role.get("location")] if x)
             if m.get("role_title_pattern", "title_bold_org_plain") == "all_bold":
@@ -194,16 +222,20 @@ def fill_resume(m, c, out):
                 texts = [(role["title"] + ("," if org else ""), True), ((" " + org) if org else "", False)]
             if role.get("dates"):
                 texts.append(("\t" + role["dates"], False))
-            p = f.add("role_title", texts)
+            p = keep(f.add("role_title", texts))
             f.ensure_right_tab(p, m.get("date_tab_inches"))
             if role.get("intro"):
-                f.add("role_intro", [(role["intro"], False)])
+                ip = f.add("role_intro", [(role["intro"], False)])
+                if role.get("bullets"):
+                    keep(ip)
             for b in role.get("bullets", []):
                 f.add("bullet", [(b, False)])
             if m.get("spacer_after_role", True) and "spacer" in f.proto:
                 f.add("spacer", [])
     if rs.get("early_career"):
-        head(H["early_career"]); f.add("body", [(rs["early_career"], False)])
+        head(H["early_career"], "early_career")
+        for line in (rs["early_career"] if isinstance(rs["early_career"], list) else [rs["early_career"]]):
+            f.add("body", [(line, False)])
     for extra in rs.get("extra_sections", []):
         head(extra["heading"])
         if extra.get("text"):
@@ -211,7 +243,7 @@ def fill_resume(m, c, out):
         for b in extra.get("bullets", []):
             f.add("bullet", [(b, False)])
     if rs.get("education"):
-        head(H["education"])
+        head(H["education"], "education")
         for b in rs["education"]:
             f.add("bullet", [(b, False)])
     path = Path(out) / (c.get("files", {}).get("resume", "resume") + ".docx")

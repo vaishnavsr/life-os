@@ -8,6 +8,24 @@ To update: in Claude, plugins installed from the `vaishnavsr/life-os` marketplac
 
 ---
 
+## Career OS 0.5.0 (2026-11-18)
+
+### Added
+- **Layout options for your own Word template** in `fill_template.py`, set in the Settings `template.map`:
+  - `section_spacer` and `spacer_before` add a blank line from your template before chosen sections (for example Selected impact, Core capabilities, Work history and Education);
+  - `capabilities_align: "center"` centres the core capabilities paragraph;
+  - `capabilities_nowrap: true` keeps each capability whole on one line, using non-breaking spaces and hyphens.
+- `early_career` can now be a list of lines, so the early career line can be broken evenly over two lines (both template modes).
+
+### Changed
+- Headings, labels, role titles and role intros are always kept with the next paragraph, so a title never sits alone at the bottom of a page.
+- The drafter's final check now looks for **orphan words** (a bullet or paragraph ending with one or two words alone on its last line) and tightens the wording until every last line is reasonably full.
+- The drafter no longer writes generic claims such as "uses AI tools daily"; it names something specific from My Experiences or leaves the claim out.
+- New-user Settings include the orphan-word and no-generic-claims rules by default.
+
+### Upgrade notes
+- Refresh Career OS. Nothing changes until you add the new keys to `template.map.resume` in Settings; existing settings keep working.
+
 ## Career OS 0.4.0 (2026-11-11)
 
 ### Added
