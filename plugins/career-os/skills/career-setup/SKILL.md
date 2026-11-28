@@ -53,6 +53,7 @@ Then collect owner details for the resume header: name, preferred name for signi
   - Draft BACKGROUND, CHALLENGE, ACTIONS and OUTCOME only from what the resume says. Leave anything unsupported blank.
   - Write "Questions for <preferred name>: …" in NOTES listing what's missing (value, team size, their personal part, outcome, the people side).
   - Convert currencies to theirs and note the original in NOTES.
+  - Note that each number came from the resume, so later runs know its source.
 - Tell the user how many stories you found and how many questions are waiting. Never invent numbers.
 
 ## Stage 4: Their resume template (their look, not ours)

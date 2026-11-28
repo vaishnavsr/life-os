@@ -21,7 +21,12 @@ Search Notion for the page "Career OS – Settings" (legacy title: "Job Search O
 
 ## Steps
 1. **Find work.** Query the Pipeline for STATUS = 00 - INBOX unless the user named a job. List them in one line and start. If the user is present and more than 5 are waiting, ask whether to do them all.
-2. **Capture the ad.** Prefer job text pasted in the page body. Otherwise fetch the URL with WebFetch. Logged-in sites such as LinkedIn need the browser tools; use them only if available. If you can't get the ad, leave the job in 00 - INBOX, write "Job description needed: paste it into the page" in NOTES, and move on. Fill EMPLOYER, URL, JOB DESC., RESPONSIBILITIES, REQS. and APP. DUE.
+2. **Capture the ad.** Prefer job text pasted in the page body or NOTES. Otherwise fetch the URL with WebFetch, following these rules:
+   - **Sites that block automated fetching**: SEEK always blocks it, and LinkedIn and Indeed need a signed-in browser. For these, use the browser tools if they're available. Otherwise don't fetch at all; go straight to "Job description needed".
+   - **No daily retries.** If NOTES already say "Job description needed", don't fetch again unless the URL has changed or text has since been pasted. Leave the job in 00 - INBOX and list it in the report.
+   - **"Filled" or "expired" pages are a flag, not a verdict.** Careers sites often show a "this job has been filled" page to automated visitors while the ad is still live. If the user pasted the ad text, carry on drafting and write in NOTES: "Careers page showed 'filled' when fetched automatically; check it is still open before applying". If there's no pasted text, leave the job in 00 - INBOX with the same note and ask for the text.
+   - If you can't get the ad, leave the job in 00 - INBOX, write "Job description needed: paste it into the page" in NOTES, and move on.
+   Fill EMPLOYER, URL, JOB DESC., RESPONSIBILITIES, REQS. and APP. DUE. If a date in the ad isn't labelled, treat it as the closing date and say so in NOTES. Also note whether the ad asks for a response to **selection criteria** (see the cover letter section in step 5).
 3. **Research.** See `references/research-sources.md`. In short:
    - the company's latest annual report, results or investor presentation, or website and news for private firms;
    - the industry regulators and bodies for the user's country;
@@ -34,6 +39,9 @@ Search Notion for the page "Career OS – Settings" (legacy title: "Job Search O
    - the three strongest angles for this user.
    Attach useful public files (annual report PDFs) to ADD. INFO.
 4. **Pick stories.** Query My Experiences and map the job's requirements to the strongest stories. Prefer recent, quantified and relevant ones. Note in the brief which stories you used.
+   - Skip retired entries, whose NOTES say "Merged into" or "Superseded by".
+   - Never use a figure that NOTES flag as "Do not use yet".
+   - Write forecast benefits as forecasts ("a forecast benefit of about A$5.6M"), never as results delivered.
 5. **Draft.** Write the content, then build the files:
    - **own mode** (`template.mode` = "own", the default when the user supplied a Word file): fetch the Templates page with include_file_urls=true. Download the template .docx files straight away, because the URLs expire in minutes. Write `map.json` from `settings.template.map`, setting each `template` path to the downloaded file. Write the content JSON (same format as build_docs.py) and run `scripts/fill_template.py map.json content.json OUT_DIR`. This keeps the user's fonts, spacing, shading and header/footer exactly. Optional map keys handle layout rules: `section_spacer` and `spacer_before` add a blank line before chosen sections, `capabilities_align` centres the capabilities paragraph, and `capabilities_nowrap` keeps each capability on one line. Headings, role titles and intros are always kept with the next paragraph. `early_career` can be a list of lines to break it evenly.
    - **builtin mode** (`template.mode` = "builtin"): write a content JSON and run `scripts/build_docs.py content.json OUT_DIR` (format in the script's docstring), passing `style` from settings (font, accent_hex, page_size) and the owner contact details.
@@ -52,6 +60,11 @@ Search Notion for the page "Career OS – Settings" (legacy title: "Job Search O
      4. one role-specific angle;
      5. close.
      Sign with the owner's preferred name.
+   - **Selection criteria variant.** Public-sector and some university and not-for-profit ads ask applicants to "address the key selection criteria" (or "selection criteria", "capability framework" or "the criteria in the position description"). Look in the ad and any position description in ADD. INFO. When criteria are required:
+     - **The ad's instructions come first.** If it sets a format or length, e.g. "a two-page statement" or "no more than 300 words per criterion", follow it exactly, even where that overrides the 1-page cover letter rule.
+     - **If it gives none:** keep the cover letter to 1 page, with a short opening paragraph, then one bold criterion heading per criterion, each followed by 2–4 sentences of evidence (situation, what the user did, result with a number), then a one-line close. If there are more than about five criteria, or they won't fit on one page, write a short standard cover letter and a separate "Response to Key Selection Criteria" document. Name it `<YEAR>-KSC-<Employer>-<Role>-<Initials>` and attach it to APP - OTHER as .docx and .pdf.
+     - Use the criteria's own wording in the headings, and map each criterion to a different story where you can. In the content JSON, write a criterion paragraph as `{"lead": "<criterion>.", "text": "<evidence>"}`; both builders print the lead in bold at the start of the paragraph.
+     - Say in the report which format you used and why.
    - **Check the result.** Convert each DOCX to PDF with LibreOffice, one file per conversion call, because converting two at once can fail silently. Render the pages with pdftoppm and look at every page, and fix what you find before attaching:
      - the resume fits 2 pages and the cover letter 1 page (trim words, never shrink fonts or margins);
      - no role title, heading or intro line sits alone at the bottom of a page;
@@ -64,7 +77,8 @@ Search Notion for the page "Career OS – Settings" (legacy title: "Job Search O
 8. **Report** in a few full sentences:
    - what was drafted;
    - anything to check (titles, assumptions, currency conversions);
-   - jobs waiting on a pasted description or library research.
+   - jobs waiting on a pasted description or library research;
+   - any job whose careers page looked "filled" or whose closing date is near or has passed.
 
 ## Unattended runs
 Do steps 1–6 with whatever is reachable, without asking questions. Then send the step 8 summary with SendUserMessage.

@@ -8,6 +8,27 @@ To update: in Claude, plugins installed from the `vaishnavsr/life-os` marketplac
 
 ---
 
+## Career OS 0.6.0 (2026-11-28)
+
+### Added
+- **Evidence rules for numbers** in `story-interviewer`. Each figure records where it came from (a session, a named document, a resume). Forecast benefits stay out of VALUE fields and are labelled as forecasts. A "Do not use yet" flag holds back figures the user hasn't confirmed, and currency conversions record the rate and its year. `job-application-drafter` and `interview-prep` respect these rules.
+- **Merging and splitting stories.** Merged entries are marked "Merged into #N" and split ones "Split from #N". Retired entries are skipped by every skill and never deleted without the user's okay.
+- **Selection criteria applications.** The drafter detects ads that ask applicants to address key selection criteria. It follows the ad's format when one is given. Otherwise it writes a 1-page letter with a bold heading for each criterion, or a separate KSC response (attached to APP - OTHER) when there are many criteria. Both builders accept a cover letter paragraph written as `{"lead": "…", "text": "…"}`, which prints the lead in bold at the start of the paragraph.
+- **Closing-date check.** Every email run lists Inbox and Draft jobs whose closing date has passed or falls within 3 days, and only suggests a status.
+- `schedule.weekly_review_day` in Settings (default Friday) for the stale-application check.
+
+### Changed
+- **Background tidy only touches stories that changed.** Each edit adds a timed run log line to NOTES, and the tidy skips entries not edited since. Previously, every tidied entry kept "Questions for" in NOTES, so it stayed a draft and was re-read on every run.
+- **Stubs** (entries with only a title, employer and year) get a single "Stub: needs a live interview" line rather than a long question list. The run summary suggests the two or three stubs or drafts most worth a live session, based on the user's targets and open Pipeline roles.
+- **No daily retries for blocked job sites.** SEEK (and LinkedIn or Indeed without a signed-in browser) go straight to "Job description needed". Jobs already marked that way aren't fetched again until text is pasted or the URL changes. A "position filled" page seen by an automated fetch is now a flag, not a verdict.
+- **Shorter Pipeline NOTES.** The email tracker writes a line only when there's a new email or a change, never a "No status change" line on a quiet day. Long histories move word for word to a "Status history" section in the page body, under a one-line "Current:" summary.
+- The email window is 4 days on Mondays (3 on other days), so weekday-only schedules cover the weekend.
+- Status mapping covers reference and background checks (Referoo, Xref and similar) and informal stages such as a "coffee catch-up" or "meet the team".
+
+### Upgrade notes
+- Refresh Career OS. Existing settings keep working; `weekly_review_day` defaults to Friday if absent.
+- Existing tidied stories are re-checked once, because older NOTES lines carry a date but no time. After that, unchanged entries are skipped.
+
 ## Career OS 0.5.0 (2026-11-18)
 
 ### Added

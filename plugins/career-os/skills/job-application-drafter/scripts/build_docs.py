@@ -29,7 +29,7 @@ content.json:
     "recipient": ["Hiring Manager", "Acme", "1 Example St", "Melbourne VIC 3000"],
     "subject": "Application for Strategy Manager",
     "salutation": "Dear Hiring Manager,",
-    "paragraphs": ["…", "…"],
+    "paragraphs": ["…", {"lead": "Criterion name.", "text": "Evidence…"}, "…"],   # dict = bold lead-in
     "closing": "Warm regards,",
     "signature": "Jane"
   }
@@ -266,7 +266,13 @@ def build_cover_letter(c, out):
     sal = doc.add_paragraph(cl.get("salutation", "Dear Hiring Manager,"))
     sal.paragraph_format.space_before = Pt(8)
     for para in cl.get("paragraphs", []):
-        p = doc.add_paragraph(para)
+        if isinstance(para, dict):
+            # Selection-criteria style: bold lead-in, then the evidence, in one paragraph.
+            p = doc.add_paragraph()
+            p.add_run(para.get("lead", "").rstrip() + " ").bold = True
+            p.add_run(para.get("text", ""))
+        else:
+            p = doc.add_paragraph(para)
         p.paragraph_format.space_after = Pt(8)
     clos = doc.add_paragraph(cl.get("closing", "Kind regards,"))
     clos.paragraph_format.space_before = Pt(4)

@@ -131,6 +131,7 @@ If the user already has their own life or career structure in Notion (for exampl
   },
   "schedule": {
     "default": "weekdays only, once a day at 07:37 (email check, then drafting, then story tidy); no weekend runs",
+    "weekly_review_day": "Friday",
     "tasks": [{"name": "Career OS daily run", "id": "trig_…", "cron": "CRON_TZ=<timezone> 37 7 * * 1-5"}]
   }
 }
@@ -164,7 +165,7 @@ Title property: **MY ROLE**. Property names are in capitals so they match across
 | DIRECT REPORTS (#) | number | Roles that reported directly to you |
 | LATERAL RELATIONS (#) | number | Distinct people you had to work with to achieve the outcome |
 | REPORTING TO (#) | number | Number of leaders you reported to |
-| NOTES | text | Currency caveats, "Questions for <name>: …", source resume |
+| NOTES | text | Currency caveats, sources of numbers, "Questions for <name>: …", "Do not use yet: …", "Stub: needs a live interview", "Merged into #N" / "Split from #N", and dated run log lines such as `[2026-11-28 07:41Z background tidy]` |
 
 ## Job Pipeline database
 
