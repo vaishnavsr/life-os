@@ -281,7 +281,11 @@ def fill_cover_letter(m, c, out):
     for para in cl.get("paragraphs", []):
         if "blank" in f.proto:
             f.add("blank", [])
-        f.add("body", [(para, None)])
+        if isinstance(para, dict):
+            # Selection-criteria style: bold lead-in, then the evidence, in one paragraph.
+            f.add("body", [(para.get("lead", "").rstrip() + " ", True), (para.get("text", ""), False)])
+        else:
+            f.add("body", [(para, None)])
     if "blank" in f.proto:
         f.add("blank", [])
     f.add("closing", [(cl.get("closing", "Kind regards,"), None)])

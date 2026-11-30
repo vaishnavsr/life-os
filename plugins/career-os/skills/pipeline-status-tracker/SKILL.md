@@ -20,8 +20,8 @@ If no email tools are connected, say so in one line and stop.
 - Ignore job alerts, newsletters and marketing ("jobs you may like"). They never create entries.
 
 ## Steps
-1. **Load the Pipeline.** Get every row's ROLE, EMPLOYER, STATUS and NOTES.
-2. **Search email.** Use the last 3 days by default; the overlap is deliberate. On request, use the period the user names. Run several focused searches:
+1. **Load the Pipeline.** Get every row's ROLE, EMPLOYER, STATUS, APP. DUE and NOTES.
+2. **Search email.** Use the last 3 days by default, or the last 4 days on a Monday so a weekday-only schedule covers the weekend; the overlap is deliberate. On request, use the period the user names. Run several focused searches:
    - confirmations: "thank you for applying", "application received", "we have received your application";
    - interviews: interview, "phone screen", "next stage", assessment, "case study", presentation, "final round", panel, invitation;
    - outcomes: unfortunately, "not progressing", "other candidates", unsuccessful, "position has been filled", offer, "reference check";
@@ -37,13 +37,15 @@ If no email tools are connected, say so in one line and stop.
    | Hiring-manager, behavioural or fit interview | 04 |
    | Case study, assessment, presentation or work sample | 05 |
    | Final round, executive or panel | 06 |
-   | Offer, salary discussion or references | 07 |
+   | Offer, salary discussion, reference checks or background checks (police, right to work, ID; often sent by Referoo, Xref or similar on the employer's behalf) | 07 |
    | Rejection at any stage | 09 |
    | The user's own email withdrawing | 10 |
 
    - Move forward only through 02 to 07; never backwards. Rejection and withdrawal can apply from any open status.
+   - **Informal stages** ("coffee catch-up", "meet the team", "informal chat", "conversation with"): before any formal interview, a chat with a recruiter or HR is 03 and one with the hiring manager is 04. After a formal round, move forward only if the email says it's the next or final stage. Otherwise leave the status, log the meeting and flag "may be a further stage".
    - If an email is ambiguous, leave the status and flag it.
    - For each change, append to NOTES: `[YYYY-MM-DD] STATUS 02 → 03 from email "<subject>" (<sender>).` Check NOTES for the same subject first, so re-runs don't duplicate work.
+   - **Keep NOTES short.** Write a NOTES line only when there's a new relevant email, a status change or a calendar change. Never write a "No status change" line on a day with no new email for that job. When NOTES grow past about 1,500 characters, move the older dated lines word for word to a "Status history" section in the page body. Leave the user's own text at the top of NOTES, then a one-line "Current:" summary (stage, next step, waiting on whom), then the latest few dated lines.
 5. **Create missing entries.** When a confirmation or interview email refers to a job with no row, create one with:
    - ROLE as "<Employer>, <Role>", plus EMPLOYER;
    - the URL, if the email has one;
@@ -61,10 +63,13 @@ If no email tools are connected, say so in one line and stop.
    - **No confirmed time yet** (e.g. a scheduling link or "please share your availability"): don't create anything; flag it in the summary so the user can book it.
    - **"off"**: summary only.
    - Note each event you create or change in the job's NOTES.
-7. **Stale check.** Weekly, or when asked, list rows at 02 for more than 45 days with no email activity. Suggest 09 or 12, but only suggest; the user decides.
-8. **Summarise** in full sentences:
+7. **Closing dates.** On every run, list rows at 00 or 01 whose APP. DUE has passed (suggest 12 - EXPIRED, or checking whether the ad is still open), and rows whose APP. DUE falls within the next 3 days ("closing soon"). Only suggest; never change these statuses.
+8. **Stale check.** Run it on `settings.schedule.weekly_review_day` (default Friday, in the owner's timezone), or when asked. List rows at 02 for more than 45 days with no email activity, oldest first with the number of days. Suggest 09 or 12, but only suggest; the user decides. If the scheduled run misses that day, do the check on the next run.
+9. **Summarise** in full sentences:
    - status changes with reasons;
    - new entries;
    - upcoming interviews;
-   - flagged items: ambiguous, couldn't match, reopened, or an offer awaiting the user's decision.
+   - closing dates passed or near;
+   - the stale list, on the weekly review day;
+   - flagged items: ambiguous, couldn't match, reopened, a possible further stage, or an offer awaiting the user's decision.
    If nothing changed, say so in one line. On unattended runs, send the summary with SendUserMessage.
