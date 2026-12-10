@@ -1,0 +1,198 @@
+{
+ "schema": "vdt-outline/1",
+ "title": "EBIT of a private health insurer, per policy",
+ "company": "A private health insurer (worked example)",
+ "country": "AU",
+ "currency": "AUD",
+ "scope": "company",
+ "variant": "commercial",
+ "driving_variable": {
+  "chosen": "Number of policies",
+  "why": "Premium, claims, management overheads and risk equalisation all scale per policy. Volume is a stock and flow (current + acquired - churn - closures), with acquisitions built from a marketing funnel on a countable addressable market.",
+  "rejected": []
+ },
+ "key": {
+  "EBIT": "earnings before interest and tax",
+  "TAM": "total addressable market",
+  "Avg.": "average"
+ },
+ "root": {
+  "label": "EBIT for a private health insurer",
+  "unit": "$",
+  "children": [
+   {
+    "label": "Operational EBIT",
+    "unit": "$",
+    "children": [
+     {
+      "label": "EBIT / policy",
+      "unit": "$",
+      "children": [
+       {
+        "label": "Avg. premium / policy",
+        "unit": "$",
+        "children": [
+         {
+          "label": "Previous avg. premium / policy",
+          "unit": "$",
+          "kind": "metric",
+          "children": []
+         },
+         {
+          "op": "X",
+          "open": true,
+          "close": true,
+          "label": "1 + government-approved premium increase",
+          "unit": "%",
+          "note": "Regulated pricing: the regulator approves the increase each year.",
+          "kind": "metric",
+          "children": []
+         }
+        ],
+        "kind": "metric"
+       },
+       {
+        "op": "-",
+        "label": "Avg. claims / policy",
+        "unit": "$",
+        "kind": "metric",
+        "children": []
+       },
+       {
+        "op": "-",
+        "label": "Avg. management overheads / policy",
+        "unit": "$",
+        "kind": "metric",
+        "children": []
+       },
+       {
+        "op": "+",
+        "label": "Net risk equalisation / policy (+/-)",
+        "unit": "$",
+        "note": "Risk equalisation can be paid or received, so the sign can go either way.",
+        "kind": "metric",
+        "children": []
+       }
+      ],
+      "kind": "metric"
+     },
+     {
+      "op": "X",
+      "label": "No. of policies",
+      "unit": "#",
+      "children": [
+       {
+        "label": "Current no. of policies",
+        "unit": "#",
+        "kind": "metric",
+        "children": []
+       },
+       {
+        "op": "+",
+        "label": "New policies acquired",
+        "unit": "#",
+        "children": [
+         {
+          "label": "Total addressable market (TAM)",
+          "unit": "#",
+          "children": [
+           {
+            "label": "Residents subject to the surcharge",
+            "unit": "#",
+            "children": [
+             {
+              "label": "Population",
+              "unit": "#",
+              "kind": "metric",
+              "children": []
+             },
+             {
+              "op": "X",
+              "label": "Share above the age and income thresholds that trigger the surcharge",
+              "unit": "%",
+              "note": "Thresholds are illustrative; the rule changes.",
+              "kind": "metric",
+              "children": []
+             }
+            ],
+            "kind": "metric"
+           },
+           {
+            "op": "+",
+            "label": "Non-residents",
+            "unit": "#",
+            "children": [
+             {
+              "label": "Current non-residents",
+              "unit": "#",
+              "kind": "metric",
+              "children": []
+             },
+             {
+              "op": "+",
+              "label": "Approved working visas",
+              "unit": "#",
+              "kind": "metric",
+              "children": []
+             }
+            ],
+            "kind": "metric"
+           }
+          ],
+          "kind": "metric"
+         },
+         {
+          "op": "X",
+          "label": "Proportion aware (channel share of voice)",
+          "unit": "%",
+          "kind": "metric",
+          "children": []
+         },
+         {
+          "op": "X",
+          "label": "Proportion interested (click-through)",
+          "unit": "%",
+          "kind": "metric",
+          "children": []
+         },
+         {
+          "op": "X",
+          "label": "Sales conversion",
+          "unit": "%",
+          "kind": "metric",
+          "children": []
+         }
+        ],
+        "kind": "metric"
+       },
+       {
+        "op": "-",
+        "label": "Policy churn",
+        "unit": "#",
+        "kind": "metric",
+        "children": []
+       },
+       {
+        "op": "-",
+        "label": "Policy closures",
+        "unit": "#",
+        "kind": "metric",
+        "children": []
+       }
+      ],
+      "kind": "metric"
+     }
+    ],
+    "kind": "metric"
+   },
+   {
+    "op": "+",
+    "label": "Investment EBIT",
+    "unit": "$",
+    "kind": "stub",
+    "children": []
+   }
+  ],
+  "kind": "metric"
+ }
+}

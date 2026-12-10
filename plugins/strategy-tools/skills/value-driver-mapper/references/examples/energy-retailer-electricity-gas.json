@@ -1,0 +1,644 @@
+{
+ "schema": "vdt-outline/1",
+ "title": "EBIT of an energy retailer: electricity and gas, per NMI",
+ "company": "An energy retailer (worked example)",
+ "country": "AU",
+ "currency": "AUD",
+ "scope": "company",
+ "variant": "commercial",
+ "driving_variable": {
+  "chosen": "Number of NMIs (customer supply points), by segment and fuel",
+  "why": "Supply charges, tariff revenue, energy and network costs, cost to acquire and serve, and bad debt all scale per account. Consumption per NMI drives both revenue and cost of goods sold, so it is shown in both branches.",
+  "rejected": []
+ },
+ "key": {
+  "EBIT": "earnings before interest and tax",
+  "NMI": "National Metering Identifier, the supply point for one meter (the unit of an account)",
+  "p.a.": "per annum",
+  "Avg.": "average",
+  "Rev": "revenue",
+  "COGS": "cost of goods sold",
+  "GM": "gross margin",
+  "OPEX": "operating expenditure",
+  "CTA": "cost to acquire a customer",
+  "CTS": "cost to serve a customer",
+  "B&DDE": "bad and doubtful debt expense",
+  "ACCU": "Australian carbon credit unit",
+  "Resi": "residential",
+  "SME": "small and medium enterprise",
+  "SO": "standing offer",
+  "Disc": "discounted",
+  "Leg.": "legacy (closed) tariffs",
+  "Acq.": "newly acquired",
+  "MWh": "megawatt-hour",
+  "MJ": "megajoule",
+  "kW": "kilowatt (peak demand)",
+  "Ret.": "retention"
+ },
+ "root": {
+  "unit": "$",
+  "label": "EBIT: retail markets",
+  "children": [
+   {
+    "unit": "$",
+    "label": "EBIT: residential electricity",
+    "children": [
+     {
+      "unit": "$",
+      "label": "EBIT / NMI p.a.",
+      "children": [
+       {
+        "unit": "$",
+        "label": "Avg. GM / NMI p.a.",
+        "children": [
+         {
+          "unit": "$",
+          "label": "Avg. Fixed Rev (Supply Charges) / NMI p.a.",
+          "fill": "#cccccc",
+          "children": [],
+          "kind": "metric"
+         },
+         {
+          "unit": "$",
+          "label": "Avg. Fixed COGS (Supply Costs) / NMI p.a.",
+          "op": "-",
+          "fill": "#cccccc",
+          "children": [],
+          "kind": "metric"
+         },
+         {
+          "unit": "$",
+          "label": "Avg. Variable Rev (Std) / NMI p.a.",
+          "op": "+",
+          "children": [
+           {
+            "unit": "$ / MWh",
+            "label": "Avg. Price (Std)",
+            "children": [],
+            "kind": "metric"
+           },
+           {
+            "unit": "MWh / NMI",
+            "label": "Avg. Consumption / NMI p.a.",
+            "op": "X",
+            "key_driver": true,
+            "children": [],
+            "kind": "metric"
+           }
+          ],
+          "kind": "metric"
+         },
+         {
+          "unit": "$",
+          "label": "Avg. Variable COGS (Std) / NMI p.a.",
+          "op": "-",
+          "children": [
+           {
+            "open": true,
+            "unit": "$ / MWh",
+            "label": "Avg. Energy Transfer Price",
+            "children": [],
+            "kind": "metric"
+           },
+           {
+            "unit": "$ / MWh",
+            "label": "Avg. Network Costs Variable",
+            "op": "+",
+            "children": [],
+            "kind": "metric"
+           },
+           {
+            "unit": "$ / MWh",
+            "label": "Avg. Enviro Costs",
+            "op": "+",
+            "children": [],
+            "kind": "metric"
+           },
+           {
+            "unit": "$ / MWh",
+            "label": "Avg. ACCU Costs",
+            "op": "+",
+            "children": [],
+            "kind": "metric"
+           },
+           {
+            "unit": "$ / MWh",
+            "label": "Avg. Market Costs",
+            "op": "+",
+            "children": [
+             {
+              "unit": "$ / MWh",
+              "label": "Avg. Pool Costs",
+              "children": [],
+              "kind": "metric"
+             },
+             {
+              "unit": "$ / MWh",
+              "label": "Avg. Ancillary Costs",
+              "op": "+",
+              "children": [],
+              "kind": "metric"
+             }
+            ],
+            "kind": "metric"
+           },
+           {
+            "close": true,
+            "unit": "$ / MWh",
+            "label": "Avg. Metering Costs",
+            "op": "+",
+            "children": [],
+            "kind": "metric"
+           },
+           {
+            "unit": "MWh / NMI",
+            "label": "Avg. Consumption / NMI p.a.",
+            "op": "X",
+            "key_driver": true,
+            "children": [],
+            "kind": "metric"
+           }
+          ],
+          "kind": "metric"
+         },
+         {
+          "unit": "$",
+          "label": "Avg. Variable Rev (Demand) / NMI p.a.",
+          "op": "+",
+          "fill": "#ffccff",
+          "children": [
+           {
+            "unit": "$ / kW",
+            "label": "Avg. Retail Demand Charge Rate",
+            "fill": "#ffccff",
+            "children": [],
+            "kind": "metric"
+           },
+           {
+            "unit": "kW",
+            "label": "Avg. Peak Demand / NMI p.a.",
+            "op": "X",
+            "key_driver": true,
+            "fill": "#ffccff",
+            "children": [],
+            "kind": "metric"
+           }
+          ],
+          "kind": "metric"
+         },
+         {
+          "unit": "$",
+          "label": "Avg. Variable COGS (Demand) / NMI p.a.",
+          "op": "-",
+          "fill": "#ffccff",
+          "children": [
+           {
+            "unit": "$ / kW",
+            "label": "Avg. Network Demand Charge Rate",
+            "fill": "#ffccff",
+            "children": [],
+            "kind": "metric"
+           },
+           {
+            "unit": "kW",
+            "label": "Avg. Peak Demand / NMI p.a.",
+            "op": "X",
+            "key_driver": true,
+            "fill": "#ffccff",
+            "children": [],
+            "kind": "metric"
+           }
+          ],
+          "kind": "metric"
+         },
+         {
+          "unit": "$",
+          "label": "Avg. Variable Rev (Solar) / NMI p.a.",
+          "op": "+",
+          "fill": "#ffffcc",
+          "children": [
+           {
+            "unit": "$ / MWh",
+            "label": "Avg. Energy Transfer Price",
+            "fill": "#ffffcc",
+            "children": [],
+            "kind": "metric"
+           },
+           {
+            "unit": "MWh p.a.",
+            "label": "Avg. Solar Exported / NMI",
+            "op": "X",
+            "key_driver": true,
+            "fill": "#ffffcc",
+            "children": [],
+            "kind": "metric"
+           }
+          ],
+          "kind": "metric"
+         },
+         {
+          "unit": "$ / NMI",
+          "label": "Avg. Solar COGS p.a.",
+          "op": "-",
+          "fill": "#ffffcc",
+          "children": [
+           {
+            "unit": "$ / MWh",
+            "label": "Avg. Solar FIT",
+            "fill": "#ffffcc",
+            "children": [],
+            "kind": "metric"
+           },
+           {
+            "unit": "MWh p.a.",
+            "label": "Avg. Solar Exported / NMI",
+            "op": "X",
+            "key_driver": true,
+            "fill": "#ffffcc",
+            "children": [],
+            "kind": "metric"
+           }
+          ],
+          "kind": "metric"
+         }
+        ],
+        "kind": "metric"
+       },
+       {
+        "unit": "$",
+        "label": "Avg. OPEX / NMI p.a.",
+        "op": "-",
+        "fill": "#ffcccc",
+        "children": [
+         {
+          "unit": "$",
+          "label": "Avg. CTA / NMI p.a.",
+          "fill": "#ffcccc",
+          "children": [
+           {
+            "unit": "$ / NMI",
+            "label": "Avg. Attributable Acq. Marketing Costs p.a. / NMI, by state",
+            "children": [],
+            "kind": "metric"
+           },
+           {
+            "unit": "$ / NMI",
+            "label": "Avg. Non-Attributable Acq. Marketing Costs p.a. / NMI",
+            "fill": "#ffcccc",
+            "children": [
+             {
+              "kind": "question",
+              "label": "Assume 55% Acq. spend - Is this consistent across all states?",
+              "children": []
+             }
+            ],
+            "op": "+",
+            "kind": "metric"
+           },
+           {
+            "unit": "$ / NMI",
+            "label": "Avg. Channel Costs (incl. Commission) p.a. / NMI",
+            "children": [
+             {
+              "kind": "question",
+              "label": "Does this vary by state significantly?",
+              "children": []
+             },
+             {
+              "kind": "question",
+              "label": "Separate by Segment, Fuel",
+              "children": []
+             }
+            ],
+            "op": "+",
+            "kind": "metric"
+           }
+          ],
+          "kind": "metric"
+         },
+         {
+          "unit": "$",
+          "label": "Avg. CTS / NMI p.a.",
+          "op": "+",
+          "fill": "#ffcccc",
+          "children": [
+           {
+            "unit": "$",
+            "label": "Retailing Cost / NMI p.a.",
+            "fill": "#ffcccc",
+            "children": [],
+            "kind": "metric"
+           },
+           {
+            "unit": "$ / NMI",
+            "label": "Avg. Attributable Ret. Marketing Costs p.a. / NMI, by state",
+            "children": [],
+            "op": "+",
+            "kind": "metric"
+           },
+           {
+            "unit": "$ / NMI",
+            "label": "Avg. Non-Attributable Ret. Marketing Costs p.a. / NMI",
+            "children": [
+             {
+              "kind": "question",
+              "label": "Is 45% consistent across all states?",
+              "children": []
+             }
+            ],
+            "op": "+",
+            "kind": "metric"
+           }
+          ],
+          "kind": "metric"
+         },
+         {
+          "unit": "$",
+          "label": "Avg. B&DDE / NMI p.a.",
+          "op": "+",
+          "fill": "#ffcccc",
+          "children": [],
+          "kind": "metric"
+         }
+        ],
+        "kind": "metric"
+       }
+      ],
+      "kind": "metric"
+     },
+     {
+      "unit": "#",
+      "label": "No. of NMIs",
+      "op": "X",
+      "children": [
+       {
+        "unit": "#",
+        "label": "No. of NMIs - SO",
+        "children": [],
+        "kind": "metric"
+       },
+       {
+        "unit": "#",
+        "label": "No. of NMIs - Disc",
+        "op": "+",
+        "children": [],
+        "kind": "metric"
+       },
+       {
+        "unit": "#",
+        "label": "No. of NMIs - Leg.",
+        "op": "+",
+        "children": [],
+        "kind": "metric"
+       },
+       {
+        "unit": "#",
+        "label": "No. of NMIs - Acq.",
+        "op": "+",
+        "children": [],
+        "kind": "metric"
+       }
+      ],
+      "kind": "metric"
+     }
+    ],
+    "kind": "metric"
+   },
+   {
+    "unit": "$",
+    "label": "EBIT: residential gas",
+    "children": [
+     {
+      "unit": "$",
+      "label": "EBIT / NMI p.a.",
+      "children": [
+       {
+        "unit": "$",
+        "label": "Avg. Fixed Rev (Supply Charges) / NMI p.a.",
+        "fill": "#cccccc",
+        "children": [],
+        "kind": "metric"
+       },
+       {
+        "unit": "$",
+        "label": "Avg. Fixed COGS (Supply Costs) / NMI p.a.",
+        "op": "-",
+        "fill": "#cccccc",
+        "children": [],
+        "kind": "metric"
+       },
+       {
+        "unit": "$",
+        "label": "Avg. Variable Rev (Step 1) / NMI p.a.",
+        "op": "+",
+        "fill": "#ffccff",
+        "children": [
+         {
+          "unit": "$ / MJ",
+          "label": "Avg. Price (Step 1)",
+          "fill": "#ffccff",
+          "children": [],
+          "kind": "metric"
+         },
+         {
+          "unit": "MJ / NMI",
+          "label": "Avg. Consumption (Step 1) / NMI p.a.",
+          "op": "X",
+          "fill": "#ffccff",
+          "children": [],
+          "kind": "metric"
+         }
+        ],
+        "kind": "metric"
+       },
+       {
+        "unit": "$",
+        "label": "Avg. Variable Rev (Step 2) / NMI p.a.",
+        "op": "+",
+        "fill": "#ffccff",
+        "children": [
+         {
+          "unit": "$ / MJ",
+          "label": "Avg. Price (Step 2)",
+          "fill": "#ffccff",
+          "children": [],
+          "kind": "metric"
+         },
+         {
+          "unit": "MJ / NMI",
+          "label": "Avg. Consumption (Step 2) / NMI p.a.",
+          "op": "X",
+          "fill": "#ffccff",
+          "children": [],
+          "kind": "metric"
+         }
+        ],
+        "kind": "metric"
+       },
+       {
+        "unit": "$",
+        "label": "Avg. Variable Rev (Step 3) / NMI p.a.",
+        "op": "+",
+        "fill": "#ffccff",
+        "children": [
+         {
+          "unit": "$ / MJ",
+          "label": "Avg. Price (Step 3)",
+          "fill": "#ffccff",
+          "children": [],
+          "kind": "metric"
+         },
+         {
+          "unit": "MJ / NMI",
+          "label": "Avg. Consumption (Step 3) / NMI p.a.",
+          "op": "X",
+          "fill": "#ffccff",
+          "children": [],
+          "kind": "metric"
+         }
+        ],
+        "kind": "metric"
+       },
+       {
+        "unit": "$",
+        "label": "Avg. Variable COGS / NMI p.a.",
+        "op": "-",
+        "fill": "#ffccff",
+        "children": [
+         {
+          "open": true,
+          "unit": "$ / MJ",
+          "label": "Avg. Energy Transfer Price",
+          "fill": "#ffccff",
+          "children": [],
+          "kind": "metric"
+         },
+         {
+          "unit": "$ / MJ",
+          "label": "Avg. Network Costs Variable",
+          "op": "+",
+          "fill": "#ffccff",
+          "children": [],
+          "kind": "metric"
+         },
+         {
+          "unit": "$ / MJ",
+          "label": "Avg. Enviro Costs",
+          "op": "+",
+          "fill": "#ffccff",
+          "children": [],
+          "kind": "metric"
+         },
+         {
+          "unit": "$ / MJ",
+          "label": "Avg. ACCU Costs",
+          "op": "+",
+          "fill": "#ffccff",
+          "children": [],
+          "kind": "metric"
+         },
+         {
+          "unit": "$ / MJ",
+          "label": "Avg. Market Costs",
+          "op": "+",
+          "fill": "#ffccff",
+          "children": [
+           {
+            "unit": "$ / MJ",
+            "label": "Avg. Pool Costs",
+            "fill": "#ffccff",
+            "children": [],
+            "kind": "metric"
+           },
+           {
+            "unit": "$ / MJ",
+            "label": "Avg. Ancillary Costs",
+            "op": "+",
+            "fill": "#ffccff",
+            "children": [],
+            "kind": "metric"
+           }
+          ],
+          "kind": "metric"
+         },
+         {
+          "close": true,
+          "unit": "$ / MJ",
+          "label": "Avg. Metering Costs",
+          "op": "+",
+          "fill": "#ffccff",
+          "children": [],
+          "kind": "metric"
+         },
+         {
+          "unit": "MJ / NMI",
+          "label": "Avg. Consumption / NMI p.a.",
+          "op": "X",
+          "key_driver": true,
+          "fill": "#ffccff",
+          "children": [],
+          "kind": "metric"
+         }
+        ],
+        "kind": "metric"
+       }
+      ],
+      "kind": "metric"
+     },
+     {
+      "unit": "#",
+      "label": "No. of NMIs",
+      "op": "X",
+      "children": [
+       {
+        "unit": "#",
+        "label": "No. of NMIs - SO",
+        "children": [],
+        "kind": "metric"
+       },
+       {
+        "unit": "#",
+        "label": "No. of NMIs - Disc",
+        "op": "+",
+        "children": [],
+        "kind": "metric"
+       },
+       {
+        "unit": "#",
+        "label": "No. of NMIs - Leg.",
+        "op": "+",
+        "children": [],
+        "kind": "metric"
+       },
+       {
+        "unit": "#",
+        "label": "No. of NMIs - Acq.",
+        "op": "+",
+        "children": [],
+        "kind": "metric"
+       }
+      ],
+      "kind": "metric"
+     }
+    ],
+    "op": "+",
+    "kind": "metric"
+   },
+   {
+    "kind": "stub",
+    "unit": "$",
+    "label": "EBIT: sME electricity",
+    "children": [],
+    "op": "+"
+   },
+   {
+    "kind": "stub",
+    "unit": "$",
+    "label": "EBIT: sME gas",
+    "children": [],
+    "op": "+"
+   }
+  ],
+  "kind": "metric"
+ }
+}

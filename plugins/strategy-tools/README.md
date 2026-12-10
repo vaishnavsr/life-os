@@ -1,0 +1,32 @@
+# Strategy Tools
+
+Part of [Life OS](../../README.md). Strategy Tools doesn't need Notion or Gmail; install it on its own.
+
+## Value Driver Mapper
+Ask how a business makes money and get a clear picture.
+
+> "How does Origin Energy make money?"
+> "Map the value drivers for a UK electricity network."
+> "Driver tree for the cost to serve at a dental group."
+
+You get:
+1. **A visual schematic** of the company's value driver tree, drawn in a consistent house style: root (profit) on the left, each segment as profit per unit X number of units, the biggest drivers highlighted, improvement levers and open questions in a separate colour.
+2. **A half-page summary**, "how the company makes money": the driving variable and why it was chosen, the biggest drivers, how it compares with its own history and with peers, and what is happening now.
+3. **A structured outline** (JSON) other tools can build on, and optionally an editable Freeplane map.
+
+It is built for people getting up to speed on an unfamiliar business, such as a candidate preparing for an interview outside their own industry. It works for any industry and country, uses the company's own terms and the metrics its local regulators publish, and never invents numbers: every figure has a source, a year and a status (reported, derived or estimated).
+
+Every tree is built from first principles and a set of rules (`references/vdt-rules.md`), not copied from the web. Five anonymised worked examples show what a good tree looks like.
+
+### Install
+```
+/plugin marketplace add vaishnavsr/life-os
+/plugin install strategy-tools@life-os
+```
+
+### Requirements
+- Web access for research (annual reports, regulator data).
+- To make PNG and PDF pictures: Chrome or Chromium on the machine that runs the scripts (the SVG is always made). Python 3 only; nothing to install.
+
+### Career OS
+Career OS can use the tree to work out how a role links to a company's economics. A future Career OS version is planned to call this plugin when it is installed, and to fall back to its own company research when it is not.

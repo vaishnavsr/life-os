@@ -8,6 +8,20 @@ To update: in Claude, plugins installed from the `vaishnavsr/life-os` marketplac
 
 ---
 
+## Strategy Tools 0.1.0 (2026-12-10)
+
+New plugin, installed separately: `/plugin install strategy-tools@life-os`. It doesn't need Notion or Gmail.
+
+### Added
+- **Value Driver Mapper**: maps the value driver tree for any company in any industry and country, built from first principles and ten rules rather than copied from the web. Gives a visual schematic (SVG, PNG, PDF), a half-page "how the company makes money" summary and a JSON outline. Supports company-wide and focused trees, a funding variant for not-for-profits and government, a self-check, and benchmarking against the company's own history and its peers.
+- Optional Freeplane export, with live formulas on request.
+- Five anonymised worked examples showing what a good tree looks like.
+
+### Upgrade notes
+- Nothing to do for Career OS. A later Career OS version will use Strategy Tools when it is installed.
+
+---
+
 ## Career OS 0.7.0 (2026-12-10)
 
 ### Added

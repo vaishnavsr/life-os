@@ -11,16 +11,18 @@ Claude plugins that run parts of your life on Notion and email. There's one plug
 | Plugin | Life area | What it does | Status |
 |---|---|---|---|
 | [**career-os**](plugins/career-os) | Contributions: career, voluntary work, creations | Experience library from old resumes and story interviews; a researched resume and cover letter for every job you save; an application pipeline that updates itself from your inbox; interview prep and debriefs | Available (v0.7.0) |
+| [**strategy-tools**](plugins/strategy-tools) | Contributions: strategy and company research | Value Driver Mapper: a clear picture of how any company makes money, with the biggest drivers per unit, benchmarked against its own history and its peers; works for any industry and country | Available (v0.1.0) |
 
 More areas (health, home, relationships, learning, wealth, legacy) may follow.
 
 ## Install
 1. In Claude, open **Settings → Connectors** and connect **Notion** and **Gmail**.
-2. In Claude's plugin settings, add the marketplace `vaishnavsr/life-os`, then install the plugins you want (start with **career-os**). In Claude Code, run:
+2. In Claude's plugin settings, add the marketplace `vaishnavsr/life-os`, then install the plugins you want (start with **career-os**, or **strategy-tools** if you only want to map how companies make money). In Claude Code, run:
 
    ```
    /plugin marketplace add vaishnavsr/life-os
    /plugin install career-os@life-os
+   /plugin install strategy-tools@life-os
    ```
 3. Start a new chat and say **"set me up"**.
 

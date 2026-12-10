@@ -1,0 +1,568 @@
+{
+ "schema": "vdt-outline/1",
+ "title": "EBIT of a signage printer, per square metre printed",
+ "company": "A signage printer (worked example)",
+ "country": "AU",
+ "currency": "AUD",
+ "scope": "company",
+ "variant": "commercial",
+ "driving_variable": {
+  "chosen": "Square metres printed",
+  "why": "Price, production cost, transport and install cost all scale with area, and the market itself can be counted in square metres from vehicles or outdoor surfaces, print area and print lifecycle.",
+  "rejected": []
+ },
+ "key": {
+  "EBIT": "earnings before interest and tax",
+  "Avg.": "average",
+  "Eqpt.": "equipment",
+  "SoV": "share of voice (awareness)",
+  "VSM": "value stream mapping",
+  "Freq.": "frequency",
+  "PF": "power factor",
+  "Conv.": "conversion",
+  "m²": "square metres",
+  "yrs": "years"
+ },
+ "root": {
+  "unit": "$",
+  "label": "As-is EBIT: group",
+  "children": [
+   {
+    "unit": "$",
+    "label": "EBIT: fleet printing",
+    "children": [
+     {
+      "unit": "$",
+      "label": "EBIT / m²",
+      "children": [
+       {
+        "unit": "$",
+        "label": "Price / m²",
+        "children": [
+         {
+          "kind": "lever",
+          "label": "Differentiate to increase price",
+          "children": []
+         }
+        ],
+        "kind": "metric"
+       },
+       {
+        "unit": "$",
+        "label": "Total cost / m²",
+        "op": "-",
+        "children": [
+         {
+          "unit": "$",
+          "label": "Variable cost / m²",
+          "children": [
+           {
+            "unit": "$",
+            "label": "Avg. Design Cost / m²",
+            "children": [],
+            "kind": "metric"
+           },
+           {
+            "unit": "$",
+            "label": "Avg. Canvas Cost / m²",
+            "op": "+",
+            "children": [
+             {
+              "kind": "lever",
+              "label": "Improve sourcing (sister company's role)",
+              "children": []
+             }
+            ],
+            "kind": "metric"
+           },
+           {
+            "unit": "$",
+            "label": "Avg. Labour Cost / m²",
+            "op": "+",
+            "children": [
+             {
+              "kind": "lever",
+              "label": "Optimise VSM by production stages to decrease ($ / m²) by improving labour efficiency",
+              "children": []
+             }
+            ],
+            "kind": "metric"
+           },
+           {
+            "unit": "$",
+            "label": "Avg. Ink Cost / m²",
+            "op": "+",
+            "children": [
+             {
+              "kind": "lever",
+              "label": "Improve sourcing (sister company's role)",
+              "children": []
+             }
+            ],
+            "kind": "metric"
+           },
+           {
+            "unit": "$",
+            "label": "Avg. Energy Cost / m²",
+            "op": "+",
+            "children": [
+             {
+              "kind": "lever",
+              "label": "Improve Procurement with Energy Retailers",
+              "children": []
+             }
+            ],
+            "kind": "metric"
+           },
+           {
+            "unit": "$",
+            "label": "Eqpt. Maintenance / m²",
+            "op": "+",
+            "children": [
+             {
+              "kind": "lever",
+              "label": "Optimise maintenance cycles",
+              "children": []
+             }
+            ],
+            "kind": "metric"
+           },
+           {
+            "unit": "$",
+            "label": "Other Manufacturing Costs / m²",
+            "op": "+",
+            "children": [],
+            "kind": "metric"
+           },
+           {
+            "unit": "$",
+            "label": "Disposal costs / m²",
+            "op": "+",
+            "children": [],
+            "kind": "metric"
+           }
+          ],
+          "kind": "metric"
+         },
+         {
+          "unit": "$",
+          "label": "Fixed costs / m²",
+          "op": "+",
+          "children": [
+           {
+            "unit": "$",
+            "label": "Rent / m²",
+            "children": [],
+            "kind": "metric"
+           },
+           {
+            "unit": "$",
+            "label": "Office Staffing / m²",
+            "op": "+",
+            "children": [
+             {
+              "kind": "lever",
+              "label": "Optimise VSM by admin tasks ($ / m²)",
+              "children": []
+             }
+            ],
+            "kind": "metric"
+           },
+           {
+            "unit": "$",
+            "label": "Overheads / m²",
+            "op": "+",
+            "children": [],
+            "kind": "metric"
+           }
+          ],
+          "kind": "metric"
+         }
+        ],
+        "kind": "metric"
+       }
+      ],
+      "kind": "metric"
+     },
+     {
+      "unit": "m²",
+      "label": "Total fleet area printed",
+      "op": "X",
+      "children": [
+       {
+        "unit": "m² p.a.",
+        "label": "Fleet Print Market Size",
+        "children": [
+         {
+          "unit": "m²",
+          "label": "Avg. Fleet Vehicle Print Area",
+          "children": [],
+          "kind": "metric"
+         },
+         {
+          "open": true,
+          "unit": "#",
+          "label": "No. of fleet vehicles in target markets",
+          "op": "X",
+          "children": [],
+          "kind": "metric"
+         },
+         {
+          "close": true,
+          "unit": "%",
+          "label": "Fleet print penetration in target markets",
+          "op": "X",
+          "children": [
+           {
+            "kind": "lever",
+            "label": "Increase outreach to potential customers by offering ready advertising partnerships",
+            "children": []
+           }
+          ],
+          "kind": "metric"
+         },
+         {
+          "unit": "yrs",
+          "label": "/ Avg. Print Lifecycle",
+          "children": [
+           {
+            "kind": "prop_to",
+            "label": "prop. to. Print Freq.",
+            "unit": "# / yr",
+            "children": []
+           },
+           {
+            "kind": "prop_to",
+            "label": "prop. to. Print Lifespan",
+            "unit": "yrs",
+            "children": []
+           }
+          ],
+          "op": "+",
+          "kind": "metric"
+         }
+        ],
+        "kind": "metric"
+       },
+       {
+        "unit": "%",
+        "label": "Market share capture",
+        "op": "X",
+        "children": [
+         {
+          "unit": "%",
+          "label": "SoV",
+          "children": [],
+          "kind": "metric"
+         },
+         {
+          "unit": "%",
+          "label": "Sales Conv. Ratio",
+          "op": "X",
+          "children": [],
+          "kind": "metric"
+         }
+        ],
+        "kind": "metric"
+       }
+      ],
+      "kind": "metric"
+     }
+    ],
+    "kind": "metric"
+   },
+   {
+    "unit": "$",
+    "label": "EBIT: commercial printing",
+    "children": [
+     {
+      "unit": "$",
+      "label": "EBIT / m²",
+      "children": [
+       {
+        "unit": "$",
+        "label": "Price / m²",
+        "children": [],
+        "kind": "metric"
+       },
+       {
+        "unit": "$",
+        "label": "Total cost / m²",
+        "op": "-",
+        "children": [
+         {
+          "unit": "$",
+          "label": "Variable cost / m²",
+          "children": [
+           {
+            "unit": "$",
+            "label": "Avg. Production Cost / m²",
+            "children": [
+             {
+              "unit": "$",
+              "label": "Avg. Design Cost / m²",
+              "children": [],
+              "kind": "metric"
+             },
+             {
+              "unit": "$",
+              "label": "Avg. Board Cost / m²",
+              "op": "+",
+              "children": [
+               {
+                "kind": "lever",
+                "label": "Improve sourcing (sister company's role)",
+                "children": []
+               }
+              ],
+              "kind": "metric"
+             },
+             {
+              "unit": "$",
+              "label": "Avg. Ink Cost / m²",
+              "op": "+",
+              "children": [
+               {
+                "kind": "lever",
+                "label": "Improve sourcing (sister company's role)",
+                "children": []
+               }
+              ],
+              "kind": "metric"
+             },
+             {
+              "unit": "$",
+              "label": "Avg. Labour Cost / m²",
+              "op": "+",
+              "children": [
+               {
+                "kind": "lever",
+                "label": "VSM by production stages to raise install efficiency and decrease ($ / m²)",
+                "children": []
+               }
+              ],
+              "kind": "metric"
+             },
+             {
+              "unit": "$",
+              "label": "Avg. Energy Cost / m²",
+              "op": "+",
+              "children": [
+               {
+                "kind": "lever",
+                "label": "Improve Procurement with Energy Retailers",
+                "children": []
+               },
+               {
+                "kind": "lever",
+                "label": "Investigate Panels, Batteries & PF Correction",
+                "children": []
+               }
+              ],
+              "kind": "metric"
+             },
+             {
+              "unit": "$",
+              "label": "Eqpt. Maintenance / m²",
+              "op": "+",
+              "children": [
+               {
+                "kind": "lever",
+                "label": "Optimise maintenance cycles",
+                "children": []
+               }
+              ],
+              "kind": "metric"
+             },
+             {
+              "unit": "$",
+              "label": "Other Manufacturing Costs / m²",
+              "op": "+",
+              "children": [],
+              "kind": "metric"
+             }
+            ],
+            "kind": "metric"
+           },
+           {
+            "unit": "$",
+            "label": "Avg. Transport Cost / m²",
+            "op": "+",
+            "children": [
+             {
+              "kind": "lever",
+              "label": "Increase transport efficiency by improving finished product portability, hence reducing transport costs, but increasing install duration.",
+              "children": []
+             }
+            ],
+            "kind": "metric"
+           },
+           {
+            "unit": "$",
+            "label": "Avg. Install Cost / m²",
+            "op": "+",
+            "children": [
+             {
+              "unit": "hrs",
+              "label": "Avg. Install Duration / m²",
+              "children": [
+               {
+                "kind": "lever",
+                "label": "VSM to increase install efficiency and reduce avg. install duration",
+                "children": []
+               }
+              ],
+              "kind": "metric"
+             },
+             {
+              "unit": "$ / hr",
+              "label": "Avg. Installer Wage",
+              "op": "X",
+              "children": [],
+              "kind": "metric"
+             }
+            ],
+            "kind": "metric"
+           }
+          ],
+          "kind": "metric"
+         },
+         {
+          "unit": "$",
+          "label": "Fixed costs / m²",
+          "op": "+",
+          "children": [
+           {
+            "unit": "$",
+            "label": "Rent / m²",
+            "children": [],
+            "kind": "metric"
+           },
+           {
+            "unit": "$",
+            "label": "Office Staffing / m²",
+            "op": "+",
+            "children": [
+             {
+              "kind": "lever",
+              "label": "Optimise VSM by admin tasks ($ / m²)",
+              "children": []
+             }
+            ],
+            "kind": "metric"
+           },
+           {
+            "unit": "$",
+            "label": "Overheads / m²",
+            "op": "+",
+            "children": [],
+            "kind": "metric"
+           }
+          ],
+          "kind": "metric"
+         }
+        ],
+        "kind": "metric"
+       }
+      ],
+      "kind": "metric"
+     },
+     {
+      "unit": "m²",
+      "label": "Total commercial area printed",
+      "op": "X",
+      "children": [
+       {
+        "unit": "m² p.a.",
+        "label": "Commercial Print Market Size",
+        "children": [
+         {
+          "unit": "m²",
+          "label": "Avg. Outdoor Surface Print Area",
+          "children": [],
+          "kind": "metric"
+         },
+         {
+          "open": true,
+          "unit": "#",
+          "label": "No. of outdoor surfaces in target markets",
+          "op": "X",
+          "children": [],
+          "kind": "metric"
+         },
+         {
+          "close": true,
+          "unit": "%",
+          "label": "Outdoor print penetration in target markets",
+          "op": "X",
+          "children": [
+           {
+            "kind": "lever",
+            "label": "Increase outreach to potential customers by offering ready advertising partnerships",
+            "children": []
+           }
+          ],
+          "kind": "metric"
+         },
+         {
+          "unit": "yrs",
+          "label": "/ Avg. Print Lifecycle",
+          "children": [
+           {
+            "kind": "prop_to",
+            "label": "prop. to. Print Freq.",
+            "unit": "# / yr",
+            "children": []
+           },
+           {
+            "kind": "prop_to",
+            "label": "prop. to. Print Lifespan",
+            "unit": "yrs",
+            "children": []
+           }
+          ],
+          "op": "+",
+          "kind": "metric"
+         }
+        ],
+        "kind": "metric"
+       },
+       {
+        "unit": "%",
+        "label": "Market share capture",
+        "op": "X",
+        "children": [
+         {
+          "unit": "%",
+          "label": "SoV",
+          "children": [],
+          "kind": "metric"
+         },
+         {
+          "unit": "%",
+          "label": "Sales Conv. Ratio",
+          "op": "X",
+          "children": [],
+          "kind": "metric"
+         }
+        ],
+        "kind": "metric"
+       }
+      ],
+      "kind": "metric"
+     }
+    ],
+    "op": "+",
+    "kind": "metric"
+   },
+   {
+    "kind": "stub",
+    "unit": "$",
+    "label": "EBIT: digital",
+    "children": [],
+    "op": "+"
+   }
+  ],
+  "kind": "metric"
+ }
+}

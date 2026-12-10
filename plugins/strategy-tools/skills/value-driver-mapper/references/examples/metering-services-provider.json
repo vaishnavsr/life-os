@@ -1,0 +1,279 @@
+{
+ "schema": "vdt-outline/1",
+ "title": "EBIT of a metering services provider, by revenue stream",
+ "company": "A metering services provider (worked example)",
+ "country": "AU",
+ "currency": "AUD",
+ "scope": "focused",
+ "variant": "commercial",
+ "driving_variable": {
+  "chosen": "A different unit for each revenue stream: meters sold, installs, meters maintained, reads and data-provision meter-years, meters decommissioned",
+  "why": "Each stream scales with a different count, so each is EBIT per its own unit times the number of those units.",
+  "rejected": []
+ },
+ "locator": [
+  "Company EBIT",
+  "Metering services provider EBIT, all streams (the question: what do digital meters change?)"
+ ],
+ "key": {
+  "EBIT": "earnings before interest and tax",
+  "FC": "fixed cost",
+  "VC": "variable cost",
+  "O&M": "operations and maintenance",
+  "COGS": "cost of goods sold",
+  "Decomm.": "decommissioning",
+  "p.a.": "per annum"
+ },
+ "root": {
+  "unit": "$",
+  "label": "EBIT, all streams",
+  "children": [
+   {
+    "unit": "$",
+    "label": "EBIT: meter sales",
+    "children": [
+     {
+      "unit": "$",
+      "label": "EBIT / Meter",
+      "children": [
+       {
+        "unit": "$",
+        "label": "Price / Meter",
+        "children": [
+         {
+          "kind": "question",
+          "label": "Higher price per digital meter possible (considering competition)?",
+          "children": []
+         }
+        ],
+        "kind": "metric"
+       },
+       {
+        "unit": "$",
+        "label": "COGS / Meter (VC)",
+        "op": "-",
+        "children": [
+         {
+          "kind": "lever",
+          "label": "Lower COGS per meter due to more circuits",
+          "children": []
+         }
+        ],
+        "kind": "metric"
+       },
+       {
+        "unit": "$",
+        "label": "Overheads / Meter (FC)",
+        "op": "-",
+        "children": [
+         {
+          "kind": "question",
+          "label": "More staff?",
+          "children": []
+         }
+        ],
+        "kind": "metric"
+       }
+      ],
+      "kind": "metric"
+     },
+     {
+      "unit": "#",
+      "label": "No. of Meters",
+      "op": "X",
+      "children": [],
+      "kind": "metric"
+     }
+    ],
+    "kind": "metric"
+   },
+   {
+    "unit": "$",
+    "label": "EBIT: meter installs",
+    "op": "+",
+    "children": [
+     {
+      "unit": "$",
+      "label": "EBIT / Meter Install",
+      "children": [
+       {
+        "unit": "$",
+        "label": "Price / Meter Install",
+        "children": [],
+        "kind": "metric"
+       },
+       {
+        "unit": "$",
+        "label": "Third Party Install Costs / Meter",
+        "op": "-",
+        "children": [
+         {
+          "kind": "question",
+          "label": "Opportunity to negotiate a lower install cost per meter for digital - quicker calibration post install?",
+          "children": []
+         }
+        ],
+        "kind": "metric"
+       }
+      ],
+      "kind": "metric"
+     },
+     {
+      "unit": "#",
+      "label": "No. of Meter Installs",
+      "op": "X",
+      "children": [],
+      "kind": "metric"
+     }
+    ],
+    "kind": "metric"
+   },
+   {
+    "unit": "$",
+    "label": "EBIT: meter o&M",
+    "op": "+",
+    "children": [
+     {
+      "unit": "$",
+      "label": "EBIT / Meter Maintained p.a.",
+      "children": [
+       {
+        "unit": "$",
+        "label": "O&M Price / Meter p.a.",
+        "children": [],
+        "kind": "metric"
+       },
+       {
+        "unit": "$",
+        "label": "O&M Cost / Meter p.a.",
+        "children": [
+         {
+          "kind": "lever",
+          "label": "Digital meters have lower O&M p.a. per meter",
+          "children": []
+         }
+        ],
+        "op": "+",
+        "kind": "metric"
+       }
+      ],
+      "kind": "metric"
+     },
+     {
+      "unit": "#",
+      "label": "No. of Meters maintained",
+      "op": "X",
+      "children": [],
+      "kind": "metric"
+     }
+    ],
+    "kind": "metric"
+   },
+   {
+    "unit": "$",
+    "label": "EBIT: meter services",
+    "op": "+",
+    "children": [
+     {
+      "unit": "$",
+      "label": "EBIT / Manual Meter Read",
+      "children": [
+       {
+        "unit": "$",
+        "label": "Price / Meter Read",
+        "children": [],
+        "kind": "metric"
+       },
+       {
+        "unit": "$",
+        "label": "Cost / Meter Read",
+        "op": "-",
+        "children": [
+         {
+          "kind": "lever",
+          "label": "Opportunity to decrease this significantly with electronic reads",
+          "children": []
+         }
+        ],
+        "kind": "metric"
+       }
+      ],
+      "kind": "metric"
+     },
+     {
+      "unit": "#",
+      "label": "No. of Manual Meter Reads",
+      "op": "X",
+      "children": [],
+      "kind": "metric"
+     },
+     {
+      "unit": "$",
+      "label": "EBIT / Digital Meter p.a. for Data Provision",
+      "op": "+",
+      "children": [
+       {
+        "unit": "$",
+        "label": "Price / Meter p.a. for Data Provision",
+        "children": [],
+        "kind": "metric"
+       },
+       {
+        "unit": "$",
+        "label": "Overheads / Meter p.a. for Data Provision",
+        "op": "-",
+        "children": [],
+        "kind": "metric"
+       }
+      ],
+      "kind": "metric"
+     },
+     {
+      "unit": "#",
+      "label": "No. of Digital Meters",
+      "op": "X",
+      "children": [],
+      "kind": "metric"
+     }
+    ],
+    "kind": "metric"
+   },
+   {
+    "unit": "$",
+    "label": "EBIT: meter disposals",
+    "op": "+",
+    "children": [
+     {
+      "unit": "$",
+      "label": "EBIT / Meter Disposed",
+      "children": [
+       {
+        "unit": "$",
+        "label": "Price / Meter Decomm.",
+        "children": [],
+        "kind": "metric"
+       },
+       {
+        "unit": "$",
+        "label": "Cost / Meter Decomm.",
+        "op": "-",
+        "children": [],
+        "kind": "metric"
+       }
+      ],
+      "kind": "metric"
+     },
+     {
+      "unit": "#",
+      "label": "No. of Meters Decomm.",
+      "op": "X",
+      "children": [],
+      "kind": "metric"
+     }
+    ],
+    "kind": "metric"
+   }
+  ],
+  "kind": "metric"
+ }
+}

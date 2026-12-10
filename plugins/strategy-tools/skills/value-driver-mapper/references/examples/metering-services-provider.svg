@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1270" height="1105" viewBox="0 0 1270 1105" font-family="'DejaVu Sans', Verdana, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="28" y="34" font-size="18" font-weight="bold" fill="#111">EBIT of a metering services provider, by revenue stream</text>
+<text x="28" y="54" font-size="11" fill="#555">A metering services provider (worked example)  |  AU  |  focused tree  |  path to profit: Company EBIT  &gt;  Metering services provider EBIT, all streams (the question: what do digital meters change?)</text>
+<path d="M242.0,546.6 H260.0 V201.0 H278.0" fill="none" stroke-width="1.2" stroke="#7f8c8d"/>
+<path d="M242.0,546.6 H260.0 V350.4 H278.0" fill="none" stroke-width="1.2" stroke="#7f8c8d"/>
+<path d="M242.0,546.6 H260.0 V485.4 H278.0" fill="none" stroke-width="1.2" stroke="#7f8c8d"/>
+<path d="M242.0,546.6 H260.0 V701.0 H278.0" fill="none" stroke-width="1.2" stroke="#7f8c8d"/>
+<path d="M242.0,546.6 H260.0 V892.2 H278.0" fill="none" stroke-width="1.2" stroke="#7f8c8d"/>
+<path d="M492.0,201.0 H510.0 V158.5 H528.0" fill="none" stroke-width="1.2" stroke="#7f8c8d"/>
+<path d="M492.0,201.0 H510.0 V243.5 H528.0" fill="none" stroke-width="1.2" stroke="#7f8c8d"/>
+<path d="M742.0,158.5 H760.0 V108.5 H778.0" fill="none" stroke-width="1.2" stroke="#7f8c8d"/>
+<path d="M742.0,158.5 H760.0 V166.0 H778.0" fill="none" stroke-width="1.2" stroke="#7f8c8d"/>
+<path d="M742.0,158.5 H760.0 V208.5 H778.0" fill="none" stroke-width="1.2" stroke="#7f8c8d"/>
+<path d="M992.0,108.5 H1010.0 V108.5 H1028.0" fill="none" stroke-width="1.2" stroke-dasharray="4 3" stroke="#0b8f86"/>
+<path d="M992.0,166.0 H1010.0 V166.0 H1028.0" fill="none" stroke-width="1.2" stroke-dasharray="4 3" stroke="#0b8f86"/>
+<path d="M992.0,208.5 H1010.0 V208.5 H1028.0" fill="none" stroke-width="1.2" stroke-dasharray="4 3" stroke="#0b8f86"/>
+<path d="M492.0,350.4 H510.0 V307.2 H528.0" fill="none" stroke-width="1.2" stroke="#7f8c8d"/>
+<path d="M492.0,350.4 H510.0 V393.5 H528.0" fill="none" stroke-width="1.2" stroke="#7f8c8d"/>
+<path d="M742.0,307.2 H760.0 V278.5 H778.0" fill="none" stroke-width="1.2" stroke="#7f8c8d"/>
+<path d="M742.0,307.2 H760.0 V336.0 H778.0" fill="none" stroke-width="1.2" stroke="#7f8c8d"/>
+<path d="M992.0,336.0 H1010.0 V336.0 H1028.0" fill="none" stroke-width="1.2" stroke-dasharray="4 3" stroke="#0b8f86"/>
+<path d="M492.0,485.4 H510.0 V449.8 H528.0" fill="none" stroke-width="1.2" stroke="#7f8c8d"/>
+<path d="M492.0,485.4 H510.0 V521.0 H528.0" fill="none" stroke-width="1.2" stroke="#7f8c8d"/>
+<path d="M742.0,449.8 H760.0 V428.5 H778.0" fill="none" stroke-width="1.2" stroke="#7f8c8d"/>
+<path d="M742.0,449.8 H760.0 V471.0 H778.0" fill="none" stroke-width="1.2" stroke="#7f8c8d"/>
+<path d="M992.0,471.0 H1010.0 V471.0 H1028.0" fill="none" stroke-width="1.2" stroke-dasharray="4 3" stroke="#0b8f86"/>
+<path d="M492.0,701.0 H510.0 V588.5 H528.0" fill="none" stroke-width="1.2" stroke="#7f8c8d"/>
+<path d="M492.0,701.0 H510.0 V671.0 H528.0" fill="none" stroke-width="1.2" stroke="#7f8c8d"/>
+<path d="M492.0,701.0 H510.0 V746.0 H528.0" fill="none" stroke-width="1.2" stroke="#7f8c8d"/>
+<path d="M492.0,701.0 H510.0 V813.5 H528.0" fill="none" stroke-width="1.2" stroke="#7f8c8d"/>
+<path d="M742.0,588.5 H760.0 V563.5 H778.0" fill="none" stroke-width="1.2" stroke="#7f8c8d"/>
+<path d="M742.0,588.5 H760.0 V613.5 H778.0" fill="none" stroke-width="1.2" stroke="#7f8c8d"/>
+<path d="M992.0,613.5 H1010.0 V613.5 H1028.0" fill="none" stroke-width="1.2" stroke-dasharray="4 3" stroke="#0b8f86"/>
+<path d="M742.0,746.0 H760.0 V721.0 H778.0" fill="none" stroke-width="1.2" stroke="#7f8c8d"/>
+<path d="M742.0,746.0 H760.0 V771.0 H778.0" fill="none" stroke-width="1.2" stroke="#7f8c8d"/>
+<path d="M492.0,892.2 H510.0 V866.0 H528.0" fill="none" stroke-width="1.2" stroke="#7f8c8d"/>
+<path d="M492.0,892.2 H510.0 V918.5 H528.0" fill="none" stroke-width="1.2" stroke="#7f8c8d"/>
+<path d="M742.0,866.0 H760.0 V848.5 H778.0" fill="none" stroke-width="1.2" stroke="#7f8c8d"/>
+<path d="M742.0,866.0 H760.0 V883.5 H778.0" fill="none" stroke-width="1.2" stroke="#7f8c8d"/>
+<rect x="28" y="533.1" width="214" height="27.0" rx="6" fill="#66ff66" stroke="#808080" stroke-width="1"/>
+<text x="36" y="551.1" font-size="12" fill="#111" font-weight="normal" font-style="normal">EBIT, all streams ($)</text>
+<rect x="278" y="187.5" width="214" height="27.0" rx="6" fill="#0099ff" stroke="#808080" stroke-width="1"/>
+<text x="286" y="205.5" font-size="12" fill="#111" font-weight="normal" font-style="normal">EBIT: meter sales ($)</text>
+<rect x="528" y="145.0" width="214" height="27.0" rx="6" fill="#66ccff" stroke="#808080" stroke-width="1"/>
+<text x="536" y="163.0" font-size="12" fill="#111" font-weight="normal" font-style="normal">EBIT / Meter ($)</text>
+<rect x="778" y="95.0" width="214" height="27.0" rx="6" fill="#b3e0ff" stroke="#808080" stroke-width="1"/>
+<text x="786" y="113.0" font-size="12" fill="#111" font-weight="normal" font-style="normal">Price / Meter ($)</text>
+<rect x="1028" y="80.0" width="214" height="57.0" rx="6" fill="#a0f0e8" stroke="#0b8f86" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="1036" y="98.0" font-size="12" fill="#111" font-weight="normal" font-style="italic">Higher price per digital</text>
+<text x="1036" y="113.0" font-size="12" fill="#111" font-weight="normal" font-style="italic">meter possible (considering</text>
+<text x="1036" y="128.0" font-size="12" fill="#111" font-weight="normal" font-style="italic">competition)?</text>
+<rect x="778" y="152.5" width="214" height="27.0" rx="6" fill="#b3e0ff" stroke="#808080" stroke-width="1"/>
+<text x="786" y="170.5" font-size="12" fill="#111" font-weight="normal" font-style="normal">- COGS / Meter (VC) ($)</text>
+<rect x="1028" y="145.0" width="214" height="42.0" rx="6" fill="#a0f0e8" stroke="#0b8f86" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="1036" y="163.0" font-size="12" fill="#111" font-weight="normal" font-style="italic">Lower COGS per meter due to</text>
+<text x="1036" y="178.0" font-size="12" fill="#111" font-weight="normal" font-style="italic">more circuits</text>
+<rect x="778" y="195.0" width="214" height="27.0" rx="6" fill="#b3e0ff" stroke="#808080" stroke-width="1"/>
+<text x="786" y="213.0" font-size="12" fill="#111" font-weight="normal" font-style="normal">- Overheads / Meter (FC) ($)</text>
+<rect x="1028" y="195.0" width="214" height="27.0" rx="6" fill="#a0f0e8" stroke="#0b8f86" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="1036" y="213.0" font-size="12" fill="#111" font-weight="normal" font-style="italic">More staff?</text>
+<rect x="528" y="230.0" width="214" height="27.0" rx="6" fill="#66ccff" stroke="#808080" stroke-width="1"/>
+<text x="536" y="248.0" font-size="12" fill="#111" font-weight="normal" font-style="normal">X No. of Meters (#)</text>
+<rect x="278" y="336.9" width="214" height="27.0" rx="6" fill="#0099ff" stroke="#808080" stroke-width="1"/>
+<text x="286" y="354.9" font-size="12" fill="#111" font-weight="normal" font-style="normal">+ EBIT: meter installs ($)</text>
+<rect x="528" y="293.8" width="214" height="27.0" rx="6" fill="#66ccff" stroke="#808080" stroke-width="1"/>
+<text x="536" y="311.8" font-size="12" fill="#111" font-weight="normal" font-style="normal">EBIT / Meter Install ($)</text>
+<rect x="778" y="265.0" width="214" height="27.0" rx="6" fill="#b3e0ff" stroke="#808080" stroke-width="1"/>
+<text x="786" y="283.0" font-size="12" fill="#111" font-weight="normal" font-style="normal">Price / Meter Install ($)</text>
+<rect x="778" y="315.0" width="214" height="42.0" rx="6" fill="#b3e0ff" stroke="#808080" stroke-width="1"/>
+<text x="786" y="333.0" font-size="12" fill="#111" font-weight="normal" font-style="normal">- Third Party Install Costs /</text>
+<text x="786" y="348.0" font-size="12" fill="#111" font-weight="normal" font-style="normal">Meter ($)</text>
+<rect x="1028" y="300.0" width="214" height="72.0" rx="6" fill="#a0f0e8" stroke="#0b8f86" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="1036" y="318.0" font-size="12" fill="#111" font-weight="normal" font-style="italic">Opportunity to negotiate a</text>
+<text x="1036" y="333.0" font-size="12" fill="#111" font-weight="normal" font-style="italic">lower install cost per meter</text>
+<text x="1036" y="348.0" font-size="12" fill="#111" font-weight="normal" font-style="italic">for digital - quicker</text>
+<text x="1036" y="363.0" font-size="12" fill="#111" font-weight="normal" font-style="italic">calibration post install?</text>
+<rect x="528" y="380.0" width="214" height="27.0" rx="6" fill="#66ccff" stroke="#808080" stroke-width="1"/>
+<text x="536" y="398.0" font-size="12" fill="#111" font-weight="normal" font-style="normal">X No. of Meter Installs (#)</text>
+<rect x="278" y="471.9" width="214" height="27.0" rx="6" fill="#0099ff" stroke="#808080" stroke-width="1"/>
+<text x="286" y="489.9" font-size="12" fill="#111" font-weight="normal" font-style="normal">+ EBIT: meter o&amp;M ($)</text>
+<rect x="528" y="428.8" width="214" height="42.0" rx="6" fill="#66ccff" stroke="#808080" stroke-width="1"/>
+<text x="536" y="446.8" font-size="12" fill="#111" font-weight="normal" font-style="normal">EBIT / Meter Maintained p.a.</text>
+<text x="536" y="461.8" font-size="12" fill="#111" font-weight="normal" font-style="normal">($)</text>
+<rect x="778" y="415.0" width="214" height="27.0" rx="6" fill="#b3e0ff" stroke="#808080" stroke-width="1"/>
+<text x="786" y="433.0" font-size="12" fill="#111" font-weight="normal" font-style="normal">O&amp;M Price / Meter p.a. ($)</text>
+<rect x="778" y="457.5" width="214" height="27.0" rx="6" fill="#b3e0ff" stroke="#808080" stroke-width="1"/>
+<text x="786" y="475.5" font-size="12" fill="#111" font-weight="normal" font-style="normal">+ O&amp;M Cost / Meter p.a. ($)</text>
+<rect x="1028" y="450.0" width="214" height="42.0" rx="6" fill="#a0f0e8" stroke="#0b8f86" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="1036" y="468.0" font-size="12" fill="#111" font-weight="normal" font-style="italic">Digital meters have lower</text>
+<text x="1036" y="483.0" font-size="12" fill="#111" font-weight="normal" font-style="italic">O&amp;M p.a. per meter</text>
+<rect x="528" y="500.0" width="214" height="42.0" rx="6" fill="#66ccff" stroke="#808080" stroke-width="1"/>
+<text x="536" y="518.0" font-size="12" fill="#111" font-weight="normal" font-style="normal">X No. of Meters maintained</text>
+<text x="536" y="533.0" font-size="12" fill="#111" font-weight="normal" font-style="normal">(#)</text>
+<rect x="278" y="687.5" width="214" height="27.0" rx="6" fill="#0099ff" stroke="#808080" stroke-width="1"/>
+<text x="286" y="705.5" font-size="12" fill="#111" font-weight="normal" font-style="normal">+ EBIT: meter services ($)</text>
+<rect x="528" y="575.0" width="214" height="27.0" rx="6" fill="#66ccff" stroke="#808080" stroke-width="1"/>
+<text x="536" y="593.0" font-size="12" fill="#111" font-weight="normal" font-style="normal">EBIT / Manual Meter Read ($)</text>
+<rect x="778" y="550.0" width="214" height="27.0" rx="6" fill="#b3e0ff" stroke="#808080" stroke-width="1"/>
+<text x="786" y="568.0" font-size="12" fill="#111" font-weight="normal" font-style="normal">Price / Meter Read ($)</text>
+<rect x="778" y="600.0" width="214" height="27.0" rx="6" fill="#b3e0ff" stroke="#808080" stroke-width="1"/>
+<text x="786" y="618.0" font-size="12" fill="#111" font-weight="normal" font-style="normal">- Cost / Meter Read ($)</text>
+<rect x="1028" y="585.0" width="214" height="57.0" rx="6" fill="#a0f0e8" stroke="#0b8f86" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="1036" y="603.0" font-size="12" fill="#111" font-weight="normal" font-style="italic">Opportunity to decrease this</text>
+<text x="1036" y="618.0" font-size="12" fill="#111" font-weight="normal" font-style="italic">significantly with electronic</text>
+<text x="1036" y="633.0" font-size="12" fill="#111" font-weight="normal" font-style="italic">reads</text>
+<rect x="528" y="650.0" width="214" height="42.0" rx="6" fill="#66ccff" stroke="#808080" stroke-width="1"/>
+<text x="536" y="668.0" font-size="12" fill="#111" font-weight="normal" font-style="normal">X No. of Manual Meter Reads</text>
+<text x="536" y="683.0" font-size="12" fill="#111" font-weight="normal" font-style="normal">(#)</text>
+<rect x="528" y="725.0" width="214" height="42.0" rx="6" fill="#66ccff" stroke="#808080" stroke-width="1"/>
+<text x="536" y="743.0" font-size="12" fill="#111" font-weight="normal" font-style="normal">+ EBIT / Digital Meter p.a.</text>
+<text x="536" y="758.0" font-size="12" fill="#111" font-weight="normal" font-style="normal">for Data Provision ($)</text>
+<rect x="778" y="700.0" width="214" height="42.0" rx="6" fill="#b3e0ff" stroke="#808080" stroke-width="1"/>
+<text x="786" y="718.0" font-size="12" fill="#111" font-weight="normal" font-style="normal">Price / Meter p.a. for Data</text>
+<text x="786" y="733.0" font-size="12" fill="#111" font-weight="normal" font-style="normal">Provision ($)</text>
+<rect x="778" y="750.0" width="214" height="42.0" rx="6" fill="#b3e0ff" stroke="#808080" stroke-width="1"/>
+<text x="786" y="768.0" font-size="12" fill="#111" font-weight="normal" font-style="normal">- Overheads / Meter p.a. for</text>
+<text x="786" y="783.0" font-size="12" fill="#111" font-weight="normal" font-style="normal">Data Provision ($)</text>
+<rect x="528" y="800.0" width="214" height="27.0" rx="6" fill="#66ccff" stroke="#808080" stroke-width="1"/>
+<text x="536" y="818.0" font-size="12" fill="#111" font-weight="normal" font-style="normal">X No. of Digital Meters (#)</text>
+<rect x="278" y="878.8" width="214" height="27.0" rx="6" fill="#0099ff" stroke="#808080" stroke-width="1"/>
+<text x="286" y="896.8" font-size="12" fill="#111" font-weight="normal" font-style="normal">+ EBIT: meter disposals ($)</text>
+<rect x="528" y="852.5" width="214" height="27.0" rx="6" fill="#66ccff" stroke="#808080" stroke-width="1"/>
+<text x="536" y="870.5" font-size="12" fill="#111" font-weight="normal" font-style="normal">EBIT / Meter Disposed ($)</text>
+<rect x="778" y="835.0" width="214" height="27.0" rx="6" fill="#b3e0ff" stroke="#808080" stroke-width="1"/>
+<text x="786" y="853.0" font-size="12" fill="#111" font-weight="normal" font-style="normal">Price / Meter Decomm. ($)</text>
+<rect x="778" y="870.0" width="214" height="27.0" rx="6" fill="#b3e0ff" stroke="#808080" stroke-width="1"/>
+<text x="786" y="888.0" font-size="12" fill="#111" font-weight="normal" font-style="normal">- Cost / Meter Decomm. ($)</text>
+<rect x="528" y="905.0" width="214" height="27.0" rx="6" fill="#66ccff" stroke="#808080" stroke-width="1"/>
+<text x="536" y="923.0" font-size="12" fill="#111" font-weight="normal" font-style="normal">X No. of Meters Decomm. (#)</text>
+<rect x="28" y="951" width="16" height="12" rx="3" fill="#0099ff" stroke="#808080"/>
+<text x="50" y="962" font-size="11" fill="#333">formula node (colour deepens to pale with each layer)</text>
+<rect x="400" y="951" width="16" height="12" rx="3" fill="#d9d9d9" stroke="#808080"/>
+<text x="422" y="962" font-size="11" fill="#333">prop. to. (correlation, not an accounting identity)</text>
+<rect x="748" y="951" width="16" height="12" rx="3" fill="#a0f0e8" stroke="#0b8f86" stroke-dasharray="3 2"/>
+<text x="770" y="962" font-size="11" fill="#333">lever or open question (never part of a formula)</text>
+<rect x="1088" y="951" width="16" height="12" rx="3" fill="#fff" stroke="#e8590c" stroke-width="2.5"/><text x="1110" y="962" font-size="11" fill="#333">one of the biggest drivers</text>
+<text x="28" y="988" font-size="12" font-weight="bold" fill="#111">Driving variable</text>
+<text x="28" y="1005" font-size="11" fill="#222" font-weight="normal" font-style="normal">A different unit for each revenue stream: meters sold, installs, meters maintained, reads and data-provision meter-years, meters decommissioned. Each stream scales with a different count, so</text>
+<text x="28" y="1020" font-size="11" fill="#222" font-weight="normal" font-style="normal">each is EBIT per its own unit times the number of those units.</text>
+<text x="28" y="1045" font-size="12" font-weight="bold" fill="#111">Key</text>
+<text x="28" y="1062" font-size="11" fill="#222" font-weight="normal" font-style="normal">EBIT = earnings before interest and tax; FC = fixed cost; VC = variable cost; O&amp;M = operations and maintenance; COGS = cost of goods sold; Decomm. = decommissioning; p.a. = per annum</text>
+</svg>
