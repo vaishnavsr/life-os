@@ -8,6 +8,22 @@ To update: in Claude, plugins installed from the `vaishnavsr/life-os` marketplac
 
 ---
 
+## Career OS 0.7.0 (2026-12-10)
+
+### Added
+- **Phone format by country.** Settings now hold the owner's phone in international format (`owner.phone`), national format (`owner.phone_local`) and its country (`owner.phone_country`). Cover letters use the national format, without the international prefix, for jobs in the same country, and the full international format for jobs abroad.
+- **Sign-off choice.** Setup asks whether cover letters should be signed with the first name, a preferred name or the full name, and saves it as `cover_letter.sign_off_name`, with the closing line in `cover_letter.closing`.
+- **Contact details that stand out.** With `cover_letter.emphasise_contact` (on by default), the phone number is bold and the email address italic in the closing paragraph.
+- Both document builders (`fill_template.py` and `build_docs.py`) honour inline `**bold**` and `*italic*` markers in cover letter paragraphs.
+
+### Changed
+- **New default cover letter structure.** An opening hook (the drafter's hypothesis about the business's key challenge, why the role appeals and what the user brings), then why this company, why this role and why now, why me with evidence, and a close that invites contact with the phone and email. Letters are written in natural prose with varied sentence length rather than short, clipped sentences.
+
+### Upgrade notes
+- Refresh Career OS. Existing settings keep working: without a `cover_letter` block, letters sign with the preferred name, close with "Kind regards," and give the phone and email with emphasis. Say "change my Career OS settings" to choose a sign-off and add a national-format phone number.
+
+---
+
 ## Career OS 0.6.0 (2026-11-28)
 
 ### Added

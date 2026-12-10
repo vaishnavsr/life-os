@@ -30,6 +30,7 @@ content.json:
     "subject": "Application for Strategy Manager",
     "salutation": "Dear Hiring Manager,",
     "paragraphs": ["…", {"lead": "Criterion name.", "text": "Evidence…"}, "…"],   # dict = bold lead-in
+                                                   # inline **bold** and *italic* markers are honoured
     "closing": "Warm regards,",
     "signature": "Jane"
   }
@@ -38,6 +39,7 @@ Any section may be omitted. Section headings can be renamed via resume.headings
 (keys: summary, selected_impact, capabilities, experience, early_career, education).
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -249,6 +251,23 @@ def build_resume(c, out):
     return path
 
 
+INLINE = re.compile(r"(\*\*[^*]+\*\*|\*[^*]+\*)")
+
+
+def add_inline(p, text):
+    """Add text to paragraph p, honouring **bold** and *italic* markers."""
+    for part in INLINE.split(text):
+        if not part:
+            continue
+        if part.startswith("**") and part.endswith("**") and len(part) > 4:
+            p.add_run(part[2:-2]).bold = True
+        elif part.startswith("*") and part.endswith("*") and len(part) > 2:
+            p.add_run(part[1:-1]).italic = True
+        else:
+            p.add_run(part)
+    return p
+
+
 def build_cover_letter(c, out):
     style, owner, cl = c.get("style", {}), c["owner"], c["cover_letter"]
     doc = setup_doc(style)
@@ -270,9 +289,9 @@ def build_cover_letter(c, out):
             # Selection-criteria style: bold lead-in, then the evidence, in one paragraph.
             p = doc.add_paragraph()
             p.add_run(para.get("lead", "").rstrip() + " ").bold = True
-            p.add_run(para.get("text", ""))
+            add_inline(p, para.get("text", ""))
         else:
-            p = doc.add_paragraph(para)
+            p = add_inline(doc.add_paragraph(), para)
         p.paragraph_format.space_after = Pt(8)
     clos = doc.add_paragraph(cl.get("closing", "Kind regards,"))
     clos.paragraph_format.space_before = Pt(4)

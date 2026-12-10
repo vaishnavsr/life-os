@@ -26,7 +26,8 @@ Ask (spread over two rounds if needed):
 3. **Target roles and industries.** Free text; this drives research sources and story selection.
 4. **Calendar**: when an interview invite arrives, should Claude add the interview and a 45-minute prep slot the day before, the interview only, or leave the calendar alone? Events go on their own calendar with no invitations. Only ask if calendar tools are connected; otherwise record "off" and mention they can connect Google Calendar later.
 5. **Library or paid research databases?** E.g. IBISWorld through a state library, or a university database. Optional. Record how they access it (always through their own signed-in browser session; never store their password).
-Then collect owner details for the resume header: name, preferred name for signing letters, phone, city, LinkedIn, website. Read these from their resume in Stage 3 where possible and only ask for what's missing.
+Then collect owner details for the resume header: full name, first name, preferred name (if they go by something else), phone, city, LinkedIn, website. Read these from their resume in Stage 3 where possible and only ask for what's missing. Store the phone in both international format (`owner.phone`) and national format (`owner.phone_local`), with `owner.phone_country`; cover letters use the national format for jobs in the same country and the international format for jobs abroad.
+6. **Cover letter sign-off.** Ask: "How would you like to sign off your cover letters?" with options: your first name, your preferred name (show the one they gave), or your full name. Save the answer as `cover_letter.sign_off_name` ("first", "preferred" or "full"), and their preferred closing (default "Warm regards,") as `cover_letter.closing`. Mention that the closing paragraph will give their phone in bold and email in italics so recruiters can find them quickly, and record `cover_letter.emphasise_contact` (default true) if they'd rather turn that off.
 
 ## Stage 2: Build the Notion workspace
 - Ask where to put it: under a page they name, or as a new top-level page. If they don't mind, create it as a top-level private page.
@@ -89,6 +90,7 @@ Ask how hands-off they want to be, then create exactly what they pick. If schedu
   - write each prompt as a standalone instruction that names the skill to invoke and states the hard limits (never send email, never submit applications, never type passwords), ending with a SendUserMessage summary;
   - tell them which approval setting each task got and, if runs will ask for approval, that they can switch the task to automatic approval in its settings.
 - **Record the schedule in Settings**, including each task's ID, so it can be changed later.
+- **Existing users without the newer settings**: when they say "change my Career OS settings", or another skill finds no `cover_letter` block or `owner.phone_local`, ask the sign-off question above once and fill in the missing fields.
 - **Later changes** ("change my schedule", "run drafting once a day", "pause the email check"): list the existing scheduled tasks and update or pause the matching ones. Never create duplicates. Then update the schedule in Settings.
 - **If no scheduling tools exist**, explain that everything works on demand ("process my inbox", "check my email for job updates").
 

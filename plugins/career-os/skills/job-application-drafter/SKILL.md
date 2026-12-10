@@ -8,7 +8,7 @@ description: Researches saved jobs and drafts a tailored resume and cover letter
 Turn each job the user saved to their Job Pipeline into a researched brief, a tailored resume and a cover letter, ready for them to review and submit.
 
 ## Load settings first
-Search Notion for the page "Career OS – Settings" (legacy title: "Job Search OS – Settings"), fetch it and parse the JSON block (format: `../career-setup/references/settings-and-schema.md`). If it's missing, tell the user to run setup ("set up Career OS") and stop. Use from it: the owner details, locale (currency, spelling, page size), notion IDs, writing_rules, age_bias, targets, template, research and local_folder. Re-read the Pipeline STATUS options from the data source.
+Search Notion for the page "Career OS – Settings" (legacy title: "Job Search OS – Settings"), fetch it and parse the JSON block (format: `../career-setup/references/settings-and-schema.md`). If it's missing, tell the user to run setup ("set up Career OS") and stop. Use from it: the owner details, locale (currency, spelling, page size), notion IDs, writing_rules, cover_letter, age_bias, targets, template, research and local_folder. Re-read the Pipeline STATUS options from the data source.
 
 ## Standing rules
 - Follow every entry in `settings.writing_rules`.
@@ -53,13 +53,15 @@ Search Notion for the page "Career OS – Settings" (legacy title: "Job Search O
      - Professional work history: most recent roles first, 1–4 bullets each, older roles trimmed;
      - Early career, one plain line;
      - Education.
-   - **Cover letter**: five short paragraphs:
-     1. why this company, now (use the research);
-     2. strategy or functional proof with numbers;
-     3. execution or operating proof;
-     4. one role-specific angle;
-     5. close.
-     Sign with the owner's preferred name.
+   - **Cover letter**: one page whose job is to make the reader study the resume and call the user. Write natural, articulate prose with varied sentence length; avoid a run of short, clipped sentences. Five paragraphs:
+     1. **Opening hook** (two or three sentences): the user's hypothesis about the key problem or challenge the business faces right now, why the role interests them, and what they bring. This is the reason to keep reading.
+     2. **Why this company**: the business and that key problem, using the research.
+     3. **Why this role, and why now**: what about this specific role interests the user at this point in their career.
+     4. **Why me**: what they would bring, with evidence and numbers from My Experiences.
+     5. **Close**: invite contact. If `cover_letter.contact_in_close` is true (the default), give the phone and email, then end with "I look forward to hearing from you."
+     - **Phone format**: if the job is in the same country as `owner.phone_country`, use `owner.phone_local` (no international prefix). If the job is in another country, use `owner.phone` in full international format. Work out the job's country from the ad's location; for remote roles, use the employer's country.
+     - **Emphasis**: if `cover_letter.emphasise_contact` is true (the default), wrap the phone in `**…**` (bold) and the email in `*…*` (italic) in the content JSON; both builders honour these markers.
+     - **Sign-off**: closing line from `cover_letter.closing`, then the name chosen by `cover_letter.sign_off_name` ("first" → `owner.first_name`, "preferred" → `owner.preferred_name`, "full" → `owner.name`). If the setting is missing, use the preferred name and suggest the user picks one in "change my Career OS settings".
    - **Selection criteria variant.** Public-sector and some university and not-for-profit ads ask applicants to "address the key selection criteria" (or "selection criteria", "capability framework" or "the criteria in the position description"). Look in the ad and any position description in ADD. INFO. When criteria are required:
      - **The ad's instructions come first.** If it sets a format or length, e.g. "a two-page statement" or "no more than 300 words per criterion", follow it exactly, even where that overrides the 1-page cover letter rule.
      - **If it gives none:** keep the cover letter to 1 page, with a short opening paragraph, then one bold criterion heading per criterion, each followed by 2–4 sentences of evidence (situation, what the user did, result with a number), then a one-line close. If there are more than about five criteria, or they won't fit on one page, write a short standard cover letter and a separate "Response to Key Selection Criteria" document. Name it `<YEAR>-KSC-<Employer>-<Role>-<Initials>` and attach it to APP - OTHER as .docx and .pdf.

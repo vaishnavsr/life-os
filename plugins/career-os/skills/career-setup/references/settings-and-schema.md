@@ -41,9 +41,12 @@ If the user already has their own life or career structure in Notion (for exampl
   "version": 1,
   "owner": {
     "name": "Full Name",
-    "preferred_name": "Nickname used to sign letters",
-    "email": "optional, for matching sent mail",
-    "phone": "optional",
+    "first_name": "Given name",
+    "preferred_name": "Name the owner likes to be called, if different (e.g. a nickname)",
+    "email": "optional, for matching sent mail and for the cover letter close",
+    "phone": "optional, international format, e.g. +61 400 000 000",
+    "phone_local": "optional, national format for jobs in the owner's own country, e.g. 0400 000 000",
+    "phone_country": "ISO code of the country the phone number belongs to, e.g. AU",
     "location": "City, Country",
     "linkedin": "optional URL",
     "website": "optional URL"
@@ -83,6 +86,12 @@ If the user already has their own life or career structure in Notion (for exampl
     "No orphan words: a bullet or paragraph must not end with one or two words alone on its last line; tighten the wording instead.",
     "No generic claims (e.g. 'uses AI tools daily'); cite something specific the owner built or did."
   ],
+  "cover_letter": {
+    "sign_off_name": "preferred",
+    "closing": "Warm regards,",
+    "contact_in_close": true,
+    "emphasise_contact": true
+  },
   "age_bias": {
     "state_total_years": "senior_only",
     "early_career_years": false,
@@ -138,6 +147,14 @@ If the user already has their own life or career structure in Notion (for exampl
 ```
 
 Below the JSON block, add a short plain-language explanation for the user of what each part does and a note that they can edit it.
+
+### Cover letter options
+- `cover_letter.sign_off_name`: which name signs every cover letter. `"first"` uses `owner.first_name`, `"preferred"` uses `owner.preferred_name` (falling back to the first name), and `"full"` uses `owner.name`. Setup asks the user to choose.
+- `cover_letter.closing`: the sign-off line, e.g. "Warm regards," or "Kind regards,".
+- `cover_letter.contact_in_close`: if true, the closing paragraph invites contact and gives the phone and email.
+- `cover_letter.emphasise_contact`: if true, the phone number is bold and the email address is italic in that paragraph, so a reader's eye finds them quickly.
+- **Phone format by country.** For a job in the same country as `owner.phone_country`, use `owner.phone_local` (national format, without the international prefix). For a job in another country, or a remote role for an overseas employer, use `owner.phone` (full international format). If `phone_local` is missing, derive it from `phone` by dropping the country code and adding the national trunk prefix where that country uses one (e.g. 0 in Australia, New Zealand and the UK; none in the US or Canada).
+- Existing settings without a `cover_letter` block behave as `{"sign_off_name": "preferred", "closing": "Kind regards,", "contact_in_close": true, "emphasise_contact": true}`.
 
 ## My Experiences database
 

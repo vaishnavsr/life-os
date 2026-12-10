@@ -36,9 +36,12 @@ Headings, labels, role titles and role intros are always kept with the next para
 so a title never sits alone at the bottom of a page.
 
 content.json uses the same format as build_docs.py (owner, files, resume, cover_letter).
+Cover letter paragraphs may use inline **bold** and *italic* markers (e.g. for the phone
+number and email address in the closing paragraph).
 """
 import copy
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -49,6 +52,24 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.text.paragraph import Paragraph
 from docx.text.run import Run
+
+INLINE = re.compile(r"(\*\*[^*]+\*\*|\*[^*]+\*)")
+
+
+def inline_runs(text, bold=None):
+    """Split text with **bold** and *italic* markers into (text, bold, italic) runs."""
+    out = []
+    for part in INLINE.split(text):
+        if not part:
+            continue
+        if part.startswith("**") and part.endswith("**") and len(part) > 4:
+            out.append((part[2:-2], True, None))
+        elif part.startswith("*") and part.endswith("*") and len(part) > 2:
+            out.append((part[1:-1], bold, True))
+        else:
+            out.append((part, bold, None))
+    return out
+
 
 HEADINGS = {"summary": "SUMMARY", "selected_impact": "Selected impact:", "capabilities": "CORE CAPABILITIES",
             "experience": "PROFESSIONAL WORK HISTORY", "early_career": "EARLY CAREER", "education": "EDUCATION"}
@@ -80,7 +101,7 @@ class Filler:
 
     @staticmethod
     def set_runs(p, texts):
-        """texts: list of (text, bold or None). Reuse the first run's formatting."""
+        """texts: list of (text, bold or None) or (text, bold, italic). Reuse the first run's formatting."""
         runs = p._p.findall(qn("w:r"))
         if runs:
             proto_r = copy.deepcopy(runs[0])
@@ -98,7 +119,9 @@ class Filler:
         for el in list(p._p):
             if el.tag in (qn("w:r"), qn("w:hyperlink")):
                 p._p.remove(el)
-        for t, b in texts:
+        for item in texts:
+            t, b = item[0], item[1]
+            it = item[2] if len(item) > 2 else None
             r = copy.deepcopy(proto_r)
             for el in list(r):
                 if el.tag != qn("w:rPr"):
@@ -108,6 +131,8 @@ class Filler:
             run.text = t
             if b is not None:
                 run.bold = b
+            if it is not None:
+                run.italic = it
         return p
 
     def add_table_lines(self, table_index, lines, cell=(0, 0)):
@@ -283,9 +308,9 @@ def fill_cover_letter(m, c, out):
             f.add("blank", [])
         if isinstance(para, dict):
             # Selection-criteria style: bold lead-in, then the evidence, in one paragraph.
-            f.add("body", [(para.get("lead", "").rstrip() + " ", True), (para.get("text", ""), False)])
+            f.add("body", [(para.get("lead", "").rstrip() + " ", True)] + inline_runs(para.get("text", ""), False))
         else:
-            f.add("body", [(para, None)])
+            f.add("body", inline_runs(para))
     if "blank" in f.proto:
         f.add("blank", [])
     f.add("closing", [(cl.get("closing", "Kind regards,"), None)])
