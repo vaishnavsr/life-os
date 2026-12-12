@@ -179,7 +179,7 @@ Below the JSON block, add a short plain-language explanation for the user of wha
 ### Targets and job scout options
 - `targets.roles`, `level`, `industries` and `locations` decide which job-alert listings job-scout suggests. `min_contract_months` (default 6) skips short contracts, and `exclude_terms` skips listings containing any of those words.
 - `targets.check_fit_industries` and `check_fit_rule` (both empty by default): jobs from employers in these industries are still captured and suggested, but flagged "Check fit", and the drafter waits for the user's go-ahead before drafting them. Use it for industries the user is unsure about, e.g. on values grounds.
-- `targets.watch_list`: optional careers-page URLs that job-scout checks each run. Pages that block automated reading are skipped.
+- `targets.watch_list`: optional careers-page URLs or employer names that job-scout checks each run. Pages that block automated reading are skipped.
 - `targets.max_suggestions_per_day` (default 5): the most SUGGESTED rows job-scout adds per run.
 - `job_alerts.enabled` (default true) turns job-scout on or off. `gmail_label` and `senders` (both optional) help it find alerts, e.g. if the user files them under a label with a Gmail filter.
 - Settings without these fields behave as the defaults above, with check-fit off.

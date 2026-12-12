@@ -28,7 +28,7 @@ Re-read the Pipeline's STATUS options. If there's no "SUGGESTED" option, add it 
    - by sender, using `job_alerts.senders` plus the usual job-alert senders of the boards in `targets.job_boards` (e.g. SEEK, LinkedIn, Indeed, Jora);
    - by subject words such as "job alert", "new jobs for you", "jobs matching".
    Open each alert and read every listing in it, not just the first few or the snippet. For each listing, note the title, employer (or "recruiter, client unnamed"), location, work type, salary if shown, closing date if shown, and the link.
-3. **Check the watch list** (optional). For each URL in `targets.watch_list`, fetch the careers page with WebFetch. Skip any page that blocks automated reading or needs a sign-in; don't retry it and don't use workarounds. List skipped pages in the summary in one line.
+3. **Check the watch list** (optional). Each entry in `targets.watch_list` is a careers-page URL or an employer name. Fetch URLs with WebFetch; for a name, find the employer's official careers page with WebSearch first. Skip any page that blocks automated reading or needs a sign-in; don't retry it and don't use workarounds. List skipped pages in the summary in one line.
 4. **Filter.** Keep a listing only if it fits `targets`:
    - the role matches `targets.roles` or is clearly similar in substance and level (e.g. strategy, transformation or commercial roles for a strategy manager);
    - the level isn't more junior than `targets.level` (default: skip graduate, intern, junior and entry-level roles);
