@@ -8,6 +8,30 @@ To update: in Claude, plugins installed from the `vaishnavsr/life-os` marketplac
 
 ---
 
+## Career OS 0.7.1 (2026-12-12)
+
+### Added
+- **New skill: job-scout.** Reads every listing in the user's job-alert emails (SEEK, LinkedIn, Indeed and others), plus an optional `targets.watch_list` of careers pages, and adds the best few matches (`targets.max_suggestions_per_day`, default 5) to the Pipeline as **SUGGESTED**, each with a one-line fit note. It skips duplicates at any status, junior roles, short contracts (`targets.min_contract_months`, default 6) and anything in `targets.exclude_terms`. It never uses 00 - INBOX and never touches email. Turn it off with `job_alerts.enabled`.
+- **SUGGESTED status** before 00 - INBOX. Setup creates it, and job-scout adds it to existing Pipelines that lack it. The drafter never drafts SUGGESTED rows.
+- **Stale rule option** (`stale_rule`). Rows at 02 with no employer email for `days_without_reply` days (default 45) are suggested for 09 or 12 (`action: "suggest"`, the default) or moved to 09 automatically (`"move_to_09"`). The check runs weekly by default, or on every run (`when: "every_run"`). Setup asks which the user prefers.
+- **Silent interview flags.** Jobs at 03–07 with no email for that long are flagged with a suggestion to follow up. They are never moved.
+- **On hold is not a rejection.** Emails saying a role is paused, on hold or frozen keep the job's status, log the reason and any follow-up date, and remind the user when the follow-up date comes round.
+- **Check-fit industries option** (`targets.check_fit_industries`, `targets.check_fit_rule`, empty by default). Jobs from those industries are still captured and suggested with a "Check fit" note, but the drafter waits for the user's go-ahead before drafting them.
+- Each scheduled run's summary starts with the **Career OS version** it ran on.
+
+### Changed
+- **Writing rules for everyone** in the drafter: describe the decision work, not the paperwork; say what an endorsement led to; no filler claims; short, plain resume bullets with one point each.
+- **Fill the page limit.** If the resume's last page ends well short, the drafter adds more relevant stories until it is close to full, without padding.
+- Cover letter address blocks keep each line short and split long titles over two lines.
+- Calendar events created for interviews never get an automatic video-call link (such as Google Meet). Only the employer's own link is used.
+- Settings changes always say where they landed (the user's Career OS – Settings page or their scheduled task).
+- The default scheduled run now does the email check, then job-scout, then drafting, then the story tidy.
+
+### Upgrade notes
+- Refresh Career OS. Existing settings keep working: without the new blocks, job-scout is on, the stale rule only suggests (weekly), and check-fit is off. To use job-scout in an existing scheduled run, say "change my schedule" or "change my Career OS settings", or add a job-scout step to your scheduled task's prompt before drafting.
+
+---
+
 ## Career OS 0.7.0 (2026-12-10)
 
 ### Added

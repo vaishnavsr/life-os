@@ -23,18 +23,20 @@ Create a task list for the user with these stages, and tick them off as you go.
 Ask (spread over two rounds if needed):
 1. **Where are they job hunting?** This sets country, currency, spelling, page size (A4 or US Letter) and default job boards. Offer the common options; infer timezone from location, or confirm it.
 2. **What level of roles?** E.g. graduate/junior, manager, senior manager/director, executive. This sets the age-bias rule. For manager level and below, never state total years of experience and list early-career roles without years. For clearly senior roles, years of experience may be used.
-3. **Target roles and industries.** Free text; this drives research sources and story selection.
+3. **Target roles, industries and locations.** Free text; this drives research sources, story selection and job-scout suggestions. Also ask whether there are any industries they'd want flagged before Claude drafts for them (e.g. for values reasons). Save those as `targets.check_fit_industries` with their reason as `targets.check_fit_rule`; leave both empty if none.
 4. **Calendar**: when an interview invite arrives, should Claude add the interview and a 45-minute prep slot the day before, the interview only, or leave the calendar alone? Events go on their own calendar with no invitations. Only ask if calendar tools are connected; otherwise record "off" and mention they can connect Google Calendar later.
 5. **Library or paid research databases?** E.g. IBISWorld through a state library, or a university database. Optional. Record how they access it (always through their own signed-in browser session; never store their password).
 Then collect owner details for the resume header: full name, first name, preferred name (if they go by something else), phone, city, LinkedIn, website. Read these from their resume in Stage 3 where possible and only ask for what's missing. Store the phone in both international format (`owner.phone`) and national format (`owner.phone_local`), with `owner.phone_country`; cover letters use the national format for jobs in the same country and the international format for jobs abroad.
-6. **Cover letter sign-off.** Ask: "How would you like to sign off your cover letters?" with options: your first name, your preferred name (show the one they gave), or your full name. Save the answer as `cover_letter.sign_off_name` ("first", "preferred" or "full"), and their preferred closing (default "Warm regards,") as `cover_letter.closing`. Mention that the closing paragraph will give their phone in bold and email in italics so recruiters can find them quickly, and record `cover_letter.emphasise_contact` (default true) if they'd rather turn that off.
+6. **Job alerts.** Ask whether Claude should suggest new roles from their job-alert emails (SEEK, LinkedIn, Indeed and so on). If yes, set `job_alerts.enabled` to true, suggest they create alerts for their target roles on each board they use, sent to the email Claude reads, and offer to add a short `targets.watch_list` of careers pages. Suggestions arrive as SUGGESTED rows; nothing is drafted until they move one to 00 - INBOX.
+7. **Applications with no reply.** Ask: "When an application has had no reply for a while, should Claude just tell you, or move it to Rejected for you?" Save `stale_rule.action` as "suggest" (the default) or "move_to_09", with `days_without_reply` (default 45) and `when` ("weekly" by default, or "every_run").
+8. **Cover letter sign-off.** Ask: "How would you like to sign off your cover letters?" with options: your first name, your preferred name (show the one they gave), or your full name. Save the answer as `cover_letter.sign_off_name` ("first", "preferred" or "full"), and their preferred closing (default "Warm regards,") as `cover_letter.closing`. Mention that the closing paragraph will give their phone in bold and email in italics so recruiters can find them quickly, and record `cover_letter.emphasise_contact` (default true) if they'd rather turn that off.
 
 ## Stage 2: Build the Notion workspace
 - Ask where to put it: under a page they name, or as a new top-level page. If they don't mind, create it as a top-level private page.
 - Also check whether the user already has a life or career structure (e.g. a "My Contribs" page, or Check / Change / Concentrate sections). If so, offer to build inside it and reuse their pages.
 - Otherwise create the **Career OS** page with three callout sections (A. CHECK, B. CHANGE, C. CONCENTRATE), exactly as in the workspace layout in the reference. In order:
   1. the **My Experiences** database (under Check), using the schema exactly, including property descriptions and seed SKILLS options, with VALUE ($) in their currency where Notion supports it;
-  2. the **Job Pipeline** database (under Change) with the 13 statuses in order and a board view grouped by STATUS;
+  2. the **Job Pipeline** database (under Change) with the 14 statuses in order (SUGGESTED first) and a board view grouped by STATUS;
   3. under the Job Pipeline page, "Templates – Resume & Cover Letter" and "Career OS – Settings";
   4. the **Career Check-ins** database (DATE, STATUS: Behind / Risk / Track, RESULTS, ACTIONS) and the placeholder pages Aspirations, Discussions, Networks, Profession, Voluntary and Creations, each with a one-line description of what it will hold;
   5. "How to use Career OS".
@@ -74,10 +76,11 @@ Everyone has their own layout preference, so default to the user's own.
 
 ## Stage 5: Background runs (the user chooses)
 Ask how hands-off they want to be, then create exactly what they pick. If scheduled-task tools are missing, skip to the last bullet.
-- **Offer the default as a starting point**: one scheduled task, once a day on weekdays only (Monday to Friday, nothing on weekends), at about 7:37am in their timezone. Each run does all three jobs in order:
+- **Offer the default as a starting point**: one scheduled task, once a day on weekdays only (Monday to Friday, nothing on weekends), at about 7:37am in their timezone. Each run does these jobs in order:
   1. the email status check (pipeline-status-tracker);
-  2. drafting everything in the Inbox (job-application-drafter);
-  3. tidying draft stories (story-interviewer, background-tidy mode).
+  2. suggesting new roles from job alerts (job-scout), if `job_alerts.enabled`;
+  3. drafting everything in the Inbox (job-application-drafter);
+  4. tidying draft stories (story-interviewer, background-tidy mode).
   That's five runs a week, which fits within plan limits on scheduled runs.
 - **Let them change any part**:
   - the time;
@@ -87,10 +90,11 @@ Ask how hands-off they want to be, then create exactly what they pick. If schedu
   - no schedule at all.
 - **Create the tasks**:
   - use minutes off the hour (e.g. :07, :41, :23), and run in the cloud unless their library database or local folder needs their computer;
-  - write each prompt as a standalone instruction that names the skill to invoke and states the hard limits (never send email, never submit applications, never type passwords), ending with a SendUserMessage summary;
+  - write each prompt as a standalone instruction that names the skill to invoke and states the hard limits (never send email, never submit applications, never type passwords), ending with a SendUserMessage summary whose first line names the Career OS version the run used (from the installed plugin's `.claude-plugin/plugin.json`);
   - tell them which approval setting each task got and, if runs will ask for approval, that they can switch the task to automatic approval in its settings.
 - **Record the schedule in Settings**, including each task's ID, so it can be changed later.
-- **Existing users without the newer settings**: when they say "change my Career OS settings", or another skill finds no `cover_letter` block or `owner.phone_local`, ask the sign-off question above once and fill in the missing fields.
+- **Existing users without the newer settings**: when they say "change my Career OS settings", or another skill finds no `cover_letter` block or `owner.phone_local`, ask the sign-off question above once and fill in the missing fields. If the Pipeline has no SUGGESTED status, add it as the first option. Offer the job alerts and no-reply questions once if `job_alerts` or `stale_rule` are missing, and add job-scout to their scheduled task if they want it.
+- **Say where every change landed.** After any settings change, tell the user in one line that it was saved in their Career OS – Settings page in Notion (or their scheduled task, if that's what changed). Never say a rule is "updated" without saying where.
 - **Later changes** ("change my schedule", "run drafting once a day", "pause the email check"): list the existing scheduled tasks and update or pause the matching ones. Never create duplicates. Then update the schedule in Settings.
 - **If no scheduling tools exist**, explain that everything works on demand ("process my inbox", "check my email for job updates").
 

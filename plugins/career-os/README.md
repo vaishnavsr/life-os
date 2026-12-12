@@ -43,7 +43,8 @@ Claude will then:
 ## Day to day
 - **Found a job?** In the Seek, LinkedIn or Indeed app, tap **Share → Notion**, choose Job Pipeline and set STATUS to **00 - INBOX**. For LinkedIn, also paste the description into the page.
 - **Drafts appear** in Notion at the next run, with status **01 - DRAFT**. Review them, ask for tweaks, then apply yourself.
-- **Statuses update** from your email: screening, interviews, case studies, offers and rejections.
+- **New roles are suggested** from your job-alert emails as SUGGESTED rows, each with a fit note. Move the ones you want to 00 - INBOX to have them drafted.
+- **Statuses update** from your email: screening, interviews, case studies, offers and rejections. Applications with no reply for a while are listed (or, if you choose, moved to Rejected), and "on hold" emails are kept open with a follow-up date.
 - **Add stories** any time by saying "let's add a story", or by pasting a voice-memo transcript.
 
 ## How Career OS is organised: Check, Change, Concentrate
@@ -61,6 +62,7 @@ Life OS splits every life area into three parts. Spend about 80% of your effort 
 |---|---|
 | career-setup | One-time setup from nothing; also changes settings and your schedule |
 | story-interviewer | Interviews you and writes structured stories (background, challenge, actions, outcome) |
+| job-scout | Suggests new roles from your job-alert emails and an optional watch list of careers pages |
 | job-application-drafter | Research, resume and cover letter for every job in the Inbox |
 | pipeline-status-tracker | Reads email, moves jobs through the pipeline, and adds interviews and prep slots to your calendar |
 | interview-prep | Prepares you for and debriefs each interview, one job at a time, using the interview coach and your own stories |

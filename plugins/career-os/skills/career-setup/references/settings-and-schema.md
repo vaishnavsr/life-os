@@ -32,7 +32,7 @@ If the user already has their own life or career structure in Notion (for exampl
 1. Search Notion for the page titled exactly **"Career OS – Settings"**. If it isn't found, also try the legacy title "Job Search OS – Settings". If several pages match, prefer the one under the Job Pipeline or Career OS page.
 2. Fetch it and parse the first JSON code block. That object is `settings`.
 3. If no page is found, stop and tell the user to say "set up Career OS" first. Never guess IDs.
-4. Re-read the Pipeline STATUS options from the data source on every run, because users rename them. Treat the settings `statuses` list as the intended meaning, matched by number prefix (00, 01, …).
+4. Re-read the Pipeline STATUS options from the data source on every run, because users rename them. Treat the settings `statuses` list as the intended meaning, matched by number prefix (00, 01, …); SUGGESTED, which has no number, is matched by name.
 
 ## Settings JSON
 
@@ -75,7 +75,7 @@ If the user already has their own life or career structure in Notion (for exampl
     "creations_page_id": "optional"
   },
   "statuses": [
-    "00 - INBOX", "01 - DRAFT", "02 - SUBMITTED", "03 - INT SCREEN", "04 - INT FIT",
+    "SUGGESTED", "00 - INBOX", "01 - DRAFT", "02 - SUBMITTED", "03 - INT SCREEN", "04 - INT FIT",
     "05 - INT CASE", "06 - INT FINAL", "07 - NEGOTIATION", "08 - ACCEPTED",
     "09 - REJECTED - FIRM", "10 - REJECTED - ME", "11 - ARCHIVED", "12 - EXPIRED"
   ],
@@ -99,8 +99,28 @@ If the user already has their own life or career structure in Notion (for exampl
   },
   "targets": {
     "roles": ["e.g. Strategy Manager"],
+    "level": "e.g. manager",
     "industries": ["e.g. Energy", "Banking"],
-    "job_boards": ["e.g. Seek", "LinkedIn"]
+    "locations": ["e.g. Melbourne", "remote or hybrid from Melbourne"],
+    "job_boards": ["e.g. Seek", "LinkedIn"],
+    "min_contract_months": 6,
+    "exclude_terms": [],
+    "check_fit_industries": [],
+    "check_fit_rule": "",
+    "watch_list": [],
+    "max_suggestions_per_day": 5
+  },
+  "job_alerts": {
+    "enabled": true,
+    "gmail_label": "",
+    "senders": []
+  },
+  "stale_rule": {
+    "enabled": true,
+    "applies_to_status": "02 - SUBMITTED",
+    "days_without_reply": 45,
+    "action": "suggest",
+    "when": "weekly"
   },
   "template": {
     "mode": "own",
@@ -156,6 +176,23 @@ Below the JSON block, add a short plain-language explanation for the user of wha
 - **Phone format by country.** For a job in the same country as `owner.phone_country`, use `owner.phone_local` (national format, without the international prefix). For a job in another country, or a remote role for an overseas employer, use `owner.phone` (full international format). If `phone_local` is missing, derive it from `phone` by dropping the country code and adding the national trunk prefix where that country uses one (e.g. 0 in Australia, New Zealand and the UK; none in the US or Canada).
 - Existing settings without a `cover_letter` block behave as `{"sign_off_name": "preferred", "closing": "Kind regards,", "contact_in_close": true, "emphasise_contact": true}`.
 
+### Targets and job scout options
+- `targets.roles`, `level`, `industries` and `locations` decide which job-alert listings job-scout suggests. `min_contract_months` (default 6) skips short contracts, and `exclude_terms` skips listings containing any of those words.
+- `targets.check_fit_industries` and `check_fit_rule` (both empty by default): jobs from employers in these industries are still captured and suggested, but flagged "Check fit", and the drafter waits for the user's go-ahead before drafting them. Use it for industries the user is unsure about, e.g. on values grounds.
+- `targets.watch_list`: optional careers-page URLs that job-scout checks each run. Pages that block automated reading are skipped.
+- `targets.max_suggestions_per_day` (default 5): the most SUGGESTED rows job-scout adds per run.
+- `job_alerts.enabled` (default true) turns job-scout on or off. `gmail_label` and `senders` (both optional) help it find alerts, e.g. if the user files them under a label with a Gmail filter.
+- Settings without these fields behave as the defaults above, with check-fit off.
+
+### Stale rule options
+- `stale_rule.action`: `"suggest"` (default) lists rows at `applies_to_status` with no employer email for more than `days_without_reply` days and suggests 09 or 12; `"move_to_09"` moves them to 09 - REJECTED - FIRM automatically, with a NOTES line.
+- `stale_rule.when`: `"weekly"` (default, on `schedule.weekly_review_day`) or `"every_run"`.
+- Rows at 03–07 are never moved by this rule, only flagged when silent for longer than `days_without_reply`. Jobs marked on hold are skipped until their follow-up date.
+- Settings without a `stale_rule` block behave as the defaults above.
+
+### Telling the user where a change landed
+When the user asks for a rule or preference change ("change my Career OS settings", or a reply to a run summary), make it in this Settings page and say so plainly, e.g. "Saved in your Career OS – Settings in Notion." Never say a rule is "updated" without saying where. Changes to how the plugin itself works can only be made in the plugin on GitHub; say that rather than implying a Settings change does it.
+
 ## My Experiences database
 
 Title property: **MY ROLE**. Property names are in capitals so they match across skills.
@@ -192,7 +229,7 @@ Title property: **ROLE**, written as "<Employer>, <Role>".
 |---|---|---|
 | ROLE | title | "<Employer>, <Role>" |
 | EMPLOYER | text | |
-| STATUS | select | The 13 options in the settings `statuses` list, in order. 00 grey, 01 green, 02 pink, 03–06 blue/grey/orange, 07 yellow, 08 red, 09 brown, 10 green, 11 orange, 12 purple. |
+| STATUS | select | The 14 options in the settings `statuses` list, in order. SUGGESTED pink, 00 grey, 01 green, 02 pink, 03–06 blue/grey/orange, 07 yellow, 08 red, 09 brown, 10 green, 11 orange, 12 purple. |
 | URL | url | Job ad link. Use the property name "URL", written `userDefined:URL` in tool calls. |
 | APP. DUE | date | Closing date |
 | EMPLOYER DESC. | text | One paragraph on the employer, in the owner's currency |
@@ -211,6 +248,7 @@ Create a board view grouped by STATUS, sorted by STATUS ascending.
 
 | Status | Meaning | Who sets it |
 |---|---|---|
+| SUGGESTED | Found in a job alert or on a watch-list page; not drafted. The user moves it to 00 to have it drafted, or to 12 if not interested | job-scout |
 | 00 - INBOX | Saved by the user, waiting for drafting | User (phone share sheet or manually) |
 | 01 - DRAFT | Research, resume and cover letter attached; ready for review | job-application-drafter |
 | 02 - SUBMITTED | Applied | User, or pipeline-status-tracker from a confirmation email |
