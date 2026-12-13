@@ -25,20 +25,20 @@
 </hook>
 <hook NAME="accessories/plugins/AutomaticLayout.properties" VALUE="ALL"/>
  <node TEXT="EBIT: residential electricity ($)" ID="ID_2" POSITION="bottom_or_right">
-  <node TEXT="EBIT / NMI p.a. ($)" ID="ID_3">
-   <node TEXT="Avg. GM / NMI p.a. ($)" ID="ID_4">
-    <node TEXT="Avg. Fixed Rev (Supply Charges) / NMI p.a. ($)" ID="ID_5" BACKGROUND_COLOR="#cccccc">
+  <node TEXT="EBIT / customer connection p.a. ($)" ID="ID_3">
+   <node TEXT="Avg. GM / customer connection p.a. ($)" ID="ID_4">
+    <node TEXT="Avg. Fixed Rev (Supply Charges) / customer connection p.a. ($)" ID="ID_5" BACKGROUND_COLOR="#cccccc">
     </node>
-    <node TEXT="- Avg. Fixed COGS (Supply Costs) / NMI p.a. ($)" ID="ID_6" BACKGROUND_COLOR="#cccccc">
+    <node TEXT="- Avg. Fixed COGS (Supply Costs) / customer connection p.a. ($)" ID="ID_6" BACKGROUND_COLOR="#cccccc">
     </node>
-    <node TEXT="+ Avg. Variable Rev (Std) / NMI p.a. ($)" ID="ID_7">
+    <node TEXT="+ Avg. Variable Rev (Std) / customer connection p.a. ($)" ID="ID_7">
      <node TEXT="Avg. Price (Std) ($ / MWh)" ID="ID_8">
      </node>
-     <node TEXT="X Avg. Consumption / NMI p.a. (MWh / NMI)" ID="ID_9">
+     <node TEXT="X Avg. Consumption / customer connection p.a. (MWh / customer connection)" ID="ID_9">
      <font BOLD="true" ITALIC="true"/>
      </node>
     </node>
-    <node TEXT="- Avg. Variable COGS (Std) / NMI p.a. ($)" ID="ID_10">
+    <node TEXT="- Avg. Variable COGS (Std) / customer connection p.a. ($)" ID="ID_10">
      <node TEXT="[ Avg. Energy Transfer Price ($ / MWh)" ID="ID_11">
      </node>
      <node TEXT="+ Avg. Network Costs Variable ($ / MWh)" ID="ID_12">
@@ -55,49 +55,49 @@
      </node>
      <node TEXT="+ Avg. Metering Costs ($ / MWh) ]" ID="ID_18">
      </node>
-     <node TEXT="X Avg. Consumption / NMI p.a. (MWh / NMI)" ID="ID_19">
+     <node TEXT="X Avg. Consumption / customer connection p.a. (MWh / customer connection)" ID="ID_19">
      <font BOLD="true" ITALIC="true"/>
      </node>
     </node>
-    <node TEXT="+ Avg. Variable Rev (Demand) / NMI p.a. ($)" ID="ID_20" BACKGROUND_COLOR="#ffccff">
+    <node TEXT="+ Avg. Variable Rev (Demand) / customer connection p.a. ($)" ID="ID_20" BACKGROUND_COLOR="#ffccff">
      <node TEXT="Avg. Retail Demand Charge Rate ($ / kW)" ID="ID_21" BACKGROUND_COLOR="#ffccff">
      </node>
-     <node TEXT="X Avg. Peak Demand / NMI p.a. (kW)" ID="ID_22" BACKGROUND_COLOR="#ffccff">
+     <node TEXT="X Avg. Peak Demand / customer connection p.a. (kW)" ID="ID_22" BACKGROUND_COLOR="#ffccff">
      <font BOLD="true" ITALIC="true"/>
      </node>
     </node>
-    <node TEXT="- Avg. Variable COGS (Demand) / NMI p.a. ($)" ID="ID_23" BACKGROUND_COLOR="#ffccff">
+    <node TEXT="- Avg. Variable COGS (Demand) / customer connection p.a. ($)" ID="ID_23" BACKGROUND_COLOR="#ffccff">
      <node TEXT="Avg. Network Demand Charge Rate ($ / kW)" ID="ID_24" BACKGROUND_COLOR="#ffccff">
      </node>
-     <node TEXT="X Avg. Peak Demand / NMI p.a. (kW)" ID="ID_25" BACKGROUND_COLOR="#ffccff">
+     <node TEXT="X Avg. Peak Demand / customer connection p.a. (kW)" ID="ID_25" BACKGROUND_COLOR="#ffccff">
      <font BOLD="true" ITALIC="true"/>
      </node>
     </node>
-    <node TEXT="+ Avg. Variable Rev (Solar) / NMI p.a. ($)" ID="ID_26" BACKGROUND_COLOR="#ffffcc">
+    <node TEXT="+ Avg. Variable Rev (Solar) / customer connection p.a. ($)" ID="ID_26" BACKGROUND_COLOR="#ffffcc">
      <node TEXT="Avg. Energy Transfer Price ($ / MWh)" ID="ID_27" BACKGROUND_COLOR="#ffffcc">
      </node>
-     <node TEXT="X Avg. Solar Exported / NMI (MWh p.a.)" ID="ID_28" BACKGROUND_COLOR="#ffffcc">
+     <node TEXT="X Avg. Solar Exported / customer connection (MWh p.a.)" ID="ID_28" BACKGROUND_COLOR="#ffffcc">
      <font BOLD="true" ITALIC="true"/>
      </node>
     </node>
-    <node TEXT="- Avg. Solar COGS p.a. ($ / NMI)" ID="ID_29" BACKGROUND_COLOR="#ffffcc">
+    <node TEXT="- Avg. Solar COGS p.a. ($ / customer connection)" ID="ID_29" BACKGROUND_COLOR="#ffffcc">
      <node TEXT="Avg. Solar FIT ($ / MWh)" ID="ID_30" BACKGROUND_COLOR="#ffffcc">
      </node>
-     <node TEXT="X Avg. Solar Exported / NMI (MWh p.a.)" ID="ID_31" BACKGROUND_COLOR="#ffffcc">
+     <node TEXT="X Avg. Solar Exported / customer connection (MWh p.a.)" ID="ID_31" BACKGROUND_COLOR="#ffffcc">
      <font BOLD="true" ITALIC="true"/>
      </node>
     </node>
    </node>
-   <node TEXT="- Avg. OPEX / NMI p.a. ($)" ID="ID_32" BACKGROUND_COLOR="#ffcccc">
-    <node TEXT="Avg. CTA / NMI p.a. ($)" ID="ID_33" BACKGROUND_COLOR="#ffcccc">
-     <node TEXT="Avg. Attributable Acq. Marketing Costs p.a. / NMI, by state ($ / NMI)" ID="ID_34">
+   <node TEXT="- Avg. OPEX / customer connection p.a. ($)" ID="ID_32" BACKGROUND_COLOR="#ffcccc">
+    <node TEXT="Avg. CTA / customer connection p.a. ($)" ID="ID_33" BACKGROUND_COLOR="#ffcccc">
+     <node TEXT="Avg. Attributable Acq. Marketing Costs p.a. / customer connection, by state ($ / customer connection)" ID="ID_34">
      </node>
-     <node TEXT="+ Avg. Non-Attributable Acq. Marketing Costs p.a. / NMI ($ / NMI)" ID="ID_35" BACKGROUND_COLOR="#ffcccc">
+     <node TEXT="+ Avg. Non-Attributable Acq. Marketing Costs p.a. / customer connection ($ / customer connection)" ID="ID_35" BACKGROUND_COLOR="#ffcccc">
       <node TEXT="Assume 55% Acq. spend - Is this consistent across all states?" ID="ID_36" BACKGROUND_COLOR="#a0f0e8">
       <font BOLD="false" ITALIC="true"/>
       </node>
      </node>
-     <node TEXT="+ Avg. Channel Costs (incl. Commission) p.a. / NMI ($ / NMI)" ID="ID_37">
+     <node TEXT="+ Avg. Channel Costs (incl. Commission) p.a. / customer connection ($ / customer connection)" ID="ID_37">
       <node TEXT="Does this vary by state significantly?" ID="ID_38" BACKGROUND_COLOR="#a0f0e8">
       <font BOLD="false" ITALIC="true"/>
       </node>
@@ -106,57 +106,57 @@
       </node>
      </node>
     </node>
-    <node TEXT="+ Avg. CTS / NMI p.a. ($)" ID="ID_40" BACKGROUND_COLOR="#ffcccc">
-     <node TEXT="Retailing Cost / NMI p.a. ($)" ID="ID_41" BACKGROUND_COLOR="#ffcccc">
+    <node TEXT="+ Avg. CTS / customer connection p.a. ($)" ID="ID_40" BACKGROUND_COLOR="#ffcccc">
+     <node TEXT="Retailing Cost / customer connection p.a. ($)" ID="ID_41" BACKGROUND_COLOR="#ffcccc">
      </node>
-     <node TEXT="+ Avg. Attributable Ret. Marketing Costs p.a. / NMI, by state ($ / NMI)" ID="ID_42">
+     <node TEXT="+ Avg. Attributable Ret. Marketing Costs p.a. / customer connection, by state ($ / customer connection)" ID="ID_42">
      </node>
-     <node TEXT="+ Avg. Non-Attributable Ret. Marketing Costs p.a. / NMI ($ / NMI)" ID="ID_43">
+     <node TEXT="+ Avg. Non-Attributable Ret. Marketing Costs p.a. / customer connection ($ / customer connection)" ID="ID_43">
       <node TEXT="Is 45% consistent across all states?" ID="ID_44" BACKGROUND_COLOR="#a0f0e8">
       <font BOLD="false" ITALIC="true"/>
       </node>
      </node>
     </node>
-    <node TEXT="+ Avg. B&amp;DDE / NMI p.a. ($)" ID="ID_45" BACKGROUND_COLOR="#ffcccc">
+    <node TEXT="+ Avg. B&amp;DDE / customer connection p.a. ($)" ID="ID_45" BACKGROUND_COLOR="#ffcccc">
     </node>
    </node>
   </node>
-  <node TEXT="X No. of NMIs (#)" ID="ID_46">
-   <node TEXT="No. of NMIs - SO (#)" ID="ID_47">
+  <node TEXT="X No. of customer connections (#)" ID="ID_46">
+   <node TEXT="No. of customer connections - SO (#)" ID="ID_47">
    </node>
-   <node TEXT="+ No. of NMIs - Disc (#)" ID="ID_48">
+   <node TEXT="+ No. of customer connections - Disc (#)" ID="ID_48">
    </node>
-   <node TEXT="+ No. of NMIs - Leg. (#)" ID="ID_49">
+   <node TEXT="+ No. of customer connections - Leg. (#)" ID="ID_49">
    </node>
-   <node TEXT="+ No. of NMIs - Acq. (#)" ID="ID_50">
+   <node TEXT="+ No. of customer connections - Acq. (#)" ID="ID_50">
    </node>
   </node>
  </node>
  <node TEXT="+ EBIT: residential gas ($)" ID="ID_51" POSITION="bottom_or_right">
-  <node TEXT="EBIT / NMI p.a. ($)" ID="ID_52">
-   <node TEXT="Avg. Fixed Rev (Supply Charges) / NMI p.a. ($)" ID="ID_53" BACKGROUND_COLOR="#cccccc">
+  <node TEXT="EBIT / customer connection p.a. ($)" ID="ID_52">
+   <node TEXT="Avg. Fixed Rev (Supply Charges) / customer connection p.a. ($)" ID="ID_53" BACKGROUND_COLOR="#cccccc">
    </node>
-   <node TEXT="- Avg. Fixed COGS (Supply Costs) / NMI p.a. ($)" ID="ID_54" BACKGROUND_COLOR="#cccccc">
+   <node TEXT="- Avg. Fixed COGS (Supply Costs) / customer connection p.a. ($)" ID="ID_54" BACKGROUND_COLOR="#cccccc">
    </node>
-   <node TEXT="+ Avg. Variable Rev (Step 1) / NMI p.a. ($)" ID="ID_55" BACKGROUND_COLOR="#ffccff">
+   <node TEXT="+ Avg. Variable Rev (Step 1) / customer connection p.a. ($)" ID="ID_55" BACKGROUND_COLOR="#ffccff">
     <node TEXT="Avg. Price (Step 1) ($ / MJ)" ID="ID_56" BACKGROUND_COLOR="#ffccff">
     </node>
-    <node TEXT="X Avg. Consumption (Step 1) / NMI p.a. (MJ / NMI)" ID="ID_57" BACKGROUND_COLOR="#ffccff">
+    <node TEXT="X Avg. Consumption (Step 1) / customer connection p.a. (MJ / customer connection)" ID="ID_57" BACKGROUND_COLOR="#ffccff">
     </node>
    </node>
-   <node TEXT="+ Avg. Variable Rev (Step 2) / NMI p.a. ($)" ID="ID_58" BACKGROUND_COLOR="#ffccff">
+   <node TEXT="+ Avg. Variable Rev (Step 2) / customer connection p.a. ($)" ID="ID_58" BACKGROUND_COLOR="#ffccff">
     <node TEXT="Avg. Price (Step 2) ($ / MJ)" ID="ID_59" BACKGROUND_COLOR="#ffccff">
     </node>
-    <node TEXT="X Avg. Consumption (Step 2) / NMI p.a. (MJ / NMI)" ID="ID_60" BACKGROUND_COLOR="#ffccff">
+    <node TEXT="X Avg. Consumption (Step 2) / customer connection p.a. (MJ / customer connection)" ID="ID_60" BACKGROUND_COLOR="#ffccff">
     </node>
    </node>
-   <node TEXT="+ Avg. Variable Rev (Step 3) / NMI p.a. ($)" ID="ID_61" BACKGROUND_COLOR="#ffccff">
+   <node TEXT="+ Avg. Variable Rev (Step 3) / customer connection p.a. ($)" ID="ID_61" BACKGROUND_COLOR="#ffccff">
     <node TEXT="Avg. Price (Step 3) ($ / MJ)" ID="ID_62" BACKGROUND_COLOR="#ffccff">
     </node>
-    <node TEXT="X Avg. Consumption (Step 3) / NMI p.a. (MJ / NMI)" ID="ID_63" BACKGROUND_COLOR="#ffccff">
+    <node TEXT="X Avg. Consumption (Step 3) / customer connection p.a. (MJ / customer connection)" ID="ID_63" BACKGROUND_COLOR="#ffccff">
     </node>
    </node>
-   <node TEXT="- Avg. Variable COGS / NMI p.a. ($)" ID="ID_64" BACKGROUND_COLOR="#ffccff">
+   <node TEXT="- Avg. Variable COGS / customer connection p.a. ($)" ID="ID_64" BACKGROUND_COLOR="#ffccff">
     <node TEXT="[ Avg. Energy Transfer Price ($ / MJ)" ID="ID_65" BACKGROUND_COLOR="#ffccff">
     </node>
     <node TEXT="+ Avg. Network Costs Variable ($ / MJ)" ID="ID_66" BACKGROUND_COLOR="#ffccff">
@@ -173,26 +173,26 @@
     </node>
     <node TEXT="+ Avg. Metering Costs ($ / MJ) ]" ID="ID_72" BACKGROUND_COLOR="#ffccff">
     </node>
-    <node TEXT="X Avg. Consumption / NMI p.a. (MJ / NMI)" ID="ID_73" BACKGROUND_COLOR="#ffccff">
+    <node TEXT="X Avg. Consumption / customer connection p.a. (MJ / customer connection)" ID="ID_73" BACKGROUND_COLOR="#ffccff">
     <font BOLD="true" ITALIC="true"/>
     </node>
    </node>
   </node>
-  <node TEXT="X No. of NMIs (#)" ID="ID_74">
-   <node TEXT="No. of NMIs - SO (#)" ID="ID_75">
+  <node TEXT="X No. of customer connections (#)" ID="ID_74">
+   <node TEXT="No. of customer connections - SO (#)" ID="ID_75">
    </node>
-   <node TEXT="+ No. of NMIs - Disc (#)" ID="ID_76">
+   <node TEXT="+ No. of customer connections - Disc (#)" ID="ID_76">
    </node>
-   <node TEXT="+ No. of NMIs - Leg. (#)" ID="ID_77">
+   <node TEXT="+ No. of customer connections - Leg. (#)" ID="ID_77">
    </node>
-   <node TEXT="+ No. of NMIs - Acq. (#)" ID="ID_78">
+   <node TEXT="+ No. of customer connections - Acq. (#)" ID="ID_78">
    </node>
   </node>
  </node>
- <node TEXT="+ EBIT: sME electricity ($)" ID="ID_79" POSITION="bottom_or_right">
+ <node TEXT="+ EBIT: SME electricity ($)" ID="ID_79" POSITION="bottom_or_right">
  <font BOLD="false" ITALIC="true"/>
  </node>
- <node TEXT="+ EBIT: sME gas ($)" ID="ID_80" POSITION="bottom_or_right">
+ <node TEXT="+ EBIT: SME gas ($)" ID="ID_80" POSITION="bottom_or_right">
  <font BOLD="false" ITALIC="true"/>
  </node>
 </node>

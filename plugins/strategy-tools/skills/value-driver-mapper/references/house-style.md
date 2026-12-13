@@ -8,8 +8,8 @@ Follow these when drawing a tree. `scripts/render_tree.py` and `scripts/write_mm
 4. **The volume side is a funnel or stock and flow.** Funnel: market size X awareness (share of voice) X interest (click-through) X sales conversion = new units. Stock and flow: current units + acquisitions - churn - closures. Market size is built up from countable things.
 5. **The operator starts each node label: `+`, `-`, `X`, `/`.** The first child of a parent has none, so each set of children reads as a formula from top to bottom. `[ ... ]` groups terms, e.g. `[ energy + network + environmental + market + metering costs ] X consumption`.
 6. **Every node shows its unit in brackets at the end:** ($), (#), (%), ($ / MWh), (m²), (hrs).
-7. **Use the industry's own terms and abbreviations** (NMI, CTA, CTS, B&DDE, TOTEX, SoV), and spell each out once in a key.
-8. **Highlight the key volume driver** in bold italics. In the energy trees, consumption per NMI is bold italic because it drives both revenue and cost of goods sold, and it appears in both branches.
+7. **Use the industry's own terms and abbreviations** (CTA, CTS, B&DDE, TOTEX, SoV), and spell each out once in a key.
+8. **Highlight the key volume driver** in bold italics. In the energy trees, consumption per customer connection is bold italic because it drives both revenue and cost of goods sold, and it appears in both branches.
 9. **"prop. to." marks a proportional (correlation) relationship**, in a grey box.
 10. **Levers and hypotheses are separate from the maths.** Cyan-green boxes (dashed link, italic text) attached to the leaf they would move. They are ideas to test and never part of a formula.
 11. **Open questions and assumptions sit on the nodes they affect**, in the same accent style, e.g. "Assume 55% of marketing spend is acquisition: is this consistent across all states?"

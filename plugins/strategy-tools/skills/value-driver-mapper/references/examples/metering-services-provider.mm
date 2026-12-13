@@ -58,7 +58,7 @@
   <node TEXT="X No. of Meter Installs (#)" ID="ID_16">
   </node>
  </node>
- <node TEXT="+ EBIT: meter o&amp;M ($)" ID="ID_17" POSITION="bottom_or_right">
+ <node TEXT="+ EBIT: meter O&amp;M ($)" ID="ID_17" POSITION="bottom_or_right">
   <node TEXT="EBIT / Meter Maintained p.a. ($)" ID="ID_18">
    <node TEXT="O&amp;M Price / Meter p.a. ($)" ID="ID_19">
    </node>

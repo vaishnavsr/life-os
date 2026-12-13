@@ -25,31 +25,31 @@
 </hook>
 <hook NAME="accessories/plugins/AutomaticLayout.properties" VALUE="ALL"/>
  <node TEXT="EBIT: residential gas ($)" ID="ID_2" POSITION="bottom_or_right">
-  <node TEXT="EBIT / NMI p.a. ($)" ID="ID_3">
-   <node TEXT="Avg. GM / NMI p.a. ($)" ID="ID_4">
-    <node TEXT="Avg. Fixed Rev (Supply Charges) / NMI p.a. ($)" ID="ID_5" BACKGROUND_COLOR="#cccccc">
+  <node TEXT="EBIT / customer connection p.a. ($)" ID="ID_3">
+   <node TEXT="Avg. GM / customer connection p.a. ($)" ID="ID_4">
+    <node TEXT="Avg. Fixed Rev (Supply Charges) / customer connection p.a. ($)" ID="ID_5" BACKGROUND_COLOR="#cccccc">
     </node>
-    <node TEXT="- Avg. Fixed COGS (Supply Costs) / NMI p.a. ($)" ID="ID_6" BACKGROUND_COLOR="#cccccc">
+    <node TEXT="- Avg. Fixed COGS (Supply Costs) / customer connection p.a. ($)" ID="ID_6" BACKGROUND_COLOR="#cccccc">
     </node>
-    <node TEXT="+ Avg. Variable Rev (Step 1) / NMI p.a. ($)" ID="ID_7" BACKGROUND_COLOR="#ffccff">
+    <node TEXT="+ Avg. Variable Rev (Step 1) / customer connection p.a. ($)" ID="ID_7" BACKGROUND_COLOR="#ffccff">
      <node TEXT="Avg. Price (Step 1) ($ / MJ)" ID="ID_8" BACKGROUND_COLOR="#ffccff">
      </node>
-     <node TEXT="X Avg. Consumption (Step 1) / NMI p.a. (MJ / NMI)" ID="ID_9" BACKGROUND_COLOR="#ffccff">
+     <node TEXT="X Avg. Consumption (Step 1) / customer connection p.a. (MJ / customer connection)" ID="ID_9" BACKGROUND_COLOR="#ffccff">
      </node>
     </node>
-    <node TEXT="+ Avg. Variable Rev (Step 2) / NMI p.a. ($)" ID="ID_10" BACKGROUND_COLOR="#ffccff">
+    <node TEXT="+ Avg. Variable Rev (Step 2) / customer connection p.a. ($)" ID="ID_10" BACKGROUND_COLOR="#ffccff">
      <node TEXT="Avg. Price (Step 2) ($ / MJ)" ID="ID_11" BACKGROUND_COLOR="#ffccff">
      </node>
-     <node TEXT="X Avg. Consumption (Step 2) / NMI p.a. (MJ / NMI)" ID="ID_12" BACKGROUND_COLOR="#ffccff">
+     <node TEXT="X Avg. Consumption (Step 2) / customer connection p.a. (MJ / customer connection)" ID="ID_12" BACKGROUND_COLOR="#ffccff">
      </node>
     </node>
-    <node TEXT="+ Avg. Variable Rev (Step 3) / NMI p.a. ($)" ID="ID_13" BACKGROUND_COLOR="#ffccff">
+    <node TEXT="+ Avg. Variable Rev (Step 3) / customer connection p.a. ($)" ID="ID_13" BACKGROUND_COLOR="#ffccff">
      <node TEXT="Avg. Price (Step 3) ($ / MJ)" ID="ID_14" BACKGROUND_COLOR="#ffccff">
      </node>
-     <node TEXT="X Avg. Consumption (Step 3) / NMI p.a. (MJ / NMI)" ID="ID_15" BACKGROUND_COLOR="#ffccff">
+     <node TEXT="X Avg. Consumption (Step 3) / customer connection p.a. (MJ / customer connection)" ID="ID_15" BACKGROUND_COLOR="#ffccff">
      </node>
     </node>
-    <node TEXT="- Avg. Variable COGS / NMI p.a. ($)" ID="ID_16" BACKGROUND_COLOR="#ffccff">
+    <node TEXT="- Avg. Variable COGS / customer connection p.a. ($)" ID="ID_16" BACKGROUND_COLOR="#ffccff">
      <node TEXT="[ Avg. Energy Transfer Price ($ / MJ)" ID="ID_17" BACKGROUND_COLOR="#ffccff">
      </node>
      <node TEXT="+ Avg. Network Costs Variable ($ / MJ)" ID="ID_18" BACKGROUND_COLOR="#ffccff">
@@ -66,44 +66,44 @@
      </node>
      <node TEXT="+ Avg. Metering Costs ($ / MJ) ]" ID="ID_24" BACKGROUND_COLOR="#ffccff">
      </node>
-     <node TEXT="X Avg. Consumption / NMI p.a. (MJ / NMI)" ID="ID_25" BACKGROUND_COLOR="#ffccff">
+     <node TEXT="X Avg. Consumption / customer connection p.a. (MJ / customer connection)" ID="ID_25" BACKGROUND_COLOR="#ffccff">
      <font BOLD="true" ITALIC="true"/>
      </node>
     </node>
    </node>
-   <node TEXT="- Avg. OPEX / NMI p.a. ($)" ID="ID_26">
-    <node TEXT="Avg. CTA / NMI p.a. ($)" ID="ID_27" BACKGROUND_COLOR="#ffcccc">
-     <node TEXT="Avg. Attributable Acq. Marketing Costs p.a. / NMI ($ / NMI)" ID="ID_28">
+   <node TEXT="- Avg. OPEX / customer connection p.a. ($)" ID="ID_26">
+    <node TEXT="Avg. CTA / customer connection p.a. ($)" ID="ID_27" BACKGROUND_COLOR="#ffcccc">
+     <node TEXT="Avg. Attributable Acq. Marketing Costs p.a. / customer connection ($ / customer connection)" ID="ID_28">
      </node>
-     <node TEXT="+ Avg. Non-Attributable Acq. Marketing Costs p.a. / NMI ($ / NMI)" ID="ID_29" BACKGROUND_COLOR="#ffcccc">
+     <node TEXT="+ Avg. Non-Attributable Acq. Marketing Costs p.a. / customer connection ($ / customer connection)" ID="ID_29" BACKGROUND_COLOR="#ffcccc">
      </node>
-     <node TEXT="+ Avg. Channel Costs (incl. Commission) p.a. / NMI ($ / NMI)" ID="ID_30">
-     </node>
-    </node>
-    <node TEXT="+ Avg. CTS / NMI p.a. ($)" ID="ID_31" BACKGROUND_COLOR="#ffcccc">
-     <node TEXT="Avg. Attributable Ret. Marketing Costs p.a. / NMI, by state ($ / NMI)" ID="ID_32">
-     </node>
-     <node TEXT="+ Avg. Non-Attributable Ret. Marketing Costs p.a. / NMI ($ / NMI)" ID="ID_33">
-     </node>
-     <node TEXT="+ Retailing Cost / NMI p.a. ($)" ID="ID_34" BACKGROUND_COLOR="#ffcccc">
+     <node TEXT="+ Avg. Channel Costs (incl. Commission) p.a. / customer connection ($ / customer connection)" ID="ID_30">
      </node>
     </node>
-    <node TEXT="+ Avg. B&amp;DDE / NMI p.a. ($)" ID="ID_35" BACKGROUND_COLOR="#ffcccc">
+    <node TEXT="+ Avg. CTS / customer connection p.a. ($)" ID="ID_31" BACKGROUND_COLOR="#ffcccc">
+     <node TEXT="Avg. Attributable Ret. Marketing Costs p.a. / customer connection, by state ($ / customer connection)" ID="ID_32">
+     </node>
+     <node TEXT="+ Avg. Non-Attributable Ret. Marketing Costs p.a. / customer connection ($ / customer connection)" ID="ID_33">
+     </node>
+     <node TEXT="+ Retailing Cost / customer connection p.a. ($)" ID="ID_34" BACKGROUND_COLOR="#ffcccc">
+     </node>
+    </node>
+    <node TEXT="+ Avg. B&amp;DDE / customer connection p.a. ($)" ID="ID_35" BACKGROUND_COLOR="#ffcccc">
     </node>
    </node>
   </node>
-  <node TEXT="X No. of NMIs (#)" ID="ID_36">
-   <node TEXT="No. of NMIs - SO (#)" ID="ID_37">
+  <node TEXT="X No. of customer connections (#)" ID="ID_36">
+   <node TEXT="No. of customer connections - SO (#)" ID="ID_37">
    </node>
-   <node TEXT="+ No. of NMIs - Disc (#)" ID="ID_38">
+   <node TEXT="+ No. of customer connections - Disc (#)" ID="ID_38">
    </node>
-   <node TEXT="+ No. of NMIs - Leg. (#)" ID="ID_39">
+   <node TEXT="+ No. of customer connections - Leg. (#)" ID="ID_39">
    </node>
-   <node TEXT="+ No. of NMIs - Acq. (#)" ID="ID_40">
+   <node TEXT="+ No. of customer connections - Acq. (#)" ID="ID_40">
    </node>
   </node>
  </node>
- <node TEXT="+ EBIT: sME gas ($)" ID="ID_41" POSITION="bottom_or_right">
+ <node TEXT="+ EBIT: SME gas ($)" ID="ID_41" POSITION="bottom_or_right">
  <font BOLD="false" ITALIC="true"/>
  </node>
  <node TEXT="+ EBIT: new energy products ($)" ID="ID_42" POSITION="bottom_or_right">

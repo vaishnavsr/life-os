@@ -223,18 +223,22 @@ def render(outline, max_depth=None):
         parts.append(svg)
         return ny + 10
 
-    # legend swatches
+    # legend swatches (wraps onto more rows when the picture is narrow)
     lx = MARGIN
-    for fillc, label, dashed in ((LEVEL_FILL[1], "formula node (colour deepens to pale with each layer)", False),
-                                 (PROP_FILL, "prop. to. (correlation, not an accounting identity)", False),
-                                 (LEVER_FILL, "lever or open question (never part of a formula)", True)):
+    legend_right = max(tree_w, fw + 2 * MARGIN) - MARGIN
+    items = [(LEVEL_FILL[1], "formula node (colour deepens to pale with each layer)", False, "#808080", 1),
+             (PROP_FILL, "prop. to. (correlation, not an accounting identity)", False, "#808080", 1),
+             (LEVER_FILL, "lever or open question (never part of a formula)", True, LEVER_STROKE, 1),
+             ("#fff", "one of the biggest drivers", False, HILITE, 2.5)]
+    for fillc, label, dashed, stroke_c, sw in items:
+        need = 22 + int(text_w(label, 11))
+        if lx > MARGIN and lx + need > legend_right:
+            lx = MARGIN
+            y += 20
         dash_attr = ' stroke-dasharray="3 2"' if dashed else ""
-        stroke_c = LEVER_STROKE if dashed else "#808080"
-        parts.append(f'<rect x="{lx}" y="{y - 11}" width="16" height="12" rx="3" fill="{fillc}" stroke="{stroke_c}"{dash_attr}/>')
+        parts.append(f'<rect x="{lx}" y="{y - 11}" width="16" height="12" rx="3" fill="{fillc}" stroke="{stroke_c}" stroke-width="{sw}"{dash_attr}/>')
         parts.append(f'<text x="{lx + 22}" y="{y}" font-size="11" fill="#333">{esc(label)}</text>')
-        lx += 22 + int(text_w(label, 11)) + 28
-    parts.append(f'<rect x="{lx}" y="{y - 11}" width="16" height="12" rx="3" fill="#fff" stroke="{HILITE}" stroke-width="2.5"/>'
-                 f'<text x="{lx + 22}" y="{y}" font-size="11" fill="#333">one of the biggest drivers</text>')
+        lx += need + 28
     y += 26
 
     dv = outline.get("driving_variable") or {}

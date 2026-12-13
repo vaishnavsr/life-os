@@ -1,19 +1,19 @@
 {
  "schema": "vdt-outline/1",
- "title": "EBIT of a gas retailer in one state, per NMI",
+ "title": "EBIT of a gas retailer in one state, per customer connection",
  "company": "An energy retailer (worked example, gas only)",
  "country": "AU",
  "currency": "AUD",
  "scope": "company",
  "variant": "commercial",
  "driving_variable": {
-  "chosen": "Number of NMIs (gas customer supply points)",
-  "why": "The same per-NMI structure as the electricity and gas tree, reused and tailored to one state's gas tariff steps, with opex expanded and a stub for a new product line.",
+  "chosen": "Number of customer connections (supply points to customers' premises) (gas)",
+  "why": "The same per-customer connection structure as the electricity and gas tree, reused and tailored to one state's gas tariff steps, with opex expanded and a stub for a new product line.",
   "rejected": []
  },
  "key": {
   "EBIT": "earnings before interest and tax",
-  "NMI": "National Metering Identifier, the supply point for one meter (the unit of an account)",
+  "customer connection": "a supply point to a customer's premises, with one meter; the unit of an account",
   "p.a.": "per annum",
   "Avg.": "average",
   "Rev": "revenue",
@@ -45,22 +45,22 @@
     "children": [
      {
       "unit": "$",
-      "label": "EBIT / NMI p.a.",
+      "label": "EBIT / customer connection p.a.",
       "children": [
        {
         "unit": "$",
-        "label": "Avg. GM / NMI p.a.",
+        "label": "Avg. GM / customer connection p.a.",
         "children": [
          {
           "unit": "$",
-          "label": "Avg. Fixed Rev (Supply Charges) / NMI p.a.",
+          "label": "Avg. Fixed Rev (Supply Charges) / customer connection p.a.",
           "fill": "#cccccc",
           "children": [],
           "kind": "metric"
          },
          {
           "unit": "$",
-          "label": "Avg. Fixed COGS (Supply Costs) / NMI p.a.",
+          "label": "Avg. Fixed COGS (Supply Costs) / customer connection p.a.",
           "op": "-",
           "fill": "#cccccc",
           "children": [],
@@ -68,7 +68,7 @@
          },
          {
           "unit": "$",
-          "label": "Avg. Variable Rev (Step 1) / NMI p.a.",
+          "label": "Avg. Variable Rev (Step 1) / customer connection p.a.",
           "op": "+",
           "fill": "#ffccff",
           "children": [
@@ -80,8 +80,8 @@
             "kind": "metric"
            },
            {
-            "unit": "MJ / NMI",
-            "label": "Avg. Consumption (Step 1) / NMI p.a.",
+            "unit": "MJ / customer connection",
+            "label": "Avg. Consumption (Step 1) / customer connection p.a.",
             "op": "X",
             "fill": "#ffccff",
             "children": [],
@@ -92,7 +92,7 @@
          },
          {
           "unit": "$",
-          "label": "Avg. Variable Rev (Step 2) / NMI p.a.",
+          "label": "Avg. Variable Rev (Step 2) / customer connection p.a.",
           "op": "+",
           "fill": "#ffccff",
           "children": [
@@ -104,8 +104,8 @@
             "kind": "metric"
            },
            {
-            "unit": "MJ / NMI",
-            "label": "Avg. Consumption (Step 2) / NMI p.a.",
+            "unit": "MJ / customer connection",
+            "label": "Avg. Consumption (Step 2) / customer connection p.a.",
             "op": "X",
             "fill": "#ffccff",
             "children": [],
@@ -116,7 +116,7 @@
          },
          {
           "unit": "$",
-          "label": "Avg. Variable Rev (Step 3) / NMI p.a.",
+          "label": "Avg. Variable Rev (Step 3) / customer connection p.a.",
           "op": "+",
           "fill": "#ffccff",
           "children": [
@@ -128,8 +128,8 @@
             "kind": "metric"
            },
            {
-            "unit": "MJ / NMI",
-            "label": "Avg. Consumption (Step 3) / NMI p.a.",
+            "unit": "MJ / customer connection",
+            "label": "Avg. Consumption (Step 3) / customer connection p.a.",
             "op": "X",
             "fill": "#ffccff",
             "children": [],
@@ -140,7 +140,7 @@
          },
          {
           "unit": "$",
-          "label": "Avg. Variable COGS / NMI p.a.",
+          "label": "Avg. Variable COGS / customer connection p.a.",
           "op": "-",
           "fill": "#ffccff",
           "children": [
@@ -210,8 +210,8 @@
             "kind": "metric"
            },
            {
-            "unit": "MJ / NMI",
-            "label": "Avg. Consumption / NMI p.a.",
+            "unit": "MJ / customer connection",
+            "label": "Avg. Consumption / customer connection p.a.",
             "op": "X",
             "key_driver": true,
             "fill": "#ffccff",
@@ -226,31 +226,31 @@
        },
        {
         "unit": "$",
-        "label": "Avg. OPEX / NMI p.a.",
+        "label": "Avg. OPEX / customer connection p.a.",
         "op": "-",
         "children": [
          {
           "unit": "$",
-          "label": "Avg. CTA / NMI p.a.",
+          "label": "Avg. CTA / customer connection p.a.",
           "fill": "#ffcccc",
           "children": [
            {
-            "unit": "$ / NMI",
-            "label": "Avg. Attributable Acq. Marketing Costs p.a. / NMI",
+            "unit": "$ / customer connection",
+            "label": "Avg. Attributable Acq. Marketing Costs p.a. / customer connection",
             "children": [],
             "kind": "metric"
            },
            {
-            "unit": "$ / NMI",
-            "label": "Avg. Non-Attributable Acq. Marketing Costs p.a. / NMI",
+            "unit": "$ / customer connection",
+            "label": "Avg. Non-Attributable Acq. Marketing Costs p.a. / customer connection",
             "op": "+",
             "fill": "#ffcccc",
             "children": [],
             "kind": "metric"
            },
            {
-            "unit": "$ / NMI",
-            "label": "Avg. Channel Costs (incl. Commission) p.a. / NMI",
+            "unit": "$ / customer connection",
+            "label": "Avg. Channel Costs (incl. Commission) p.a. / customer connection",
             "op": "+",
             "children": [],
             "kind": "metric"
@@ -260,26 +260,26 @@
          },
          {
           "unit": "$",
-          "label": "Avg. CTS / NMI p.a.",
+          "label": "Avg. CTS / customer connection p.a.",
           "op": "+",
           "fill": "#ffcccc",
           "children": [
            {
-            "unit": "$ / NMI",
-            "label": "Avg. Attributable Ret. Marketing Costs p.a. / NMI, by state",
+            "unit": "$ / customer connection",
+            "label": "Avg. Attributable Ret. Marketing Costs p.a. / customer connection, by state",
             "children": [],
             "kind": "metric"
            },
            {
-            "unit": "$ / NMI",
-            "label": "Avg. Non-Attributable Ret. Marketing Costs p.a. / NMI",
+            "unit": "$ / customer connection",
+            "label": "Avg. Non-Attributable Ret. Marketing Costs p.a. / customer connection",
             "op": "+",
             "children": [],
             "kind": "metric"
            },
            {
             "unit": "$",
-            "label": "Retailing Cost / NMI p.a.",
+            "label": "Retailing Cost / customer connection p.a.",
             "op": "+",
             "fill": "#ffcccc",
             "children": [],
@@ -290,7 +290,7 @@
          },
          {
           "unit": "$",
-          "label": "Avg. B&DDE / NMI p.a.",
+          "label": "Avg. B&DDE / customer connection p.a.",
           "op": "+",
           "fill": "#ffcccc",
           "children": [],
@@ -304,32 +304,32 @@
      },
      {
       "unit": "#",
-      "label": "No. of NMIs",
+      "label": "No. of customer connections",
       "op": "X",
       "children": [
        {
         "unit": "#",
-        "label": "No. of NMIs - SO",
+        "label": "No. of customer connections - SO",
         "children": [],
         "kind": "metric"
        },
        {
         "unit": "#",
-        "label": "No. of NMIs - Disc",
+        "label": "No. of customer connections - Disc",
         "op": "+",
         "children": [],
         "kind": "metric"
        },
        {
         "unit": "#",
-        "label": "No. of NMIs - Leg.",
+        "label": "No. of customer connections - Leg.",
         "op": "+",
         "children": [],
         "kind": "metric"
        },
        {
         "unit": "#",
-        "label": "No. of NMIs - Acq.",
+        "label": "No. of customer connections - Acq.",
         "op": "+",
         "children": [],
         "kind": "metric"
@@ -343,7 +343,7 @@
    {
     "kind": "stub",
     "unit": "$",
-    "label": "EBIT: sME gas",
+    "label": "EBIT: SME gas",
     "children": [],
     "op": "+"
    },

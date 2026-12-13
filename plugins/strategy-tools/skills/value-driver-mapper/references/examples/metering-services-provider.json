@@ -130,7 +130,7 @@
    },
    {
     "unit": "$",
-    "label": "EBIT: meter o&M",
+    "label": "EBIT: meter O&M",
     "op": "+",
     "children": [
      {

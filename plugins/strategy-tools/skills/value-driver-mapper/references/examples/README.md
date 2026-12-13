@@ -8,17 +8,17 @@ Tidy-ups made when these were published: units written consistently (MWh, not Mw
 
 ## 1. Energy retailer, electricity and gas (`energy-retailer-electricity-gas`)
 **Business.** An Australian energy retailer selling electricity and gas to households and small business.
-**Driving variable.** Number of NMIs (customer supply points), by segment and fuel.
+**Driving variable.** Number of customer connections (supply points to customers' premises), by segment and fuel.
 **What makes it good.**
-- Consumption per NMI drives both revenue and cost of goods sold, so it is shown in both branches and explains exactly why usage changes margin.
+- Consumption per customer connection drives both revenue and cost of goods sold, so it is shown in both branches and explains exactly why usage changes margin.
 - Each tariff component (fixed, standard, demand, solar) is its own revenue minus cost, which isolates the margin on each; colour groups them.
 - Opex is split into cost to acquire, cost to serve and bad debt, the three levers a retailer manages.
-- The NMI count is split by tariff type (standing offer, discounted, legacy, acquired), which shows how mix moves margin.
+- The customer connection count is split by tariff type (standing offer, discounted, legacy, acquired), which shows how mix moves margin.
 - Assumptions are written on the tree as open questions. SME segments are stubs, so depth goes only where it matters.
 
 ## 2. Gas retailer in one state (`energy-retailer-gas-one-state`)
 **Business.** The gas side of the same retailer, for a single state.
-**Driving variable.** Number of NMIs (gas).
+**Driving variable.** Number of customer connections (gas).
 **What makes it good.** It shows a tree being reused and tailored for one market: the same structure, with tariff steps for gas price and consumption, the opex branch expanded, and a stub for a new product line. This is rule 7 and the "start from your own earlier tree" step in action.
 
 ## 3. Metering services provider (`metering-services-provider`)

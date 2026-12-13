@@ -4,7 +4,7 @@ These are starting points for rule 3, not answers. For every company and revenue
 
 | Industry | Candidates to test |
 |---|---|
-| Energy retail | per customer account or meter (NMI in Australia), per MWh sold |
+| Energy retail | per customer connection (one meter), per MWh sold |
 | Electricity and gas networks | per km of network, per connection, per customer, per MWh delivered |
 | Water utilities | per property connection, per km of main, per megalitre |
 | Telecoms | per subscriber, per service in operation, per GB |
