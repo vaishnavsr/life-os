@@ -11,3 +11,6 @@ Newest first. Versions follow [Semantic Versioning](https://semver.org/). The fu
 - Outputs: a visual schematic (SVG, PNG, PDF), a half-page "how the company makes money" summary, and a structured JSON outline other skills can build on. Optional Freeplane `.mm` export, with live formulas on request.
 - Scripts: `render_tree.py` (picture), `write_mm.py` (Freeplane), `check_outline.py` (mechanical self-check). Python 3 standard library only; PNG and PDF need Chrome, Chromium or rsvg-convert.
 - Five anonymised worked examples (energy retail, gas retail, metering services, signage printing, private health insurance) with notes.
+
+### Known limitations
+- **Peer benchmarks are not yet working in tests.** In two test runs (a UK electricity network and a US restaurant chain), the skill built each tree and compared it with the company's own history, but no peer figures were found, so the peer half of the benchmark was left empty and flagged. Treat peer comparisons as unreliable until this is fixed.

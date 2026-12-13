@@ -55,9 +55,10 @@
 <text x="786" y="333.0" font-size="12" fill="#111" font-weight="normal" font-style="normal">Current no. of policies (#)</text>
 <rect x="778" y="520.6" width="214" height="27.0" rx="6" fill="#b3e0ff" stroke="#808080" stroke-width="1"/>
 <text x="786" y="538.6" font-size="12" fill="#111" font-weight="normal" font-style="normal">+ New policies acquired (#)</text>
-<rect x="1028" y="413.8" width="214" height="42.0" rx="6" fill="#e0f2ff" stroke="#808080" stroke-width="1"/>
-<text x="1036" y="431.8" font-size="12" fill="#111" font-weight="normal" font-style="normal">Total addressable market</text>
-<text x="1036" y="446.8" font-size="12" fill="#111" font-weight="normal" font-style="normal">(TAM) (#)</text>
+<rect x="1028" y="406.2" width="214" height="57.0" rx="6" fill="#e0f2ff" stroke="#808080" stroke-width="1"/>
+<text x="1036" y="424.2" font-size="12" fill="#111" font-weight="normal" font-style="normal">Total addressable market</text>
+<text x="1036" y="439.2" font-size="12" fill="#111" font-weight="normal" font-style="normal">(TAM), excluding current</text>
+<text x="1036" y="454.2" font-size="12" fill="#111" font-weight="normal" font-style="normal">customers (#)</text>
 <rect x="1278" y="367.5" width="214" height="42.0" rx="6" fill="#ffffff" stroke="#808080" stroke-width="1"/>
 <text x="1286" y="385.5" font-size="12" fill="#111" font-weight="normal" font-style="normal">Residents subject to the</text>
 <text x="1286" y="400.5" font-size="12" fill="#111" font-weight="normal" font-style="normal">surcharge (#)</text>
@@ -87,13 +88,14 @@
 <text x="786" y="708.0" font-size="12" fill="#111" font-weight="normal" font-style="normal">- Policy closures (#)</text>
 <rect x="278" y="725.0" width="214" height="27.0" rx="6" fill="#ffffff" stroke="#9aa0a6" stroke-width="1" stroke-dasharray="2 3"/>
 <text x="286" y="743.0" font-size="12" fill="#666" font-weight="normal" font-style="italic">+ Investment EBIT ($)</text>
-<rect x="28" y="771" width="16" height="12" rx="3" fill="#0099ff" stroke="#808080"/>
+<rect x="28" y="771" width="16" height="12" rx="3" fill="#0099ff" stroke="#808080" stroke-width="1"/>
 <text x="50" y="782" font-size="11" fill="#333">formula node (colour deepens to pale with each layer)</text>
-<rect x="400" y="771" width="16" height="12" rx="3" fill="#d9d9d9" stroke="#808080"/>
+<rect x="400" y="771" width="16" height="12" rx="3" fill="#d9d9d9" stroke="#808080" stroke-width="1"/>
 <text x="422" y="782" font-size="11" fill="#333">prop. to. (correlation, not an accounting identity)</text>
-<rect x="748" y="771" width="16" height="12" rx="3" fill="#a0f0e8" stroke="#0b8f86" stroke-dasharray="3 2"/>
+<rect x="748" y="771" width="16" height="12" rx="3" fill="#a0f0e8" stroke="#0b8f86" stroke-width="1" stroke-dasharray="3 2"/>
 <text x="770" y="782" font-size="11" fill="#333">lever or open question (never part of a formula)</text>
-<rect x="1088" y="771" width="16" height="12" rx="3" fill="#fff" stroke="#e8590c" stroke-width="2.5"/><text x="1110" y="782" font-size="11" fill="#333">one of the biggest drivers</text>
+<rect x="1088" y="771" width="16" height="12" rx="3" fill="#fff" stroke="#e8590c" stroke-width="2.5"/>
+<text x="1110" y="782" font-size="11" fill="#333">one of the biggest drivers</text>
 <text x="28" y="808" font-size="12" font-weight="bold" fill="#111">Driving variable</text>
 <text x="28" y="825" font-size="11" fill="#222" font-weight="normal" font-style="normal">Number of policies. Premium, claims, management overheads and risk equalisation all scale per policy. Volume is a stock and flow (current + acquired - churn - closures), with acquisitions built from a marketing funnel on a countable addressable market.</text>
 <text x="28" y="850" font-size="12" font-weight="bold" fill="#111">Key</text>

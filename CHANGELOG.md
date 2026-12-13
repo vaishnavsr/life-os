@@ -17,6 +17,9 @@ New plugin, installed separately: `/plugin install strategy-tools@life-os`. It d
 - Optional Freeplane export, with live formulas on request.
 - Five anonymised worked examples showing what a good tree looks like.
 
+### Known limitations
+- **Peer benchmarks are not yet working in tests.** In two test runs (a UK electricity network and a US restaurant chain), the skill built each tree and compared it with the company's own history, but no peer figures were found, so the peer half of the benchmark was left empty and flagged. Treat peer comparisons as unreliable until this is fixed.
+
 ### Upgrade notes
 - Nothing to do for Career OS. A later Career OS version will use Strategy Tools when it is installed.
 ## Career OS 0.7.1 (2026-12-12)

@@ -38,4 +38,4 @@ Tidy-ups made when these were published: units written consistently (MWh, not Mw
 **Business.** A private health insurer, with operational and investment earnings.
 **Driving variable.** Number of policies.
 **What makes it good.** Three layers show the whole business. Premium growth is tied to the regulator's approved increase. Volume is **stock and flow with a marketing funnel**: current + new - churn - closures, with new policies built from an addressable market X awareness X interest X conversion, and the addressable market tied to the policy rule that creates demand (the levy surcharge).
-*Note: this one was rebuilt from a written description of the original diagram, not from the original file.*
+*Note: rebuilt from the original Freeplane file and anonymised. The regulator, the levy surcharge and the risk equalisation scheme are named generically. Premium growth is shown as X (1 + approved increase) because the original added a percentage to a dollar amount; the two tidy-ups are the unit fix and the +/- on net risk equalisation. As with the other examples, rejected driving variables were not recorded in the original, so check_outline.py flags that.*

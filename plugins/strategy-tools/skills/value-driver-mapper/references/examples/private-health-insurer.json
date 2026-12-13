@@ -93,7 +93,7 @@
         "unit": "#",
         "children": [
          {
-          "label": "Total addressable market (TAM)",
+          "label": "Total addressable market (TAM), excluding current customers",
           "unit": "#",
           "children": [
            {
