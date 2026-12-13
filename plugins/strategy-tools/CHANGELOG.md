@@ -4,7 +4,7 @@ Newest first. Versions follow [Semantic Versioning](https://semver.org/). The fu
 
 ---
 
-## Strategy Tools 0.1.0 (2026-12-10)
+## Strategy Tools 0.1.0 (2026-12-13)
 
 ### Added
 - **Value Driver Mapper** skill: maps the value driver tree for any company, in any industry and country, from first principles and the ten rules in `references/vdt-rules.md`. Company-wide or focused scope, a "how it funds itself" variant for not-for-profits and government, a self-check, and benchmarking against the company's own history and its peers.

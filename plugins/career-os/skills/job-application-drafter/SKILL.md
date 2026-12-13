@@ -17,10 +17,15 @@ Search Notion for the page "Career OS – Settings" (legacy title: "Job Search O
 - Resume 2 pages maximum; cover letter 1 page.
 - Never invent experience, numbers, employers or credentials. Only use what's in My Experiences or the owner profile.
 - No generic claims such as "uses AI tools daily" or "strong communicator". Name the specific thing the user built or did, taken from My Experiences, or leave the claim out.
+- No filler claims that add nothing, such as "I understand banking" or "I'm a strong communicator". Let the evidence make the point.
+- **Describe the decision work, not the paperwork.** Never write "wrote board papers" or "prepared executive papers" on its own. Say what the user did to reach the recommendation (laid out the options, weighed payoffs and risks, recommended a path) and what was then decided.
+- **Say what an endorsement led to.** "Endorsed by the GM" isn't enough: add what followed, such as initiatives set up, workstreams assigned, a plan being delivered or a campaign launched, using only what My Experiences supports.
+- Resume bullets are short and plain, with one point each.
 - Never submit an application or contact an employer.
 
 ## Steps
-1. **Find work.** Query the Pipeline for STATUS = 00 - INBOX unless the user named a job. List them in one line and start. If the user is present and more than 5 are waiting, ask whether to do them all.
+1. **Find work.** Query the Pipeline for STATUS = 00 - INBOX unless the user named a job. Never draft SUGGESTED rows; those wait for the user to move them to the Inbox. List them in one line and start. If the user is present and more than 5 are waiting, ask whether to do them all.
+   - **Check fit first.** If the employer is in one of `targets.check_fit_industries`, don't draft. Leave the job in 00 - INBOX, write `Check fit: <reason from targets.check_fit_rule>. Waiting for a go-ahead before drafting.` in NOTES (once), and list it in the report. Draft it once the user says to go ahead, or if NOTES record their go-ahead.
 2. **Capture the ad.** Prefer job text pasted in the page body or NOTES. Otherwise fetch the URL with WebFetch, following these rules:
    - **Sites that block automated fetching**: SEEK always blocks it, and LinkedIn and Indeed need a signed-in browser. For these, use the browser tools if they're available. Otherwise don't fetch at all; go straight to "Job description needed".
    - **No daily retries.** If NOTES already say "Job description needed", don't fetch again unless the URL has changed or text has since been pasted. Leave the job in 00 - INBOX and list it in the report.
@@ -46,6 +51,7 @@ Search Notion for the page "Career OS – Settings" (legacy title: "Job Search O
    - **own mode** (`template.mode` = "own", the default when the user supplied a Word file): fetch the Templates page with include_file_urls=true. Download the template .docx files straight away, because the URLs expire in minutes. Write `map.json` from `settings.template.map`, setting each `template` path to the downloaded file. Write the content JSON (same format as build_docs.py) and run `scripts/fill_template.py map.json content.json OUT_DIR`. This keeps the user's fonts, spacing, shading and header/footer exactly. Optional map keys handle layout rules: `section_spacer` and `spacer_before` add a blank line before chosen sections, `capabilities_align` centres the capabilities paragraph, and `capabilities_nowrap` keeps each capability on one line. Headings, role titles and intros are always kept with the next paragraph. `early_career` can be a list of lines to break it evenly.
    - **builtin mode** (`template.mode` = "builtin"): write a content JSON and run `scripts/build_docs.py content.json OUT_DIR` (format in the script's docstring), passing `style` from settings (font, accent_hex, page_size) and the owner contact details.
    - **script mode** (legacy): download the template and reference build script from the Templates page, adapt the script's content sections and run it.
+   - **Fill to the page limit.** If the resume's last page ends well short (less than about two-thirds full), add more relevant stories from My Experiences, such as extra bullets under existing roles, especially older work that matches the job, until it is close to full. Never pad with weak or irrelevant material, and never exceed the limit.
    - **Resume content, any mode**:
      - Summary, a 3–4 line positioning statement tailored to the job;
      - Selected impact, 2 bullets with the biggest relevant numbers;
@@ -62,13 +68,15 @@ Search Notion for the page "Career OS – Settings" (legacy title: "Job Search O
      - **Phone format**: if the job is in the same country as `owner.phone_country`, use `owner.phone_local` (no international prefix). If the job is in another country, use `owner.phone` in full international format. Work out the job's country from the ad's location; for remote roles, use the employer's country.
      - **Emphasis**: if `cover_letter.emphasise_contact` is true (the default), wrap the phone in `**…**` (bold) and the email in `*…*` (italic) in the content JSON; both builders honour these markers.
      - **Sign-off**: closing line from `cover_letter.closing`, then the name chosen by `cover_letter.sign_off_name` ("first" → `owner.first_name`, "preferred" → `owner.preferred_name`, "full" → `owner.name`). If the setting is missing, use the preferred name and suggest the user picks one in "change my Career OS settings".
+   - **Address block**: keep each line short, because address boxes are narrow. Split long titles over two lines, e.g. "General Manager" then "Finance, Strategy and Risk".
    - **Selection criteria variant.** Public-sector and some university and not-for-profit ads ask applicants to "address the key selection criteria" (or "selection criteria", "capability framework" or "the criteria in the position description"). Look in the ad and any position description in ADD. INFO. When criteria are required:
      - **The ad's instructions come first.** If it sets a format or length, e.g. "a two-page statement" or "no more than 300 words per criterion", follow it exactly, even where that overrides the 1-page cover letter rule.
      - **If it gives none:** keep the cover letter to 1 page, with a short opening paragraph, then one bold criterion heading per criterion, each followed by 2–4 sentences of evidence (situation, what the user did, result with a number), then a one-line close. If there are more than about five criteria, or they won't fit on one page, write a short standard cover letter and a separate "Response to Key Selection Criteria" document. Name it `<YEAR>-KSC-<Employer>-<Role>-<Initials>` and attach it to APP - OTHER as .docx and .pdf.
      - Use the criteria's own wording in the headings, and map each criterion to a different story where you can. In the content JSON, write a criterion paragraph as `{"lead": "<criterion>.", "text": "<evidence>"}`; both builders print the lead in bold at the start of the paragraph.
      - Say in the report which format you used and why.
    - **Check the result.** Convert each DOCX to PDF with LibreOffice, one file per conversion call, because converting two at once can fail silently. Render the pages with pdftoppm and look at every page, and fix what you find before attaching:
-     - the resume fits 2 pages and the cover letter 1 page (trim words, never shrink fonts or margins);
+     - the resume fits 2 pages and the cover letter 1 page (trim words, never shrink fonts or margins), and the resume's last page is close to full;
+     - no address line in the cover letter wraps;
      - no role title, heading or intro line sits alone at the bottom of a page;
      - **no orphan words**: no bullet, summary, role intro or cover letter paragraph ends with one or two words alone on its last line. Tighten the wording until every last line is reasonably full;
      - each core capability stays whole on one line, if `capabilities_nowrap` is set;
@@ -80,7 +88,8 @@ Search Notion for the page "Career OS – Settings" (legacy title: "Job Search O
    - what was drafted;
    - anything to check (titles, assumptions, currency conversions);
    - jobs waiting on a pasted description or library research;
+   - jobs held under the check-fit rule;
    - any job whose careers page looked "filled" or whose closing date is near or has passed.
 
 ## Unattended runs
-Do steps 1–6 with whatever is reachable, without asking questions. Then send the step 8 summary with SendUserMessage.
+Do steps 1–6 with whatever is reachable, without asking questions. Then send the step 8 summary with SendUserMessage, starting with the Career OS version (from `version` in the plugin's `.claude-plugin/plugin.json`, two folders above this skill), unless it goes into a combined run summary that already names it.

@@ -13,6 +13,9 @@ Personalise the bracketed parts. Write it in the user's spelling.
 
 At the next run ([schedule], by default every weekday morning), Claude researches the company and industry, writes a brief, drafts a tailored resume and cover letter, attaches them, and moves the job to **01 - DRAFT**.
 
+## New roles, suggested for you
+If you get job-alert emails (SEEK, LinkedIn, Indeed and others), Claude reads every listing in them at each run and adds the best few matches to your Job Pipeline as **SUGGESTED**, each with a one-line note on your strongest angle and the main gap. Nothing is drafted until you move one to **00 - INBOX**; move the ones you don't want to **12 - EXPIRED**.
+
 ## Review and apply
 Open the job in Notion, read the brief and the drafts, and ask Claude for changes ("make the cover letter warmer", "lead with the pricing work"). Then apply yourself and move the job to **02 - SUBMITTED**. Claude never submits applications for you.
 
@@ -25,6 +28,7 @@ Good applications come from good stories. Any time, open Claude and say **"let's
 ## Useful things to say
 - "process my inbox": draft everything in 00 - INBOX now
 - "check my email for job updates"
+- "find me new jobs": read your job alerts now and suggest matches
 - "let's add a story" / "finish my draft stories"
 - "add [library database] research to the [company] job" (when you're at your computer and signed in)
 - "change my Career OS settings"

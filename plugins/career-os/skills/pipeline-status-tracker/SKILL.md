@@ -8,7 +8,7 @@ description: Keeps the Career OS pipeline in step with the user's email. Use whe
 Keep the Job Pipeline in Notion in step with the user's email. This skill is read-only on email and writes only to the Pipeline.
 
 ## Load settings first
-Search Notion for "Career OS – Settings" (legacy title: "Job Search OS – Settings"), fetch it and parse the JSON block (format: `../career-setup/references/settings-and-schema.md`). If it's missing, tell the user to run setup and stop. Use `notion.pipeline_data_source`, `statuses`, `owner.email` and `locale.timezone`. Re-read the STATUS options from the data source every run, and match statuses by their number prefix.
+Search Notion for "Career OS – Settings" (legacy title: "Job Search OS – Settings"), fetch it and parse the JSON block (format: `../career-setup/references/settings-and-schema.md`). If it's missing, tell the user to run setup and stop. Use `notion.pipeline_data_source`, `statuses`, `stale_rule`, `owner.email` and `locale.timezone`. Re-read the STATUS options from the data source every run, and match statuses by their number prefix.
 
 If no email tools are connected, say so in one line and stop.
 
@@ -17,7 +17,8 @@ If no email tools are connected, say so in one line and stop.
 - Never delete or archive Notion entries.
 - Never set 08 (Accepted). Accepting is the user's decision; flag offers instead.
 - Never move an entry out of a closed status (08 to 12) unless an email clearly reopens it. Flag any reopened entry.
-- Ignore job alerts, newsletters and marketing ("jobs you may like"). They never create entries.
+- Ignore job alerts, newsletters and marketing ("jobs you may like"). They never create entries here; the job-scout skill handles alerts.
+- Treat SUGGESTED rows like 00: they move only when a confirmation or interview email shows the user applied.
 
 ## Steps
 1. **Load the Pipeline.** Get every row's ROLE, EMPLOYER, STATUS, APP. DUE and NOTES.
@@ -32,7 +33,7 @@ If no email tools are connected, say so in one line and stop.
 
    | Email says | Set STATUS to |
    |---|---|
-   | Application received or confirmed | 02 (only if the row is at 00 or 01) |
+   | Application received or confirmed | 02 (only if the row is at SUGGESTED, 00 or 01) |
    | Recruiter or HR screening | 03 |
    | Hiring-manager, behavioural or fit interview | 04 |
    | Case study, assessment, presentation or work sample | 05 |
@@ -44,6 +45,7 @@ If no email tools are connected, say so in one line and stop.
    - Move forward only through 02 to 07; never backwards. Rejection and withdrawal can apply from any open status.
    - **Informal stages** ("coffee catch-up", "meet the team", "informal chat", "conversation with"): before any formal interview, a chat with a recruiter or HR is 03 and one with the hiring manager is 04. After a formal round, move forward only if the email says it's the next or final stage. Otherwise leave the status, log the meeting and flag "may be a further stage".
    - If an email is ambiguous, leave the status and flag it.
+   - **On hold is not a rejection.** If an email says the role is paused, on hold, delayed or frozen (for example a hiring freeze, a restructure or a change of government), keep the current status, append `[YYYY-MM-DD] On hold: <reason> ("<subject>", <sender>).` to NOTES, and add `Follow up: YYYY-MM-DD` when the email gives a date or period to come back (use the middle of a named month, e.g. the 15th for "mid-January"). Never move an on-hold job to 09.
    - For each change, append to NOTES: `[YYYY-MM-DD] STATUS 02 → 03 from email "<subject>" (<sender>).` Check NOTES for the same subject first, so re-runs don't duplicate work.
    - **Keep NOTES short.** Write a NOTES line only when there's a new relevant email, a status change or a calendar change. Never write a "No status change" line on a day with no new email for that job. When NOTES grow past about 1,500 characters, move the older dated lines word for word to a "Status history" section in the page body. Leave the user's own text at the top of NOTES, then a one-line "Current:" summary (stage, next step, waiting on whom), then the latest few dated lines.
 5. **Create missing entries.** When a confirmation or interview email refers to a job with no row, create one with:
@@ -56,6 +58,7 @@ If no email tools are connected, say so in one line and stop.
      - Title: "Interview – <Employer> (<round type>)", using the email's timezone. Use the length the email gives, or 1 hour if it doesn't.
      - Location or video link from the email; description with the role, the interviewers' names if given, and the Pipeline entry link.
      - **No attendees**: never invite anyone and never send anything.
+     - **No added video calls**: never let the calendar add its own conferencing link (e.g. Google Meet) to events this skill creates. Use only the link the employer sent.
    - **"interview_and_prep"** also adds a prep block of `settings.calendar.prep_minutes` (default 45) the day before:
      - First choice: the first free slot between 7pm and 9pm local time. Otherwise between 12pm and 2pm the day before, otherwise the morning of the interview at least 2 hours before it.
      - Title: "Interview prep – <Employer>". Description: "Open Claude and say: prep for my <Employer> interview", plus the Pipeline link.
@@ -64,12 +67,19 @@ If no email tools are connected, say so in one line and stop.
    - **"off"**: summary only.
    - Note each event you create or change in the job's NOTES.
 7. **Closing dates.** On every run, list rows at 00 or 01 whose APP. DUE has passed (suggest 12 - EXPIRED, or checking whether the ad is still open), and rows whose APP. DUE falls within the next 3 days ("closing soon"). Only suggest; never change these statuses.
-8. **Stale check.** Run it on `settings.schedule.weekly_review_day` (default Friday, in the owner's timezone), or when asked. List rows at 02 for more than 45 days with no email activity, oldest first with the number of days. Suggest 09 or 12, but only suggest; the user decides. If the scheduled run misses that day, do the check on the next run.
+8. **Stale and silent checks.** Read `settings.stale_rule`. If it's missing, use the default `{"enabled": true, "applies_to_status": "02 - SUBMITTED", "days_without_reply": 45, "action": "suggest", "when": "weekly"}`. If `enabled` is false, skip the stale part (the silent and follow-up checks still run).
+   - **When**: if `when` is "weekly", run on `settings.schedule.weekly_review_day` (default Friday, in the owner's timezone), or on the next run if that day was missed. If it's "every_run", run every time. Always run when the user asks.
+   - **Count days** from the application date in NOTES (the first line that set 02), or from the row's created date if there is none. Any email from the employer or recruiter about the job resets the clock. Skip rows marked on hold whose follow-up date hasn't passed.
+   - **Rows at `applies_to_status` past `days_without_reply`**:
+     - `"suggest"` (the default): list them oldest first with the number of days, and suggest 09 or 12. The user decides.
+     - `"move_to_09"`: move each to 09 - REJECTED - FIRM and append `[YYYY-MM-DD] STATUS 02 → 09 under the stale rule: more than N days at 02 with no email reply (D days).` List each move in the summary under status changes, oldest first.
+   - **Silent interviews** (everyone): rows at 03 to 07 with no email for more than `days_without_reply` days are only ever flagged, never moved, whatever `action` says. Suggest a short follow-up note to the recruiter or hiring manager.
+   - **Follow-up dates** (every run): list on-hold rows whose `Follow up:` date is within the next 5 days or has passed with no new email, and suggest a short note to the contact.
 9. **Summarise** in full sentences:
    - status changes with reasons;
    - new entries;
    - upcoming interviews;
    - closing dates passed or near;
-   - the stale list, on the weekly review day;
+   - stale and silent rows when the check ran, and follow-ups due;
    - flagged items: ambiguous, couldn't match, reopened, a possible further stage, or an offer awaiting the user's decision.
-   If nothing changed, say so in one line. On unattended runs, send the summary with SendUserMessage.
+   If nothing changed, say so in one line. On unattended runs, send the summary with SendUserMessage, starting with the Career OS version (from `version` in the plugin's `.claude-plugin/plugin.json`, two folders above this skill), e.g. "Career OS 0.7.1".
