@@ -152,6 +152,11 @@ If the user already has their own life or career structure in Notion (for exampl
     },
     "extra_sources": []
   },
+  "role_impact": {
+    "enabled": true,
+    "depth": "auto",
+    "notes": "role impact hypothesis per job (needs the Strategy Tools plugin for pictures); depth auto | full | brief"
+  },
   "calendar": {
     "mode": "interview_and_prep",
     "prep_minutes": 45,
@@ -192,6 +197,12 @@ Below the JSON block, add a short plain-language explanation for the user of wha
 - `stale_rule.when`: `"weekly"` (default, on `schedule.weekly_review_day`) or `"every_run"`.
 - Rows at 03–07 are never moved by this rule, only flagged when silent for longer than `days_without_reply`. Jobs marked on hold are skipped until their follow-up date.
 - Settings without a `stale_rule` block behave as the defaults above.
+
+### Role impact options
+- `role_impact.enabled` (default true): for each drafted job, work out how the role probably drives the company's results, as a labelled hypothesis with interview questions to test it. See `../job-application-drafter/references/role-impact.md`.
+- `role_impact.depth`: `"auto"` (default) scales with how ambiguous the role is; `"full"` or `"brief"` force one depth.
+- Pictures need the Strategy Tools plugin (`strategy-tools@life-os`); without it the hypothesis is written in words.
+- Settings without a `role_impact` block behave as the defaults above.
 
 ### Telling the user where a change landed
 When the user asks for a rule or preference change ("change my Career OS settings", or a reply to a run summary), make it in this Settings page and say so plainly, e.g. "Saved in your Career OS – Settings in Notion." Never say a rule is "updated" without saying where. Changes to how the plugin itself works can only be made in the plugin on GitHub; say that rather than implying a Settings change does it.

@@ -8,7 +8,7 @@ description: Researches saved jobs and drafts a tailored resume and cover letter
 Turn each job the user saved to their Job Pipeline into a researched brief, a tailored resume and a cover letter, ready for them to review and submit.
 
 ## Load settings first
-Find "Career OS – Settings" as described in `../career-setup/references/settings-and-schema.md` (Google Drive first, then Notion, legacy title "Job Search OS – Settings") and parse its JSON block. If it's missing, tell the user to run setup ("set up Career OS") and stop. Use from it: the owner details, locale (currency, spelling, page size), notion IDs, writing_rules, cover_letter, age_bias, targets, template, research and local_folder. Re-read the Pipeline STATUS options from the data source.
+Find "Career OS – Settings" as described in `../career-setup/references/settings-and-schema.md` (Google Drive first, then Notion, legacy title "Job Search OS – Settings") and parse its JSON block. If it's missing, tell the user to run setup ("set up Career OS") and stop. Use from it: the owner details, locale (currency, spelling, page size), notion IDs, writing_rules, cover_letter, age_bias, targets, template, research, role_impact and local_folder. Re-read the Pipeline STATUS options from the data source.
 
 ## Standing rules
 - Follow every entry in `settings.writing_rules`.
@@ -43,6 +43,7 @@ Find "Career OS – Settings" as described in `../career-setup/references/settin
    - what the role is really for;
    - the three strongest angles for this user.
    Attach useful public files (annual report PDFs) to ADD. INFO.
+3b. **Role impact hypothesis** (unless `role_impact.enabled` is false). Follow `references/role-impact.md`: get the company's driver tree from the value-driver-mapper skill (Strategy Tools plugin), reusing a recent one where it fits; find the hiring manager's branch; draw a focused tree with the role's drivers marked; and write "How this role creates value (hypothesis)" with 3–5 questions to test it at interview. Add the story matches once step 4 has picked the stories. Scale the depth to how ambiguous the role is. Always label it as a hypothesis, with its evidence and confidence. If the mapper isn't available, write it in words only. Add "How <company> makes money" and the hypothesis to the page body after the brief, and attach the pictures to ADD. INFO.
 4. **Pick stories.** Query My Experiences and map the job's requirements to the strongest stories. Prefer recent, quantified and relevant ones. Note in the brief which stories you used.
    - Skip retired entries, whose NOTES say "Merged into" or "Superseded by".
    - Never use a figure that NOTES flag as "Do not use yet".
@@ -60,10 +61,10 @@ Find "Career OS – Settings" as described in `../career-setup/references/settin
      - Early career, one plain line;
      - Education.
    - **Cover letter**: one page whose job is to make the reader study the resume and call the user. Write natural, articulate prose with varied sentence length; avoid a run of short, clipped sentences. Five paragraphs:
-     1. **Opening hook** (two or three sentences): the user's hypothesis about the key problem or challenge the business faces right now, why the role interests them, and what they bring. This is the reason to keep reading.
+     1. **Opening hook** (two or three sentences): the user's hypothesis about the key problem or challenge the business faces right now, why the role interests them, and what they bring. Base it on the role impact hypothesis (step 3b) where there is one, written as the user's view ("It looks to me as if…"), never as inside knowledge. This is the reason to keep reading.
      2. **Why this company**: the business and that key problem, using the research.
      3. **Why this role, and why now**: what about this specific role interests the user at this point in their career.
-     4. **Why me**: what they would bring, with evidence and numbers from My Experiences.
+     4. **Why me**: what they would bring, with evidence and numbers from My Experiences. Lead with the stories that matched the role's drivers in step 3b.
      5. **Close**: invite contact. If `cover_letter.contact_in_close` is true (the default), give the phone and email, then end with "I look forward to hearing from you."
      - **Phone format**: if the job is in the same country as `owner.phone_country`, use `owner.phone_local` (no international prefix). If the job is in another country, use `owner.phone` in full international format. Work out the job's country from the ad's location; for remote roles, use the employer's country.
      - **Emphasis**: if `cover_letter.emphasise_contact` is true (the default), wrap the phone in `**…**` (bold) and the email in `*…*` (italic) in the content JSON; both builders honour these markers.
@@ -89,13 +90,15 @@ Find "Career OS – Settings" as described in `../career-setup/references/settin
    - anything to check (titles, assumptions, currency conversions);
    - jobs waiting on a pasted description or library research;
    - jobs held under the check-fit rule;
-   - any job whose careers page looked "filled" or whose closing date is near or has passed.
+   - any job whose careers page looked "filled" or whose closing date is near or has passed;
+   - for each job, the role impact hypothesis in one line with its confidence (e.g. "Likely judged on cost to serve per account; medium confidence"), and whether it was written without pictures because Strategy Tools isn't installed (say that once per run).
 
 ## On Google storage
 If the settings have a `storage` block, follow `../career-setup/references/google-storage.md`. The steps above apply, with these differences:
 1. **Find work** in the Pipeline sheet after the Pipeline housekeeping: rows at 00 - INBOX, including ones the user just moved there in the board app. Holds and flags ("Check fit: …", "Job description needed", "<name> pending") go in CURRENT instead of NOTES.
 2. **Capture the ad** from the URL, or from text the user pasted into the chat or into the job's Job details doc.
-3. **Create the job folder** in `Jobs/` (`YYYY-MM - Employer - Role` from ADDED) with a `refs/` subfolder, unless the row already has a JOB FOLDER. Create **Job details** with the job fields, the research brief, the stories used and things to check, ending with a Status history section. Create **Links** with the research sources.
+3. **Create the job folder** in `Jobs/` (`YYYY-MM - Employer - Role` from ADDED) with a `refs/` subfolder, unless the row already has a JOB FOLDER. Create **Job details** with the job fields, the research brief, "How <company> makes money", "How this role creates value (hypothesis)" (step 3b), the stories used and things to check, ending with a Status history section. Create **Links** with the research sources and links to the driver tree pictures.
+   - **Role impact** (step 3b): put the Company driver tree and Role impact tree pictures in `refs/`, and save a new company tree (outline.json and picture) in `Driver trees/<Country>/<Industry>/<Company> - <YYYY-MM>/` for reuse, creating those folders if needed. See `references/role-impact.md`.
    - Public documents (annual reports, investor presentations, regulator reports) go in `refs/` as PDFs where they can be downloaded. For a library database, save a short written summary as a Google Doc in `refs/`; save its PDF export only if `research.library_database.save_exports` is true.
 4. **Pick stories** from the My Experiences sheet: skip STATE Retired, and never use Stub rows. Respect "Do not use yet" in NOTES and SOURCE NOTES. In the brief, cite each story's SOURCES where a claim rests on them, so the user can check it before sending.
 5. **Draft** as above. In own mode, download the templates from `Templates/` with `download_file_content` (the map names each file by its Drive file name).

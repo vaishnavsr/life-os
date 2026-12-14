@@ -33,7 +33,7 @@ Career OS/
 ├── Pipeline                      (Google Sheet: one row per job; the board reads this)
 ├── Templates/                    (resume and cover letter .docx templates)
 ├── Stories/                      (one Google Doc per story for long text)
-├── Driver trees/                 (company value driver trees, reused across jobs)
+├── Driver trees/                 (company value driver trees, reused across jobs: <Country>/<Industry>/<Company> - <YYYY-MM>/ with outline.json and the picture)
 └── Jobs/
     └── 2026-11 - Xero - Global Strategy Manager/
         ├── 2026-Resume-Xero-Global_Strategy_Mgr-JDS.docx / .pdf
@@ -43,7 +43,9 @@ Career OS/
         ├── Interview coaching        (Google Doc, created by interview-prep)
         └── refs/
             ├── Annual report 2026.pdf
-            └── IBISWorld summary     (Google Doc; the PDF export only if the user's licence allows it)
+            ├── IBISWorld summary     (Google Doc; the PDF export only if the user's licence allows it)
+            ├── Company driver tree.png / .pdf          (role impact, from value-driver-mapper)
+            └── Role impact tree (hypothesis).png / .pdf
 ```
 
 - **Job folder name**: `YYYY-MM - Employer - Role`, using the ADDED month. Remove `/ \ : * ? " < > |`. If a folder with that name exists for a different job, add the day (`2026-11-14 - …`).
@@ -52,8 +54,9 @@ Career OS/
   1. role, employer, URL, closing date and current status;
   2. job description, responsibilities and requirements;
   3. employer summary and the research brief (company position and strategy, financials, industry forces, what the role is really for, the strongest angles);
-  4. stories used, and things to check;
-  5. **Status history**: one dated line per change, e.g. `[2026-12-10] 01 → 02 from email "Application received" (careers@xero.com)`.
+  4. "How <company> makes money" and "How this role creates value (hypothesis)", with the questions to test it at interview, the story matches and links to the pictures (see `../job-application-drafter/references/role-impact.md`); interview-prep updates this section after debriefs;
+  5. stories used, and things to check;
+  6. **Status history**: one dated line per change, e.g. `[2026-12-10] 01 → 02 from email "Application received" (careers@xero.com)`.
 - **Links** (Google Doc): research sources, one per line, `Title – URL – one-line note`.
 
 ## Pipeline sheet
@@ -143,15 +146,17 @@ New blocks:
   "driver_trees_folder_id": "",
   "redraft": "new_file_and_trash_old"
 },
-"board": {"type": "appsheet", "url": ""},
+"board": {"type": "appsheet", "url": "", "editor_url": "", "install_url": ""},
 "job_alerts": {"enabled": true, "gmail_label": "Career OS/Job alerts", "plus_address": "", "senders": [], "boards": ["SEEK", "LinkedIn"]},
 "sources": {"search_drive": false, "search_gmail": false},
-"research": {"library_database": {"save_exports": false}}
+"research": {"library_database": {"save_exports": false}},
+"role_impact": {"enabled": true, "depth": "auto"}
 ```
 
 - `storage.notion_mirror`: when true, Career OS also keeps the user's Notion Job Pipeline and My Experiences in step, one way (see "Notion mirror").
 - `storage.redraft`: how a redraft replaces a file (see "Redrafts"). `"new_file_and_trash_old"` is the only method in 0.8.0.
-- `board.type`: `"appsheet"`, `"none"`, or `"notion"` for users who keep using Notion's board through the mirror.
+- `board.type`: `"appsheet"`, `"none"`, or `"notion"` for users who keep using Notion's board through the mirror. `board.url` is the app link (`https://www.appsheet.com/start/…`); `editor_url` and `install_url` (`https://www.appsheet.com/newshortcut/…`) are optional.
+- `role_impact`: see `../job-application-drafter/references/role-impact.md`. Settings without the block behave as `{"enabled": true, "depth": "auto"}`.
 - `job_alerts.plus_address`: e.g. `name+jobs@gmail.com`, if the user signs up for alerts with one.
 - `sources.search_drive` / `search_gmail`: whether story-interviewer may search the user's Drive and Gmail for evidence. Setup asks; both are false until the user says yes.
 - `research.library_database.save_exports`: false saves a short written summary of licensed database reports in `refs/`; true also saves the PDF export, only for users whose licence allows it. Public documents (annual reports, investor presentations, regulator reports) are always saved as PDFs where they can be downloaded.

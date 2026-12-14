@@ -8,6 +8,26 @@ To update: in Claude, plugins installed from the `vaishnavsr/life-os` marketplac
 
 ---
 
+## Career OS 0.8.1 (2026-12-14)
+
+### Added
+- **Role impact hypothesis for every drafted job** (job-application-drafter, new `references/role-impact.md`). Career OS reads the role, gets the company's value driver tree from the **value-driver-mapper** skill in the Strategy Tools plugin, finds the hiring manager's branch, draws a focused "Role impact tree (hypothesis)" with the role's drivers and levers marked, and traces the line of sight from what the role does to the drivers it moves, up to company profit and strategy. It writes "How this role creates value (hypothesis)" with 3–5 questions to test it at interview and the user's stories that match. The depth scales with how ambiguous the role is: brief for defined "doing" roles, full for strategy, transformation and commercial roles. Every output is labelled as a hypothesis, with its evidence and a confidence level.
+- Company driver trees are saved in `Driver trees/<Country>/<Industry>/<Company> - <YYYY-MM>/` and reused for later jobs at the same company (within 12 months) or as a starting point in the same industry.
+- New setting `role_impact` (`enabled`, `depth`: auto, full or brief). Settings without it behave as on, auto.
+- Setup offers the Strategy Tools plugin as an optional extra for the pictures.
+
+### Changed
+- The cover letter's opening hook is based on the role impact hypothesis, written as the user's view, and "Why me" leads with the matching stories.
+- **interview-prep** uses the hypothesis for questions to ask and stories to lead with, and after each debrief updates it (confirmed, changed or wrong, with what the interviewer said), keeping the earlier version.
+- Job details gains "How <company> makes money" and "How this role creates value (hypothesis)" sections; the pictures go in `refs/`.
+- **AppSheet guide** (from a real set-up on a full Pipeline): CURRENT as LongText; how to add the Lists table (read-only) or paste the status list; grouping by status puts live jobs first; a live-jobs slice is optional because some editors don't offer slices; where to find the app, editor and phone install links; more troubleshooting. Settings `board` can hold `editor_url` and `install_url`.
+
+### Upgrade notes
+- Nothing to do: role impact is on by default. For the driver tree pictures, also install **strategy-tools** from the same marketplace. Without it, the hypothesis is written in words.
+- To turn it off, say "change my Career OS settings" and set role impact off.
+
+---
+
 ## Career OS 0.8.0 (2026-12-14)
 
 ### Added

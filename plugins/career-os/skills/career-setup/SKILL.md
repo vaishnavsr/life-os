@@ -95,7 +95,7 @@ Everyone has their own layout preference, so default to the user's own.
 5. Always show the final sample resume and cover letter as PDFs and get a thumbs-up before moving on.
 
 ## Stage 4b: Board on the phone (Google users)
-Notion has its own board view; Google users get one from AppSheet, Google's no-code app builder, which reads and writes the Pipeline sheet. Claude can't create AppSheet apps through the connectors, so the user does a few clicks while Claude guides them, following the plugin's `board/appsheet-guide.md`. It takes about 10 minutes on a computer. It's free for personal use. Record `board.type = "appsheet"` and `board.url`. If they'd rather skip it, record `board.type = "none"`: they can still use the sheet itself, on the Google Sheets app.
+Notion has its own board view; Google users get one from AppSheet, Google's no-code app builder, which reads and writes the Pipeline sheet. Claude can't create AppSheet apps through the connectors, so the user does a few clicks while Claude guides them, following the plugin's `board/appsheet-guide.md`. It takes about 10 minutes on a computer. It's free for personal use. Record `board.type = "appsheet"` and `board.url` (the app link, `https://www.appsheet.com/start/…`). The editor link (`editor_url`) and the phone install link (`install_url`, `https://www.appsheet.com/newshortcut/…`) are worth saving too, if they share them. If they'd rather skip it, record `board.type = "none"`: they can still use the sheet itself, on the Google Sheets app.
 
 ## Stage 5: Background runs (the user chooses)
 Ask how hands-off they want to be, then create exactly what they pick. If scheduled-task tools are missing, skip to the last bullet.
@@ -128,6 +128,7 @@ Explain in a few short lines:
   - Notion users: in the Seek, LinkedIn or Indeed app, tap Share, then Notion, choose the Job Pipeline database, and set STATUS to "00 - INBOX". For LinkedIn, also paste the job description into the page.
 - **What happens next**: drafts appear at the next run (Google users: in the job's Drive folder, linked from the board), and statuses update from email on their own.
 - **Adding stories**: say "let's add a story" any time, or paste a voice-memo transcript into the chat.
+- **Role impact (optional extra)**: Career OS can work out, for each job, how the role probably drives the company's results, with a driver tree picture and questions to test at interview. The pictures need the free **Strategy Tools** plugin from the same marketplace (`strategy-tools@life-os`). Offer it in one line; if they say yes, tell them how to add it (in Claude's plugin settings, or `claude plugin install strategy-tools@life-os`). Without it, Career OS writes the same hypothesis in words. Save `role_impact` in Settings (`{"enabled": true, "depth": "auto"}` unless they say otherwise).
 Then offer to start the first story interview right away, beginning with the story that has the biggest gaps or the most recent role. When they agree, invoke the story-interviewer skill.
 
 ## Rules

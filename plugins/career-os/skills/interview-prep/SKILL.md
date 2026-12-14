@@ -21,6 +21,7 @@ Work in a fresh folder for this job, e.g. `interview/<employer-slug>/`.
   - **Storybank**: from **My Experiences** (`notion.experiences_data_source`). Choose the 12–15 stories most relevant to this job's requirements. Skip retired entries (NOTES say "Merged into" or "Superseded by"), leave out any figure flagged "Do not use yet", and present forecast benefits as forecasts. Use the story's NO. as the ID (S017 for NO. 17), MY ROLE as the title, SKILLS for primary and secondary skill, and BACKGROUND + CHALLENGE as Situation/Task, ACTIONS as Action, OUTCOME + VALUE as Result. Use ATTRIBUTES or a distinctive insight from the story as the Earned Secret, or leave it blank for the coach to develop. Put the Notion link in Notes.
   - **Interview Loops (active)**: one section for this employer, with status and any known round details from NOTES and emails.
   - **JD Analysis**: from the job fields and brief.
+  - **Role impact hypothesis**: if the brief has a "How this role creates value (hypothesis)" section (written by the drafter), copy it into JD Analysis with its questions, confidence and story matches. If there isn't one and `role_impact.enabled` isn't false, build it first by following `../job-application-drafter/references/role-impact.md`, and save it to the job (Notion page body, or Job details on Google).
   - Leave everything else as empty template sections.
 - Give the coach this file only. Never load another job's coaching file into the session.
 
@@ -42,6 +43,10 @@ Invoke the **interview-coach** skill and let it run its own session-start protoc
 
 Follow the coach's own rules on pacing (one question at a time), evidence and voice.
 
+**Using the role impact hypothesis.**
+- **Prep**: give the coach the hypothesis as the user's working view of what the role is for. Turn its 3–5 test questions into questions the user asks the interviewer, and use the story matches as the stories to lead with. Help the user say the hypothesis out loud as a view to test ("My read is that this role is mainly about… Is that right?"), never as a claim.
+- **After a debrief, transcript or feedback**: update the hypothesis with what was learned. Mark each part **confirmed**, **changed** or **wrong**, with what the interviewer said (paraphrased, with the round and date), and adjust the confidence. Keep the earlier version below the update, so the user can see how it moved. If the focused tree is now clearly wrong (a different branch, different levers), offer to redraw it.
+
 ## 4. Save back to Notion (after each major step and at the end)
 - Upload the updated `coaching_state.md` with notion-create-file-upload, then POST it as multipart field `file` to the returned upload_url with the returned headers (curl).
 - Create or replace the job's child page "Interview Coaching – <ROLE>" with:
@@ -49,6 +54,7 @@ Follow the coach's own rules on pacing (one question at a time), evidence and vo
   2. the uploaded `coaching_state.md` file;
   3. a dated history line for each session.
 - Append one line to the job's NOTES, e.g. `[2026-11-12] Interview prep: mock behavioural, scores Sub 4 / Str 3 …` or `[date] Round 2 debrief: …`.
+- If the role impact hypothesis changed, update its section in the job page body and add a NOTES line, e.g. `[date] Role impact hypothesis updated after round 1: cost to serve confirmed; retention less important than assumed`.
 - Don't change STATUS here; pipeline-status-tracker does that from email. Exception: if the user tells you an outcome directly (e.g. "I got rejected"), update STATUS by the tracker's mapping and note it.
 
 ## 5. Feed improvements back to the experience library
@@ -59,6 +65,7 @@ If the settings have a `storage` block, follow `../career-setup/references/googl
 - **Find the job** in the Pipeline sheet. Read its Job details doc (job fields, research brief, status history), its Links doc, and the resume PDF linked in RESUME.
 - **Storybank** from the My Experiences sheet: skip STATE Retired and Stub rows, and use the row's STORY DOC and SOURCES for detail. Put the story doc link in the story's Notes.
 - **Coaching file**: keep the coach's memory in a Google Doc named "Interview coaching" in the job folder. At the start, read it into `coaching_state.md` in the working folder; if it doesn't exist, build `coaching_state.md` as described above.
+- **Role impact hypothesis**: read it from the job's Job details; after a debrief, rewrite that section of Job details in place with the update (confirmed, changed or wrong, with what was said), keeping the earlier version below, and add a dated Status history line.
 - **Save back**: rewrite the "Interview coaching" doc in place (read it to get its end index, delete the body and insert the new text in one `update_doc` call). Put the plain-language summary first (next round and date, top 3 concerns with counters, stories to lead with, questions to ask, latest scores or takeaways), then the full `coaching_state.md` text, then the dated session history. Add one dated line to the job's Job details (e.g. `[2026-11-12] Interview prep: mock behavioural, scores Sub 4 / Str 3 …`).
 - **Outcomes the user tells you directly**: update STATUS and STATUS LOGGED in the sheet and log the line in Job details, as the tracker does.
 - **Story improvements** go back to the My Experiences sheet through the same yes-first rule.
