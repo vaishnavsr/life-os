@@ -12,8 +12,13 @@ House style (see references/house-style.md): root on the left, branches to the r
 operator at the start of each label, unit at the end, [ ] grouping; colour by layer;
 key volume driver in bold italics; the 3 to 5 biggest drivers outlined in orange with a
 number; "prop. to." boxes grey; levers and questions in an accent colour on dashed links;
-a key for abbreviations; a locator for focused trees; a benchmark table (own history and
-peers) when the outline has a "benchmark" block.
+plain-language definitions; a locator for focused trees; a benchmark table (own history and
+peers) when the outline has a "benchmark" block. Values are rounded and shown in $ (see
+vdt_outline.value_text).
+
+If the outline has a "nutshell" block (strategy in a nutshell), the script also writes
+"<out_basename> - strategy in a nutshell" (.svg, and .png when asked), and the PDF has that
+page first, then the tree (merged with pypdf, pdfunite or qpdf; separate PDFs if none is found).
 """
 import argparse
 import html
@@ -25,7 +30,7 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from vdt_outline import load, node_text, value_text, assess_metric  # noqa: E402
+from vdt_outline import load, node_text, value_text, assess_metric, definitions, metric_text  # noqa: E402
 
 FONT = "'DejaVu Sans', Verdana, Arial, sans-serif"
 FS = 12            # node font size
@@ -175,15 +180,25 @@ def render(outline, max_depth=None):
     tree_w = MARGIN * 2 + (max_depth_seen + 1) * BOX_W + max_depth_seen * H_GAP
     parts = []
 
-    # title and sub-title
+    # title and sub-title, wrapped to the picture's width so nothing is cut off
+    head_w = max(tree_w - 2 * MARGIN, 760)
     title = outline.get("title") or outline["root"].get("label", "")
-    parts.append(f'<text x="{MARGIN}" y="{MARGIN + 6}" font-size="18" font-weight="bold" fill="#111">{esc(title)}</text>')
+    t_lines = wrap(title, head_w, 18, bold=True)
     sub_bits = [x for x in (outline.get("company"), outline.get("country"),
                             ("focused tree" if outline.get("scope") == "focused" else None)) if x]
     if outline.get("locator"):
         sub_bits.append("path to profit: " + "  >  ".join(outline["locator"]))
-    if sub_bits:
-        parts.append(f'<text x="{MARGIN}" y="{MARGIN + 26}" font-size="11" fill="#555">{esc("  |  ".join(sub_bits))}</text>')
+    s_lines = wrap("  |  ".join(sub_bits), head_w, 11) if sub_bits else []
+    extra = (len(t_lines) - 1) * 22 + max(len(s_lines) - 1, 0) * 15
+    if extra:
+        for b in boxes:
+            b.y += extra
+        bottom += extra
+    for i, ln in enumerate(t_lines):
+        parts.append(f'<text x="{MARGIN}" y="{MARGIN + 6 + i * 22}" font-size="18" font-weight="bold" fill="#111">{esc(ln)}</text>')
+    sy = MARGIN + 26 + (len(t_lines) - 1) * 22
+    for i, ln in enumerate(s_lines):
+        parts.append(f'<text x="{MARGIN}" y="{sy + i * 15}" font-size="11" fill="#555">{esc(ln)}</text>')
 
     # links first, so boxes sit on top
     for b in boxes:
@@ -273,10 +288,16 @@ def render(outline, max_depth=None):
 
     y = benchmark_block(outline, parts, y, foot_w)
 
-    key = outline.get("key") or {}
-    if key:
-        txt = "; ".join(f"{k} = {v}" for k, v in key.items())
-        y = block("Key", wrap(txt, foot_w, 11), y)
+    defs = definitions(outline)
+    if defs:
+        lines = []
+        for k, v in defs.items():
+            lines += wrap(f"{k}: {v}", foot_w, 11)
+        y = block("Definitions", lines, y)
+    if any(b.n.get("value") not in (None, "") for b in boxes):
+        y = block("About the figures", wrap("Figures are rounded and money is in $. '~' marks a figure that was worked out "
+                                            "from published numbers, estimated, or rounded. Every figure's source and how it "
+                                            "was worked out are in the JSON outline.", foot_w, 11), y)
 
     width = max(tree_w, fw + 2 * MARGIN)
     height = y + MARGIN - 10
@@ -335,11 +356,11 @@ def benchmark_block(outline, parts, y, foot_w):
     for m in b.get("metrics", []):
         r = assess_metric(m)
         hist = r["history"]
-        series = ", ".join(f"{f['year']}: {num(float(f['value']))}" for f in sorted(m.get("company", []), key=lambda f: str(f["year"])))
+        series = ", ".join(f"{f['year']}: {metric_text(float(f['value']), m.get('unit'))}" for f in sorted(m.get("company", []), key=lambda f: str(f["year"])))
         c0 = [f"{r['label']} ({r['unit']})", f"{r['better']} is better"]
         c1 = [series, (f"{WORD[hist['dir']]}: {pct(hist['change'])} vs earlier years" if hist else "not enough years")]
         if r["peer_n"]:
-            c2 = [f"{num(r['peer_median'])} in {r['peer_year']} " + (f"({r['peer_n']} peers)" if r["peer_n"] > 1 else f"({r['peers_used'][0]} only)"),
+            c2 = [f"{metric_text(r['peer_median'], m.get('unit'))} in {r['peer_year']} " + (f"({r['peer_n']} peers)" if r["peer_n"] > 1 else f"({r['peers_used'][0]} only)"),
                   f"{POS[r['position']]} peers: {pct(r['gap'])}"]
             up = sum(1 for d in r["peer_trends"].values() if d > 0)
             down = sum(1 for d in r["peer_trends"].values() if d < 0)
@@ -369,6 +390,72 @@ def benchmark_block(outline, parts, y, foot_w):
     svg, y = para(wrap(" ".join(notes), foot_w, 10), MARGIN, y + 16, 10, color="#555", lh=13)
     parts.append(svg)
     return y + 12
+
+
+NUTSHELL_QS = (("problem", "What problem does it solve, for whom, when and where?"),
+               ("why_chosen", "Why do its customers think its offering is better?"),
+               ("how_sustained", "How does it keep delivering that, efficiently, over time?"))
+
+
+def render_nutshell(outline, width=None):
+    """A one-page 'strategy in a nutshell': the three questions and their answers."""
+    nut = outline.get("nutshell") or {}
+    width = max(int(width or 0), 900)
+    tw = width - 2 * MARGIN
+    parts = []
+    company = outline.get("company") or "The company"
+    y = MARGIN + 6
+    for ln in wrap(f"{company}: strategy in a nutshell", tw, 20, bold=True):
+        parts.append(f'<text x="{MARGIN}" y="{y}" font-size="20" font-weight="bold" fill="#111">{esc(ln)}</text>')
+        y += 26
+    sub = "Read this first: what the company does and why it wins. The driver tree on the next page shows how that turns into money."
+    for ln in wrap(sub, tw, 12):
+        parts.append(f'<text x="{MARGIN}" y="{y}" font-size="12" fill="#555">{esc(ln)}</text>')
+        y += 17
+    y += 14
+    for i, (k, q) in enumerate(NUTSHELL_QS, 1):
+        parts.append(f'<rect x="{MARGIN}" y="{y - 16}" width="{tw}" height="24" rx="4" fill="{LEVEL_FILL[1]}" opacity="0.18"/>')
+        parts.append(f'<text x="{MARGIN + 8}" y="{y}" font-size="14" font-weight="bold" fill="#111">{i}. {esc(q)}</text>')
+        y += 24
+        for para_txt in str(nut.get(k, "")).split("\n"):
+            for ln in wrap(para_txt, tw - 16, 13):
+                parts.append(f'<text x="{MARGIN + 8}" y="{y}" font-size="13" fill="#222">{esc(ln)}</text>')
+                y += 19
+            y += 4
+        y += 16
+    if nut.get("sources"):
+        parts.append(f'<text x="{MARGIN}" y="{y}" font-size="12" font-weight="bold" fill="#111">Sources</text>')
+        y += 17
+        for src in nut["sources"]:
+            for ln in wrap(src, tw, 11):
+                parts.append(f'<text x="{MARGIN}" y="{y}" font-size="11" fill="#555">{esc(ln)}</text>')
+                y += 15
+    height = y + MARGIN
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height:.0f}" '
+           f'viewBox="0 0 {width} {height:.0f}" font-family="{FONT}">\n'
+           f'<rect width="100%" height="100%" fill="#ffffff"/>\n' + "\n".join(parts) + "\n</svg>\n")
+    return svg, width, height
+
+
+def merge_pdfs(first, second, out):
+    """Write `first` then `second` into `out`. Returns True if it worked."""
+    try:
+        from pypdf import PdfWriter
+        w = PdfWriter()
+        for f in (first, second):
+            w.append(f)
+        tmp = out + ".tmp"
+        with open(tmp, "wb") as fh:
+            w.write(fh)
+        os.replace(tmp, out)
+        return True
+    except Exception:
+        pass
+    for cmd in (["pdfunite", first, second, out + ".tmp"], ["qpdf", "--empty", "--pages", first, second, "--", out + ".tmp"]):
+        if shutil.which(cmd[0]) and subprocess.run(cmd, capture_output=True).returncode == 0:
+            os.replace(out + ".tmp", out)
+            return True
+    return False
 
 
 def find_chrome():
@@ -420,6 +507,7 @@ def main():
     ap.add_argument("--formats", default="svg,png")
     ap.add_argument("--max-depth", type=int, default=None, help="collapse everything deeper than N layers")
     ap.add_argument("--scale", type=float, default=2)
+    ap.add_argument("--no-nutshell", action="store_true", help="don't draw the strategy in a nutshell page")
     a = ap.parse_args()
     outline = load(a.outline)
     svg, w, h = render(outline, a.max_depth)
@@ -429,6 +517,21 @@ def main():
     fmts = [f.strip() for f in a.formats.split(",") if f.strip()]
     done, missing = convert(svg_path, a.base, fmts, w, h, a.scale)
     print("wrote", svg_path)
+    if outline.get("nutshell") and not a.no_nutshell:
+        nbase = a.base + " - strategy in a nutshell"
+        nsvg, nw, nh = render_nutshell(outline, min(w, 1400))
+        Path(nbase + ".svg").write_text(nsvg, encoding="utf-8")
+        print("wrote", nbase + ".svg")
+        ndone, nmissing = convert(nbase + ".svg", nbase, fmts, nw, nh, a.scale)
+        for d in ndone:
+            print("wrote", d)
+        missing += nmissing
+        if "pdf" in fmts and os.path.exists(nbase + ".pdf") and os.path.exists(a.base + ".pdf"):
+            if merge_pdfs(nbase + ".pdf", a.base + ".pdf", a.base + ".pdf"):
+                os.remove(nbase + ".pdf")
+                print(f"merged: {a.base}.pdf now opens with the strategy in a nutshell page")
+            else:
+                print("could not merge the PDFs (no pypdf, pdfunite or qpdf): the nutshell is a separate PDF")
     for d in done:
         print("wrote", d)
     for m in missing:

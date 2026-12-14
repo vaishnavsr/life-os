@@ -1,5 +1,6 @@
 {
  "schema": "vdt-outline/1",
+ "example": true,
  "title": "EBIT of a metering services provider, by revenue stream",
  "company": "A metering services provider (worked example)",
  "country": "AU",

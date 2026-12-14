@@ -8,6 +8,24 @@ To update: in Claude, plugins installed from the `vaishnavsr/life-os` marketplac
 
 ---
 
+## Career OS 0.8.2 (2026-12-14)
+
+### Added
+- **Strategy in a nutshell before role impact.** Every brief now opens with three plain answers about the company (what problem it solves, for whom, when and where; why its customers think it's better; how it keeps delivering that), then "How <company> makes money", then "How this role creates value (hypothesis)". The Company driver tree PDF opens with the nutshell page. The cover letter's "Why this company" paragraph draws on it, and interview prep uses it to answer "what do you know about us?".
+- `role_impact.max_full_per_run` (default 3): in a scheduled run, only this many jobs get the full treatment with pictures; the rest get a brief version that can be deepened on request.
+
+### Changed
+- Role impact trees follow the Strategy Tools 0.1.2 house style: plain names with units, money in $ only, rounded values, definitions at the bottom.
+- Career OS now uses the **newest** copy of value-driver-mapper it can reach (the installed plugin or the GitHub clone in a scheduled run), not always the installed one.
+
+### Fixed
+- Job folders moved from Notion had no `refs/` folder or Links doc, so role impact files had nowhere to go. The drafter now creates whichever is missing.
+
+### Upgrade notes
+- For the new picture style and nutshell page, update Strategy Tools to 0.1.2 as well. Scheduled runs that clone GitHub pick both up automatically.
+
+---
+
 ## Career OS 0.8.1 (2026-12-14)
 
 ### Added

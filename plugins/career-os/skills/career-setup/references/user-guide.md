@@ -21,7 +21,7 @@ Google users get this as a Google Doc "How to use Career OS" in their Career OS 
 
 At the next run ([schedule], by default every weekday morning), Claude researches the company and industry, writes a brief, drafts a tailored resume and cover letter, and moves the job to **01 - DRAFT**. [Google: the files are in the job's folder in Drive, linked from the board. | Notion: the files are attached to the job's page.]
 
-Each brief also has a **role impact hypothesis**: Claude's best guess at how the role drives the company's results, with a driver tree picture (if you have the Strategy Tools plugin), 3–5 questions to test it at interview, and the stories of yours that fit. It's a hypothesis from public information and the ad, not a fact; interview prep updates it after each interview.
+Each brief also starts with the company's **strategy in a nutshell** (what problem it solves, for whom; why its customers choose it; how it keeps that up), so you can follow it even in an industry you don't know. Then comes a **role impact hypothesis**: Claude's best guess at how the role drives the company's results, with a driver tree picture (if you have the Strategy Tools plugin), 3–5 questions to test it at interview, and the stories of yours that fit. It's a hypothesis from public information and the ad, not a fact; interview prep updates it after each interview.
 
 ## New roles, suggested for you
 If you get job-alert emails (SEEK, LinkedIn, Indeed and others), Claude reads every listing in them at each run and adds the best few matches to your Pipeline as **SUGGESTED**, each with a one-line note on your strongest angle and the main gap. Nothing is drafted until you move one to **00 - INBOX**; move the ones you don't want to **12 - EXPIRED**.

@@ -155,7 +155,8 @@ If the user already has their own life or career structure in Notion (for exampl
   "role_impact": {
     "enabled": true,
     "depth": "auto",
-    "notes": "role impact hypothesis per job (needs the Strategy Tools plugin for pictures); depth auto | full | brief"
+    "max_full_per_run": 3,
+    "notes": "strategy in a nutshell + role impact hypothesis per job (needs the Strategy Tools plugin for pictures); depth auto | full | brief"
   },
   "calendar": {
     "mode": "interview_and_prep",
@@ -201,6 +202,7 @@ Below the JSON block, add a short plain-language explanation for the user of wha
 ### Role impact options
 - `role_impact.enabled` (default true): for each drafted job, work out how the role probably drives the company's results, as a labelled hypothesis with interview questions to test it. See `../job-application-drafter/references/role-impact.md`.
 - `role_impact.depth`: `"auto"` (default) scales with how ambiguous the role is; `"full"` or `"brief"` force one depth.
+- `role_impact.max_full_per_run` (default 3): how many jobs in one scheduled run get the full treatment with pictures; the rest get the brief version and can be deepened on request.
 - Pictures need the Strategy Tools plugin (`strategy-tools@life-os`); without it the hypothesis is written in words.
 - Settings without a `role_impact` block behave as the defaults above.
 

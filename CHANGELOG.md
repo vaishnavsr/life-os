@@ -8,6 +8,42 @@ To update: in Claude, plugins installed from the `vaishnavsr/life-os` marketplac
 
 ---
 
+## Career OS 0.8.2 (2026-12-14)
+
+### Added
+- **Strategy in a nutshell before role impact.** Every brief now opens with three plain answers about the company (what problem it solves, for whom, when and where; why its customers think it's better; how it keeps delivering that), then "How <company> makes money", then "How this role creates value (hypothesis)". The Company driver tree PDF opens with the nutshell page. The cover letter's "Why this company" paragraph draws on it, and interview prep uses it to answer "what do you know about us?".
+- `role_impact.max_full_per_run` (default 3): in a scheduled run, only this many jobs get the full treatment with pictures; the rest get a brief version that can be deepened on request.
+
+### Changed
+- Role impact trees follow the Strategy Tools 0.1.2 house style: plain names with units, money in $ only, rounded values, definitions at the bottom.
+- Career OS now uses the **newest** copy of value-driver-mapper it can reach (the installed plugin or the GitHub clone in a scheduled run), not always the installed one.
+
+### Fixed
+- Job folders moved from Notion had no `refs/` folder or Links doc, so role impact files had nowhere to go. The drafter now creates whichever is missing.
+
+### Upgrade notes
+- For the new picture style and nutshell page, update Strategy Tools to 0.1.2 as well. Scheduled runs that clone GitHub pick both up automatically.
+
+---
+
+## Strategy Tools 0.1.2 (2026-12-14)
+
+### Added
+- **Strategy in a nutshell**, the first page of every company tree: three plain answers recorded in a new `nutshell` block in the outline. What problem does the company solve, for whom, when and where? Why do its customers think its offering is better? How does it keep delivering that, efficiently, over time? `render_tree.py` draws it as its own page (`<name> - strategy in a nutshell`) and puts it first in the PDF (merged with pypdf, pdfunite or qpdf). The check asks for it on company trees.
+- **Definitions** replace the key: one plain sentence per term, one per line, so someone with no background in the industry can follow the tree. `definitions` in the outline (the old `key` still works).
+- A note under each picture: figures are rounded, money is in $, "~" marks worked-out, estimated or rounded figures, and sources are in the outline.
+
+### Changed
+- **Simpler boxes.** Each box reads "plain name (unit)" with the value underneath, without the "(reported)" tag. Values are rounded for reading: two significant figures for small numbers ($0.13, not $0.1253), whole numbers from 100 to 9,999, and k, m or bn above that ($18m). Benchmark figures keep three significant figures so close peers stay distinguishable.
+- **One money unit.** Money is always in dollars. The check rejects cents and scaled units such as $m (give the full number; the picture adds m or bn), and flags any abbreviation in a box that isn't in the definitions.
+- Long titles and "path to profit" lines now wrap instead of running off the picture.
+- House style and SKILL.md updated to match (plain words for a newcomer, single money unit, rounding, nutshell first). The five examples are marked `example` and re-rendered; one undefined abbreviation (FIT) was defined.
+
+### Upgrade notes
+- Outlines written before 0.1.2 still render. Company trees without a `nutshell` block, or with cents, $m units or undefined abbreviations, now get check warnings.
+
+---
+
 ## Career OS 0.8.1 (2026-12-14)
 
 ### Added

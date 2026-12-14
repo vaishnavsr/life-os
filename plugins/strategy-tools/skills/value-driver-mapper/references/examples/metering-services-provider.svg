@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1270" height="1167" viewBox="0 0 1270 1167" font-family="'DejaVu Sans', Verdana, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1270" height="1257" viewBox="0 0 1270 1257" font-family="'DejaVu Sans', Verdana, Arial, sans-serif">
 <rect width="100%" height="100%" fill="#ffffff"/>
 <text x="28" y="34" font-size="18" font-weight="bold" fill="#111">EBIT of a metering services provider, by revenue stream</text>
-<text x="28" y="54" font-size="11" fill="#555">A metering services provider (worked example)  |  AU  |  focused tree  |  path to profit: Company EBIT  &gt;  Metering services provider EBIT, all streams (the question: what do digital meters change?)</text>
+<text x="28" y="54" font-size="11" fill="#555">A metering services provider (worked example) | AU | focused tree | path to profit: Company EBIT &gt; Metering services provider EBIT, all streams (the question: what do digital meters change?)</text>
 <path d="M242.0,546.6 H260.0 V201.0 H278.0" fill="none" stroke-width="1.2" stroke="#7f8c8d"/>
 <path d="M242.0,546.6 H260.0 V350.4 H278.0" fill="none" stroke-width="1.2" stroke="#7f8c8d"/>
 <path d="M242.0,546.6 H260.0 V485.4 H278.0" fill="none" stroke-width="1.2" stroke="#7f8c8d"/>
@@ -142,6 +142,12 @@
 <text x="28" y="1040" font-size="11" fill="#222" font-weight="normal" font-style="normal">each is EBIT per its own unit times the number of those units.</text>
 <text x="28" y="1065" font-size="12" font-weight="bold" fill="#111">Benchmark: against its own history and its peers</text>
 <text x="28" y="1082" font-size="11" fill="#222" font-weight="normal" font-style="normal">Not possible: Anonymised worked example: the company isn&#x27;t named and the tree is structure only, so there are no figures to benchmark.</text>
-<text x="28" y="1107" font-size="12" font-weight="bold" fill="#111">Key</text>
-<text x="28" y="1124" font-size="11" fill="#222" font-weight="normal" font-style="normal">EBIT = earnings before interest and tax; FC = fixed cost; VC = variable cost; O&amp;M = operations and maintenance; COGS = cost of goods sold; Decomm. = decommissioning; p.a. = per annum</text>
+<text x="28" y="1107" font-size="12" font-weight="bold" fill="#111">Definitions</text>
+<text x="28" y="1124" font-size="11" fill="#222" font-weight="normal" font-style="normal">EBIT: earnings before interest and tax</text>
+<text x="28" y="1139" font-size="11" fill="#222" font-weight="normal" font-style="normal">FC: fixed cost</text>
+<text x="28" y="1154" font-size="11" fill="#222" font-weight="normal" font-style="normal">VC: variable cost</text>
+<text x="28" y="1169" font-size="11" fill="#222" font-weight="normal" font-style="normal">O&amp;M: operations and maintenance</text>
+<text x="28" y="1184" font-size="11" fill="#222" font-weight="normal" font-style="normal">COGS: cost of goods sold</text>
+<text x="28" y="1199" font-size="11" fill="#222" font-weight="normal" font-style="normal">Decomm.: decommissioning</text>
+<text x="28" y="1214" font-size="11" fill="#222" font-weight="normal" font-style="normal">p.a.: per annum</text>
 </svg>

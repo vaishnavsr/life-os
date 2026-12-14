@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from vdt_outline import load, assess_metric, benchmark_problems  # noqa: E402
+from vdt_outline import load, assess_metric, benchmark_problems, metric_text  # noqa: E402
 
 WORD = {1: "improving", 0: "flat", -1: "worse"}
 POS = {1: "ahead of", 0: "level with", -1: "behind"}
@@ -55,9 +55,9 @@ def report(outline):
         r = assess_metric(m)
         results.append(r)
         h = r["history"]
-        series = " / ".join(f"{f['year']}: {fmt(float(f['value']))}" for f in sorted(m.get("company", []), key=lambda f: str(f["year"])))
+        series = " / ".join(f"{f['year']}: {metric_text(float(f['value']), m.get('unit'))}" for f in sorted(m.get("company", []), key=lambda f: str(f["year"])))
         hist = f"{WORD[h['dir']]} ({pct(h['change'])} vs earlier years)" if h else "n/a"
-        med = f"{fmt(r['peer_median'])} ({r['peer_year']}, {r['peer_n']})" if r["peer_n"] else "n/a"
+        med = f"{metric_text(r['peer_median'], m.get('unit'))} ({r['peer_year']}, {r['peer_n']})" if r["peer_n"] else "n/a"
         pos = f"{POS[r['position']]} ({pct(r['gap'])})" if r["position"] is not None else "n/a"
         lines.append(f"| {r['label']} ({r['unit']}, {r['better']} is better) | {series} | {hist} | {med} | {pos} | {r['quadrant'] or 'not enough data'} |")
     lines.append("")

@@ -1,5 +1,6 @@
 {
  "schema": "vdt-outline/1",
+ "example": true,
  "title": "EBIT of a signage printer, per square metre printed",
  "company": "A signage printer (worked example)",
  "country": "AU",

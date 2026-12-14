@@ -1,5 +1,6 @@
 {
  "schema": "vdt-outline/1",
+ "example": true,
  "title": "EBIT of a gas retailer in one state, per customer connection",
  "company": "An energy retailer (worked example, gas only)",
  "country": "AU",

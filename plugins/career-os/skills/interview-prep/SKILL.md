@@ -44,7 +44,7 @@ Invoke the **interview-coach** skill and let it run its own session-start protoc
 Follow the coach's own rules on pacing (one question at a time), evidence and voice.
 
 **Using the role impact hypothesis.**
-- **Prep**: give the coach the hypothesis as the user's working view of what the role is for. Turn its 3–5 test questions into questions the user asks the interviewer, and use the story matches as the stories to lead with. Help the user say the hypothesis out loud as a view to test ("My read is that this role is mainly about… Is that right?"), never as a claim.
+- **Prep**: give the coach the strategy in a nutshell as the answer to "what do you know about us?", and the hypothesis as the user's working view of what the role is for. If the job's brief is brief-only, offer to deepen it first (full role impact). Turn its 3–5 test questions into questions the user asks the interviewer, and use the story matches as the stories to lead with. Help the user say the hypothesis out loud as a view to test ("My read is that this role is mainly about… Is that right?"), never as a claim.
 - **After a debrief, transcript or feedback**: update the hypothesis with what was learned. Mark each part **confirmed**, **changed** or **wrong**, with what the interviewer said (paraphrased, with the round and date), and adjust the confidence. Keep the earlier version below the update, so the user can see how it moved. If the focused tree is now clearly wrong (a different branch, different levers), offer to redraw it.
 
 ## 4. Save back to Notion (after each major step and at the end)

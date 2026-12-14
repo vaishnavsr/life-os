@@ -1,5 +1,6 @@
 {
  "schema": "vdt-outline/1",
+ "example": true,
  "title": "EBIT of an energy retailer: electricity and gas, per customer connection",
  "company": "An energy retailer (worked example)",
  "country": "AU",
@@ -21,6 +22,7 @@
   ]
  },
  "key": {
+    "FIT": "feed-in tariff: what the retailer pays customers for solar power they export",
   "EBIT": "earnings before interest and tax",
   "customer connection": "a supply point to a customer's premises, with one meter; the unit of an account",
   "p.a.": "per annum",

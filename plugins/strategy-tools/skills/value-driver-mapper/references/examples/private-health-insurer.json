@@ -1,5 +1,6 @@
 {
  "schema": "vdt-outline/1",
+ "example": true,
  "title": "EBIT of a private health insurer, per policy",
  "company": "A private health insurer (worked example)",
  "country": "AU",

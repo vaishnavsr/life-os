@@ -11,7 +11,11 @@ Outline format (schema "vdt-outline/1"):
   "driving_variable": {"chosen": "...", "why": "...",
                        "rejected": [{"candidate": "...", "reason": "..."}]},
   "locator": ["Company EBIT", "Segment", "Focused root"],   # focused trees only
-  "key": {"CTA": "cost to acquire"},                         # abbreviations
+  "definitions": {"Cost to acquire": "what it costs to win one new customer"},  # plain-language
+                                                             # definitions of terms and any abbreviation ("key" is the old name)
+  "nutshell": {"problem": "...", "why_chosen": "...", "how_sustained": "...", "sources": ["..."]},
+                                                             # strategy in a nutshell (company trees): see SKILL.md
+  "example": true,                                           # only on the anonymised examples (no nutshell needed)
   "benchmark": BENCHMARK,                                    # see below
   "root": NODE
 }
@@ -27,6 +31,8 @@ NODE:
   highlight  {"rank": 1, "why": "..."}  for the 3 to 5 biggest drivers
   fill       optional hex colour that groups revenue or cost types
   value, source, status ("reported" | "derived" | "estimated"), formula, note
+             value is a plain number in the node's unit: money in whole dollars ($), never cents;
+             the picture rounds it (2 significant figures) and adds k / m / bn
   children   list of NODE
 
 BENCHMARK (see references/benchmarking.md for the method):
@@ -80,12 +86,79 @@ def node_text(n):
     return s
 
 
+def round_sig(x, sig=2):
+    """Round to `sig` significant figures (2 by default: 0.1253 -> 0.13, 17.9e6 -> 18e6)."""
+    if x == 0:
+        return 0.0
+    from math import floor, log10
+    return round(x, -int(floor(log10(abs(x)))) + (sig - 1))
+
+
+def short_num(x, sig=2, money=False):
+    """A readable number: 2 significant figures below 100 (0.1253 -> 0.13), whole numbers from
+    100 to 9,999 (712, 2,450), and 2 significant figures with k / m / bn from 10,000 (17.9m -> 18m).
+    Money below $1 keeps two decimals (0.2 -> 0.20)."""
+    x = float(x)
+    a = abs(x)
+    if a >= 1e4:
+        r = round_sig(x, sig)
+        for div, suf in ((1e9, "bn"), (1e6, "m"), (1e3, "k")):
+            if abs(r) >= div:
+                return f"{round_sig(r / div, sig):g}{suf}"
+    if a >= 100:
+        return f"{round(x):,.0f}"
+    r = round_sig(x, sig)
+    if money and abs(r) < 1:
+        from math import floor, log10
+        dec = max(2, sig - 1 - int(floor(log10(abs(r))))) if r else 2
+        t = f"{r:.{dec}f}"
+        while t.endswith("0") and len(t.split(".")[1]) > 2:
+            t = t[:-1]
+        return t
+    return f"{r:g}"
+
+
+def money_unit(unit):
+    return (unit or "").strip().startswith("$")
+
+
 def value_text(n):
-    if not n.get("value"):
+    """What the box shows under the label: the rounded value, with $ or % where the unit says so.
+    "~" marks a figure that was worked out or estimated, or that rounding changed. The source and
+    status stay in the JSON (and the Freeplane note)."""
+    v = n.get("value")
+    if v is None or v == "":
         return ""
-    # The picture shows the value and its status; the source stays in the JSON and the .mm note.
-    tag = n.get("status") or ""
-    return f"= {n['value']}" + (f" ({tag})" if tag else "")
+    if isinstance(v, str):
+        return v
+    unit = (n.get("unit") or "").strip()
+    sig = int(n.get("sig", 2))
+    txt = short_num(v, sig, money_unit(unit))
+    if unit == "%":
+        txt += "%"
+    elif money_unit(unit):
+        txt = ("-$" + txt[1:]) if txt.startswith("-") else "$" + txt
+    fv = float(v)
+    shown = round(fv) if 100 <= abs(fv) < 1e4 else round_sig(fv, sig)
+    approx = n.get("status") in ("derived", "estimated") or abs(shown - fv) > 1e-12 * max(1.0, abs(fv))
+    return ("~" if approx else "") + txt
+
+
+def metric_text(v, unit, sig=3):
+    """A benchmark figure: 3 significant figures (so close peers stay distinguishable), with $ or %."""
+    if v is None:
+        return "n/a"
+    txt = short_num(v, sig, money_unit(unit))
+    unit = (unit or "").strip()
+    if unit == "%":
+        return txt + "%"
+    if money_unit(unit):
+        return ("-$" + txt[1:]) if txt.startswith("-") else "$" + txt
+    return txt
+
+
+def definitions(outline):
+    return outline.get("definitions") or outline.get("key") or {}
 
 
 def walk(n, depth=0):
@@ -158,11 +231,41 @@ def check(outline):
                 depth_b = 0
         if depth_b:
             problems.append(f"{n.get('label')!r}: bracket opened but not closed")
+    problems += plain_language_problems(outline)
+    if (outline.get("scope", "company") == "company" and not outline.get("example")
+            and not all((outline.get("nutshell") or {}).get(k) for k in ("problem", "why_chosen", "how_sustained"))):
+        problems.append("no strategy in a nutshell: add nutshell.problem, why_chosen and how_sustained (SKILL.md, output 1)")
     hl = [n for n, _ in walk(root) if n.get("highlight")]
     if hl and not 3 <= len(hl) <= 5:
         problems.append(f"{len(hl)} highlighted drivers; aim for 3 to 5")
     problems += benchmark_problems(outline)
     return problems
+
+
+# ---------------------------------------------------------------- plain language and units
+
+CENT_UNITS = {"c", "cents", "¢", "c / unit"}
+
+
+def plain_language_problems(outline):
+    """One money unit ($) across the tree, no scaled money units, and every abbreviation defined."""
+    import re
+    probs = []
+    defined = " ".join(list(definitions(outline).keys())).lower()
+    units = set()
+    seen = set()
+    for n, _ in walk(outline["root"]):
+        u = (n.get("unit") or "").strip()
+        units.add(u)
+        if u.lower() in CENT_UNITS or u.lower().startswith("c /"):
+            probs.append(f"{n.get('label')!r}: unit {u!r}: write money in $ throughout (e.g. 0.13 with unit $, not 12.53 cents)")
+        if u in ("$m", "$k", "$bn", "$M", "$B"):
+            probs.append(f"{n.get('label')!r}: unit {u!r}: use $ and give the full number; the picture adds k, m or bn")
+        for tok in re.findall(r"\b[A-Z][A-Z&]{1,}\b", n.get("label", "")):
+            if tok.lower() not in defined and tok not in seen:
+                seen.add(tok)
+                probs.append(f"{tok!r} (in {n.get('label')!r}) isn't in definitions: spell it out in plain words or define it")
+    return probs
 
 
 # ---------------------------------------------------------------- benchmarking

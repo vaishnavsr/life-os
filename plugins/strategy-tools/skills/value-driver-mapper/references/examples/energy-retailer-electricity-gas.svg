@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1770" height="3152" viewBox="0 0 1770 3152" font-family="'DejaVu Sans', Verdana, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1770" height="3452" viewBox="0 0 1770 3452" font-family="'DejaVu Sans', Verdana, Arial, sans-serif">
 <rect width="100%" height="100%" fill="#ffffff"/>
 <text x="28" y="34" font-size="18" font-weight="bold" fill="#111">EBIT of an energy retailer: electricity and gas, per customer connection</text>
-<text x="28" y="54" font-size="11" fill="#555">An energy retailer (worked example)  |  AU</text>
+<text x="28" y="54" font-size="11" fill="#555">An energy retailer (worked example) | AU</text>
 <path d="M242.0,2135.9 H260.0 V1378.3 H278.0" fill="none" stroke-width="1.2" stroke="#7f8c8d"/>
 <path d="M242.0,2135.9 H260.0 V2451.9 H278.0" fill="none" stroke-width="1.2" stroke="#7f8c8d"/>
 <path d="M242.0,2135.9 H260.0 V2858.5 H278.0" fill="none" stroke-width="1.2" stroke="#7f8c8d"/>
@@ -345,8 +345,28 @@
 <text x="28" y="2995.0" font-size="11" fill="#222" font-weight="normal" font-style="normal">cost of goods sold, so it is shown in both branches.</text>
 <text x="28" y="3020.0" font-size="12" font-weight="bold" fill="#111">Benchmark: against its own history and its peers</text>
 <text x="28" y="3037.0" font-size="11" fill="#222" font-weight="normal" font-style="normal">Not possible: Anonymised worked example: the company isn&#x27;t named and the tree is structure only, so there are no figures to benchmark.</text>
-<text x="28" y="3062.0" font-size="12" font-weight="bold" fill="#111">Key</text>
-<text x="28" y="3079.0" font-size="11" fill="#222" font-weight="normal" font-style="normal">EBIT = earnings before interest and tax; customer connection = a supply point to a customer&#x27;s premises, with one meter; the unit of an account; p.a. = per annum; Avg. = average; Rev = revenue; COGS = cost of goods sold; GM = gross margin; OPEX = operating expenditure; CTA =</text>
-<text x="28" y="3094.0" font-size="11" fill="#222" font-weight="normal" font-style="normal">cost to acquire a customer; CTS = cost to serve a customer; B&amp;DDE = bad and doubtful debt expense; ACCU = Australian carbon credit unit; Resi = residential; SME = small and medium enterprise; SO = standing offer; Disc = discounted; Leg. = legacy (closed) tariffs; Acq. = newly</text>
-<text x="28" y="3109.0" font-size="11" fill="#222" font-weight="normal" font-style="normal">acquired; MWh = megawatt-hour; MJ = megajoule; kW = kilowatt (peak demand); Ret. = retention</text>
+<text x="28" y="3062.0" font-size="12" font-weight="bold" fill="#111">Definitions</text>
+<text x="28" y="3079.0" font-size="11" fill="#222" font-weight="normal" font-style="normal">FIT: feed-in tariff: what the retailer pays customers for solar power they export</text>
+<text x="28" y="3094.0" font-size="11" fill="#222" font-weight="normal" font-style="normal">EBIT: earnings before interest and tax</text>
+<text x="28" y="3109.0" font-size="11" fill="#222" font-weight="normal" font-style="normal">customer connection: a supply point to a customer&#x27;s premises, with one meter; the unit of an account</text>
+<text x="28" y="3124.0" font-size="11" fill="#222" font-weight="normal" font-style="normal">p.a.: per annum</text>
+<text x="28" y="3139.0" font-size="11" fill="#222" font-weight="normal" font-style="normal">Avg.: average</text>
+<text x="28" y="3154.0" font-size="11" fill="#222" font-weight="normal" font-style="normal">Rev: revenue</text>
+<text x="28" y="3169.0" font-size="11" fill="#222" font-weight="normal" font-style="normal">COGS: cost of goods sold</text>
+<text x="28" y="3184.0" font-size="11" fill="#222" font-weight="normal" font-style="normal">GM: gross margin</text>
+<text x="28" y="3199.0" font-size="11" fill="#222" font-weight="normal" font-style="normal">OPEX: operating expenditure</text>
+<text x="28" y="3214.0" font-size="11" fill="#222" font-weight="normal" font-style="normal">CTA: cost to acquire a customer</text>
+<text x="28" y="3229.0" font-size="11" fill="#222" font-weight="normal" font-style="normal">CTS: cost to serve a customer</text>
+<text x="28" y="3244.0" font-size="11" fill="#222" font-weight="normal" font-style="normal">B&amp;DDE: bad and doubtful debt expense</text>
+<text x="28" y="3259.0" font-size="11" fill="#222" font-weight="normal" font-style="normal">ACCU: Australian carbon credit unit</text>
+<text x="28" y="3274.0" font-size="11" fill="#222" font-weight="normal" font-style="normal">Resi: residential</text>
+<text x="28" y="3289.0" font-size="11" fill="#222" font-weight="normal" font-style="normal">SME: small and medium enterprise</text>
+<text x="28" y="3304.0" font-size="11" fill="#222" font-weight="normal" font-style="normal">SO: standing offer</text>
+<text x="28" y="3319.0" font-size="11" fill="#222" font-weight="normal" font-style="normal">Disc: discounted</text>
+<text x="28" y="3334.0" font-size="11" fill="#222" font-weight="normal" font-style="normal">Leg.: legacy (closed) tariffs</text>
+<text x="28" y="3349.0" font-size="11" fill="#222" font-weight="normal" font-style="normal">Acq.: newly acquired</text>
+<text x="28" y="3364.0" font-size="11" fill="#222" font-weight="normal" font-style="normal">MWh: megawatt-hour</text>
+<text x="28" y="3379.0" font-size="11" fill="#222" font-weight="normal" font-style="normal">MJ: megajoule</text>
+<text x="28" y="3394.0" font-size="11" fill="#222" font-weight="normal" font-style="normal">kW: kilowatt (peak demand)</text>
+<text x="28" y="3409.0" font-size="11" fill="#222" font-weight="normal" font-style="normal">Ret.: retention</text>
 </svg>
