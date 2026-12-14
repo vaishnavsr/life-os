@@ -7,11 +7,11 @@ The map uses Freeplane's automatic layout with level colours (green root, then b
 lighten with depth). Group fills, key drivers (bold italic), "prop. to." (grey), levers and
 questions (accent colour, italic) and highlighted drivers (orange) follow the outline.
 
---formulas adds a "Value" attribute to every node and, on each parent whose children are
-all plain formula nodes, a formula built from the children's operators and brackets that
+--formulas adds a "Value" attribute to every formula node and stub and, on each parent, a
+formula built from its formula children's operators and brackets that
 references child node IDs, e.g. =ID_2['Value'].num0*ID_3['Value'].num0. Fill in leaf values
-in Freeplane and the parents recalculate. Levers, questions and "prop. to." nodes are left
-out of formulas. (Written to Freeplane 1.12 conventions; not tested against every version.)
+in Freeplane and the parents recalculate. Levers, questions and "prop. to." nodes hang off
+the tree but are left out of formulas. (Written to Freeplane 1.12 conventions; not tested against every version.)
 """
 import argparse
 import sys
@@ -49,10 +49,15 @@ def level_styles():
     return "\n".join(rows)
 
 
+def in_maths(n):
+    """Formula nodes and stubs (unexpanded segments) carry values; levers, questions and prop. to. don't."""
+    return in_formula(n) or n.get("kind") == "stub"
+
+
 def formula_for(n, ids):
     """Build =ID_a['Value'].num0*ID_b['Value'].num0 from children, honouring [ ] groups."""
-    kids = [c for c in n.get("children", []) if in_formula(c)]
-    if not kids or len(kids) != len(n.get("children", [])):
+    kids = [c for c in n.get("children", []) if in_maths(c)]
+    if not kids:
         return None
     out = []
     for i, c in enumerate(kids):
@@ -97,7 +102,7 @@ def emit(n, depth, ids, formulas, indent=""):
         n.get("status") and f"Status: {n['status']}") if x)
     if note:
         lines.append(f'{indent}<richcontent TYPE="NOTE"><html><head/><body><p>{quoteattr(note)[1:-1]}</p></body></html></richcontent>')
-    if formulas and kind == "metric":
+    if formulas and in_maths(n):
         f = formula_for(n, ids) if n.get("children") else None
         val = f if f else (str(n.get("value", "")).replace(",", "") if n.get("value") else "")
         lines.append(f'{indent}<attribute NAME="Value" VALUE={quoteattr(val)}/>')

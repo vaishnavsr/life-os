@@ -9,7 +9,16 @@
  "driving_variable": {
   "chosen": "Square metres printed",
   "why": "Price, production cost, transport and install cost all scale with area, and the market itself can be counted in square metres from vehicles or outdoor surfaces, print area and print lifecycle.",
-  "rejected": []
+  "rejected": [
+   {
+    "candidate": "Jobs or orders",
+    "reason": "job sizes vary widely, while ink, material, production time, transport and install all scale with area printed"
+   },
+   {
+    "candidate": "Vehicles wrapped",
+    "reason": "fits only the fleet business unit; commercial and digital signage are not counted in vehicles"
+   }
+  ]
  },
  "key": {
   "EBIT": "earnings before interest and tax",
@@ -22,6 +31,9 @@
   "Conv.": "conversion",
   "m²": "square metres",
   "yrs": "years"
+ },
+ "benchmark": {
+  "not_possible": "Anonymised worked example: the company isn't named and the tree is structure only, so there are no figures to benchmark."
  },
  "root": {
   "unit": "$",

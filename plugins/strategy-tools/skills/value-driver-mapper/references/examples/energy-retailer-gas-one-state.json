@@ -9,7 +9,16 @@
  "driving_variable": {
   "chosen": "Number of customer connections (supply points to customers' premises) (gas)",
   "why": "The same per-customer connection structure as the electricity and gas tree, reused and tailored to one state's gas tariff steps, with opex expanded and a stub for a new product line.",
-  "rejected": []
+  "rejected": [
+   {
+    "candidate": "Gas sold (GJ)",
+    "reason": "explains gas and network costs, but supply charges, cost to acquire, cost to serve and bad debt are per account; consumption stays as a driver within each connection"
+   },
+   {
+    "candidate": "Gas-connected homes in the state",
+    "reason": "measures the market, not the customer base"
+   }
+  ]
  },
  "key": {
   "EBIT": "earnings before interest and tax",
@@ -34,6 +43,9 @@
   "MJ": "megajoule",
   "kW": "kilowatt (peak demand)",
   "Ret.": "retention"
+ },
+ "benchmark": {
+  "not_possible": "Anonymised worked example: the company isn't named and the tree is structure only, so there are no figures to benchmark."
  },
  "root": {
   "unit": "$",

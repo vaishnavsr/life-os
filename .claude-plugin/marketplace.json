@@ -15,7 +15,7 @@
       "name": "strategy-tools",
       "source": "./plugins/strategy-tools",
       "description": "Strategy Tools: Value Driver Mapper draws a clear picture of how any company makes money, benchmarked against its own history and its peers.",
-      "version": "0.1.0"
+      "version": "0.1.1"
     }
   ]
 }

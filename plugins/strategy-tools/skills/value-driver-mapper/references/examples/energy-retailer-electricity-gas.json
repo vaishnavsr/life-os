@@ -9,7 +9,16 @@
  "driving_variable": {
   "chosen": "Number of customer connections (supply points to customers' premises), by segment and fuel",
   "why": "Supply charges, tariff revenue, energy and network costs, cost to acquire and serve, and bad debt all scale per account. Consumption per customer connection drives both revenue and cost of goods sold, so it is shown in both branches.",
-  "rejected": []
+  "rejected": [
+   {
+    "candidate": "Energy sold (MWh of electricity, GJ of gas)",
+    "reason": "explains energy and network costs, but cost to acquire, cost to serve, bad debt and supply charges are per account, not per unit of energy; consumption stays in the tree as a driver within each connection"
+   },
+   {
+    "candidate": "Households and businesses in the retailer's regions",
+    "reason": "measures the market, not the customer base; it belongs at the top of the acquisition funnel"
+   }
+  ]
  },
  "key": {
   "EBIT": "earnings before interest and tax",
@@ -34,6 +43,9 @@
   "MJ": "megajoule",
   "kW": "kilowatt (peak demand)",
   "Ret.": "retention"
+ },
+ "benchmark": {
+  "not_possible": "Anonymised worked example: the company isn't named and the tree is structure only, so there are no figures to benchmark."
  },
  "root": {
   "unit": "$",

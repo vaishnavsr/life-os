@@ -9,7 +9,16 @@
  "driving_variable": {
   "chosen": "A different unit for each revenue stream: meters sold, installs, meters maintained, reads and data-provision meter-years, meters decommissioned",
   "why": "Each stream scales with a different count, so each is EBIT per its own unit times the number of those units.",
-  "rejected": []
+  "rejected": [
+   {
+    "candidate": "One unit for every stream (meters in the installed base)",
+    "reason": "sales and installs scale with new meters, reads with meter-years of data and decommissioning with removals, so a single unit misstates how each stream grows"
+   },
+   {
+    "candidate": "Customer premises served",
+    "reason": "a premises can have several meters and the provider is paid per meter and per read, not per premises"
+   }
+  ]
  },
  "locator": [
   "Company EBIT",
@@ -23,6 +32,9 @@
   "COGS": "cost of goods sold",
   "Decomm.": "decommissioning",
   "p.a.": "per annum"
+ },
+ "benchmark": {
+  "not_possible": "Anonymised worked example: the company isn't named and the tree is structure only, so there are no figures to benchmark."
  },
  "root": {
   "unit": "$",

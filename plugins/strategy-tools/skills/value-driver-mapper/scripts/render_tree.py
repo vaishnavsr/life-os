@@ -12,7 +12,8 @@ House style (see references/house-style.md): root on the left, branches to the r
 operator at the start of each label, unit at the end, [ ] grouping; colour by layer;
 key volume driver in bold italics; the 3 to 5 biggest drivers outlined in orange with a
 number; "prop. to." boxes grey; levers and questions in an accent colour on dashed links;
-a key for abbreviations; a locator for focused trees.
+a key for abbreviations; a locator for focused trees; a benchmark table (own history and
+peers) when the outline has a "benchmark" block.
 """
 import argparse
 import html
@@ -24,7 +25,7 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from vdt_outline import load, node_text, value_text  # noqa: E402
+from vdt_outline import load, node_text, value_text, assess_metric  # noqa: E402
 
 FONT = "'DejaVu Sans', Verdana, Arial, sans-serif"
 FS = 12            # node font size
@@ -56,6 +57,19 @@ def text_w(s, size=FS, bold=False):
     return sum(char_w(c) for c in s) * size * (1.07 if bold else 1.0)
 
 
+NBSP = "\u00a0"
+
+
+def glued(n):
+    """Node text with the unit and a closing bracket kept on one line with the word before."""
+    t = node_text(n)
+    if n.get("unit"):
+        t = t.replace(f" ({n['unit']})", NBSP + "(" + n["unit"].replace(" ", NBSP) + ")")
+    if n.get("close") and t.endswith(" ]"):
+        t = t[:-2] + NBSP + "]"
+    return t
+
+
 def wrap(s, width, size=FS, bold=False):
     lines, cur = [], ""
     for word in s.split(" "):
@@ -75,7 +89,7 @@ class Box:
         self.n, self.depth, self.parent = node, depth, parent
         self.kind = node.get("kind", "metric")
         self.bold = bool(node.get("key_driver"))
-        txt = node_text(node)
+        txt = glued(node)
         inner = BOX_W - 2 * PAD_X - (16 if node.get("highlight") else 0)
         self.lines = wrap(txt, inner, bold=self.bold)
         v = value_text(node)
@@ -93,7 +107,7 @@ def build(node, depth, max_depth, parent=None):
         b.n = dict(node)
         b.n["label"] = node.get("label", "") + f"  [+{sum(1 for _ in kids)} more]"
         kids = []
-        b.lines = wrap(node_text(b.n), BOX_W - 2 * PAD_X, bold=b.bold)
+        b.lines = wrap(glued(b.n), BOX_W - 2 * PAD_X, bold=b.bold)
         b.h = len(b.lines) * LH + 2 * PAD_Y
     for k in kids:
         b.kids.append(build(k, depth + 1, max_depth, b))
@@ -248,13 +262,16 @@ def render(outline, max_depth=None):
             txt += " " + dv["why"]
         y = block("Driving variable", wrap(txt, foot_w, 11), y)
 
-    hls = [(b.n["highlight"].get("rank", i + 1), node_text(b.n), b.n["highlight"].get("why", ""))
+    hls = [(b.n["highlight"].get("rank", i + 1), b.n.get("label", "") + (f" ({b.n['unit']})" if b.n.get("unit") else ""),
+            b.n["highlight"].get("why", ""))
            for i, b in enumerate(x for x in boxes if x.n.get("highlight"))]
     if hls:
         lines = []
         for r, t, why in sorted(hls):
             lines += wrap(f"{r}. {t}: {why}", foot_w, 11)
         y = block("Biggest drivers", lines, y)
+
+    y = benchmark_block(outline, parts, y, foot_w)
 
     key = outline.get("key") or {}
     if key:
@@ -267,6 +284,91 @@ def render(outline, max_depth=None):
            f'viewBox="0 0 {width:.0f} {height:.0f}" font-family="{FONT}">\n'
            f'<rect width="100%" height="100%" fill="#ffffff"/>\n' + "\n".join(parts) + "\n</svg>\n")
     return svg, width, height
+
+
+QUAD_FILL = {(1, 1): "#d3f9d8", (1, -1): "#fff3bf", (-1, 1): "#fff3bf", (-1, -1): "#ffe3e3"}
+WORD = {1: "improving", 0: "flat", -1: "worse"}
+POS = {1: "ahead of", 0: "level with", -1: "behind"}
+
+
+def pct(x):
+    """Signed percentage; one decimal place for small changes so they don't read as 0%."""
+    return f"{x:+.1%}" if abs(x) < 0.1 else f"{x:+.0%}"
+
+
+def num(v):
+    if abs(v) >= 100:
+        return f"{v:,.0f}"
+    if abs(v) >= 10:
+        return f"{v:,.1f}"
+    return f"{v:,.2f}"
+
+
+def benchmark_block(outline, parts, y, foot_w):
+    """Draw the history-and-peers benchmark as a small table. Returns the new y."""
+    b = outline.get("benchmark")
+    if not b:
+        return y
+    head = "Benchmark: against its own history and its peers"
+    if b.get("not_possible"):
+        parts.append(f'<text x="{MARGIN}" y="{y}" font-size="12" font-weight="bold" fill="#111">{esc(head)}</text>')
+        svg, ny = para(wrap("Not possible: " + b["not_possible"], foot_w, 11), MARGIN, y + 17, 11, lh=15)
+        parts.append(svg)
+        return ny + 10
+    peers = ", ".join(p["name"] for p in b.get("peers", []))
+    sub = f"{b.get('period', '')}; peers: {peers}. Latest year compared with the average of earlier years, and with the peer median for the same year."
+    parts.append(f'<text x="{MARGIN}" y="{y}" font-size="12" font-weight="bold" fill="#111">{esc(head)}</text>')
+    svg, y = para(wrap(sub, foot_w, 11), MARGIN, y + 17, 11, color="#444", lh=15)
+    parts.append(svg)
+    y += 2
+    cols = [0.25, 0.25, 0.20, 0.30]
+    widths = [foot_w * c for c in cols]
+    xs = [MARGIN]
+    for w in widths[:-1]:
+        xs.append(xs[-1] + w)
+    heads = ["Metric", "Own history", "Peers (median, same year)", "What it suggests"]
+    hh = 20
+    parts.append(f'<rect x="{MARGIN}" y="{y}" width="{foot_w:.0f}" height="{hh}" fill="#e9ecef"/>')
+    for x, h in zip(xs, heads):
+        parts.append(f'<text x="{x + 6:.1f}" y="{y + 14}" font-size="11" font-weight="bold" fill="#111">{esc(h)}</text>')
+    y += hh
+    for m in b.get("metrics", []):
+        r = assess_metric(m)
+        hist = r["history"]
+        series = ", ".join(f"{f['year']}: {num(float(f['value']))}" for f in sorted(m.get("company", []), key=lambda f: str(f["year"])))
+        c0 = [f"{r['label']} ({r['unit']})", f"{r['better']} is better"]
+        c1 = [series, (f"{WORD[hist['dir']]}: {pct(hist['change'])} vs earlier years" if hist else "not enough years")]
+        if r["peer_n"]:
+            c2 = [f"{num(r['peer_median'])} in {r['peer_year']} " + (f"({r['peer_n']} peers)" if r["peer_n"] > 1 else f"({r['peers_used'][0]} only)"),
+                  f"{POS[r['position']]} peers: {pct(r['gap'])}"]
+            up = sum(1 for d in r["peer_trends"].values() if d > 0)
+            down = sum(1 for d in r["peer_trends"].values() if d < 0)
+            c2.append(f"peers improving {up}, slipping {down}")
+        else:
+            c2 = ["no peer figure for the same year"]
+        c3 = [r["quadrant"] or "Not enough data for a quadrant."]
+        cells = []
+        for i, c in enumerate((c0, c1, c2, c3)):
+            ls = []
+            for j, t in enumerate(c):
+                ls += [(ln, j == 0 and i == 0) for ln in wrap(t, widths[i] - 12, 11)]
+            cells.append(ls)
+        rh = max(len(c) for c in cells) * 15 + 10
+        qf = QUAD_FILL.get((r["position"], hist["dir"]), "#ffffff") if (hist and r["peer_n"] >= 2) else "#ffffff"
+        parts.append(f'<rect x="{xs[3]:.1f}" y="{y}" width="{widths[3]:.1f}" height="{rh}" fill="{qf}"/>')
+        parts.append(f'<line x1="{MARGIN}" y1="{y + rh}" x2="{MARGIN + foot_w:.0f}" y2="{y + rh}" stroke="#ced4da"/>')
+        for x, ls in zip(xs, cells):
+            for k, (ln, bold) in enumerate(ls):
+                parts.append(f'<text x="{x + 6:.1f}" y="{y + 17 + k * 15}" font-size="11" fill="#222" '
+                             f'font-weight="{"bold" if bold else "normal"}">{esc(ln)}</text>')
+        y += rh
+    notes = [m["comparability"] for m in b.get("metrics", []) if m.get("comparability")]
+    if b.get("partial"):
+        notes.append("Partial: " + b["partial"])
+    notes.append("Every figure's source and status (reported, derived, estimated) is in the JSON outline.")
+    svg, y = para(wrap(" ".join(notes), foot_w, 10), MARGIN, y + 16, 10, color="#555", lh=13)
+    parts.append(svg)
+    return y + 12
 
 
 def find_chrome():

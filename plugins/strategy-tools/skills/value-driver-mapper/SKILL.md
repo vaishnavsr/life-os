@@ -11,6 +11,7 @@ Build a value driver tree (VDT) for any company, from first principles, and expl
 - `references/vdt-rules.md`: the ten rules, the self-check, the evidence rules and the benchmarking quadrant. These are the authority. Follow them exactly.
 - `references/house-style.md`: how the tree is drawn.
 - `references/driver-hints.md`: driving-variable candidates, as hints only.
+- `references/benchmarking.md`: how to find peers and their figures, make them comparable, and read the quadrant.
 - `references/examples/`: five anonymised trees showing what good looks like. **They calibrate quality; they are not templates.** Never copy or adapt a tree found on the web, and don't adapt an example to a company in a different industry.
 
 ## Inputs
@@ -22,11 +23,11 @@ Build a value driver tree (VDT) for any company, from first principles, and expl
 ## Method
 1. **Identify the business.** Legal entity, country, ownership (listed, private, government, not-for-profit), industry, segments, business model. Not-for-profit or government: use the funding variant described in `vdt-rules.md`.
 2. **Research facts** in order of trust: annual reports, results and investor presentations; regulator and government data for that country; industry bodies and published benchmarks; IBISWorld or similar through the user's own signed-in session only (summarise, never copy or save exports); news. Use the web for facts, never for tree structure.
-3. **Choose the driving variable** (rule 3). Test two or three candidates per company and per revenue stream, keep the one that best explains how each part scales, and record why the others were rejected.
+3. **Choose the driving variable** (rule 3), the main decision in the tree. First settle who earns what (a franchisor earns fees from franchised stores; only stores it runs itself carry the full store P&L) and whether formats with different economics need separate segments. Then test two or three candidates per segment and revenue stream, keep the one management allocates capital by and that best explains how each part scales, and record why the others were rejected. Lower layers can use their own physical driver (m², seats, crew hours) as long as they multiply back up to the top unit.
 4. **Build the blueprint.** Top down: root -> segments -> EBIT per unit X units -> price and cost per unit; volume as a funnel or stock and flow. Bottom up: list the metrics the industry and its regulators actually use and place each by asking what it drives and what drives it. Two or three layers by default; stubs for unimportant segments.
 5. **Add figures only where they exist.** Every figure carries source, year and status (reported, derived with the formula, or estimated with the method). Never invent a number; a structure-only tree is fine.
 6. **Run the self-check** (see `vdt-rules.md`). Run `python3 scripts/check_outline.py outline.json` for the mechanical part, then review the tree yourself. Rebuild if it fails.
-7. **Benchmark** against the company's own history (three to five years) and against peers on the same definition and period. State the quadrant for the key per-unit metrics. If the data isn't there (private companies, new schemes), say so rather than guess.
+7. **Benchmark** against the company's own history (three to five years) and against three to five peers, following `references/benchmarking.md` step by step: pick the metrics and peers, look for a regulator or industry dataset that covers all of them, otherwise search each peer separately by the industry's KPI name, derive and align the figures, and record everything (including sources tried) in the outline's `benchmark` block. Run `python3 scripts/benchmark.py outline.json` for the comparison and quadrant. Say "not possible" only after those steps, and list what was tried.
 8. **Find the biggest drivers.** Rough sensitivities where figures allow, otherwise reasoned judgement, labelled as such. Mark the three to five that matter most, each with a one-line reason.
 9. **Add levers and open questions** to the leaves they would move (rule 10), drawn from the company's strategy, results and industry practice, including trade-offs between levers.
 10. **Connect to the present.** Map recent challenges and strategy (results, news, regulators) onto the tree, e.g. "margin per account down because acquisition cost per customer rose".
@@ -35,9 +36,10 @@ Build a value driver tree (VDT) for any company, from first principles, and expl
 1. **Visual schematic** (the main output). Write the outline JSON (format at the top of `scripts/vdt_outline.py`; see `references/examples/*.json`), then run:
    `python3 scripts/render_tree.py outline.json OUTPUT_BASENAME --formats svg,png,pdf`
    The SVG is always made; PNG and PDF need Chrome, Chromium or rsvg-convert. Look at the picture before delivering it, and fix labels that wrap badly or overlap.
-2. **Summary for people**, "How (company) makes money": half a page in full sentences covering the driving variable and why, the biggest drivers, the history-and-peers quadrant (or why it couldn't be done), and current challenges. Plain language, no jargon without a gloss.
+   The picture includes the benchmark table when the outline has a `benchmark` block.
+2. **Summary for people**, "How (company) makes money": half a page in full sentences covering the driving variable and why, the biggest drivers, the history-and-peers quadrant with the peers named and what the peer trends say (or what was tried and why it couldn't be done), and current challenges. Plain language, no jargon without a gloss.
 3. **Structured outline** (JSON) so other skills can build on the tree without redrawing it.
-4. **Optional, off by default:** a Freeplane map (`python3 scripts/write_mm.py outline.json out.mm`, add `--formulas` for a recalculating model) and a per-unit economics table (company over time and peers).
+4. **Optional, off by default:** a Freeplane map (`python3 scripts/write_mm.py outline.json out.mm`, add `--formulas` for a recalculating model) and the benchmark as a Markdown table (`python3 scripts/benchmark.py outline.json --md benchmark.md`).
 
 ## Where outputs go
 - Standalone: return them in chat and save files where the user asks.

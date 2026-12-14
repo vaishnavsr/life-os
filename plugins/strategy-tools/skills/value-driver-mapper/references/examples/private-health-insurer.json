@@ -9,12 +9,24 @@
  "driving_variable": {
   "chosen": "Number of policies",
   "why": "Premium, claims, management overheads and risk equalisation all scale per policy. Volume is a stock and flow (current + acquired - churn - closures), with acquisitions built from a marketing funnel on a countable addressable market.",
-  "rejected": []
+  "rejected": [
+   {
+    "candidate": "Insured persons (lives covered)",
+    "reason": "premiums are priced and sold per policy, and a single and a family policy differ in lives but are each one sale, one acquisition cost and one administration cost"
+   },
+   {
+    "candidate": "Claims lodged",
+    "reason": "claims are an outcome per policy, not the unit acquisition, administration and premium scale with"
+   }
+  ]
  },
  "key": {
   "EBIT": "earnings before interest and tax",
   "TAM": "total addressable market",
   "Avg.": "average"
+ },
+ "benchmark": {
+  "not_possible": "Anonymised worked example: the company isn't named and the tree is structure only, so there are no figures to benchmark."
  },
  "root": {
   "label": "EBIT for a private health insurer",

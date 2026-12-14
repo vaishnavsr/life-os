@@ -7,7 +7,11 @@ Most "VDTs" found online are not VDTs. A P&L broken into boxes is only a mathema
 ## The rules every tree must follow
 1. **Mathematical.** Each parent is computed from its children through a known accounting or operational definition, e.g. gross margin = revenue - COGS, or cycle time = touch time + wait time. Where the exact relationship isn't known but one variable clearly drives another, use dependent = correlation factor X independent, shown as "prop. to." and say so.
 2. **Per unit of a driving variable.** Each segment is EBIT per unit X number of units, where the unit is the variable that best describes how both revenues and costs scale (per account, per km of network, per m² printed, per policy). A business can use a different unit for each revenue stream when they scale differently (per meter sold, per install, per read).
-3. **Choose the driving variable deliberately.** Test two or three candidates and keep the one that best explains how each part of the tree scales. Record why the others were rejected. Example: for an electricity distributor's operating costs, number of homes and consumption per meter were rejected; total network length was chosen, because poles, wires, substations and transformers scale with length.
+3. **Choose the driving variable deliberately.** This is the main decision in every tree. Test two or three candidates and keep the one that best explains how each part of the tree scales. Record why the others were rejected. Example: for an electricity distributor's operating costs, number of homes and consumption per meter were rejected; total network length was chosen, because poles, wires, substations and transformers scale with length.
+   - **Settle who earns what first.** In a franchise, licence, agency or dealer model, the store's margin is earned by the operator (the franchisee), who pays the brand owner a fee: a royalty, a rent, or a share of gross profit. The brand owner's tree counts the fees it receives per franchised store, and the full store P&L only for the stores it runs itself. Where both exist, split them, because they make money differently.
+   - **Split formats that run on different economics** into segments (e.g. fuel sites and non-fuel stores; drive-throughs and food-court sites), each with its own per-unit tree.
+   - **The top unit is the one management allocates capital by** and the industry reports (per store, per restaurant, per site), so it can be benchmarked. Size differences between units are handled one layer down.
+   - **Nested units.** Below the top unit, a branch may use a different physical driver where it explains differences between units better: rent per store = m² X rent per m², labour per store = crew hours X wage, covers per restaurant = seats X turns. Each layer still multiplies back up, so the tree adds up to EBIT at the root.
 4. **Root on the left, branching to the right.** The most dependent variable is the root; each layer expands to the right, down to the most independent variables (the leaves).
 5. **Only as deep as useful.** Two or three layers are usually enough to show where the biggest differences are. Go deeper only on the branches where it changes the conclusion, and leave unimportant segments as stubs.
 6. **Segments are a design choice.** Split by customer segment and product, by business unit, or by revenue stream; or use separate trees when the economics differ.
@@ -26,11 +30,13 @@ Use "how it funds itself and where the money goes". The root is the surplus or d
 ## Self-check before output
 Run `scripts/check_outline.py` for the mechanical checks, then review the tree against the rules yourself. Reject and rebuild if:
 - any parent can't be written as a formula of its children, or a node is missing its operator or unit;
+- the root (or, with segments, each segment) doesn't split first into number of units X EBIT per unit, with the per-unit result then broken into its drivers (e.g. EBIT = restaurants X EBIT / restaurant, not restaurant-level profit minus head-office costs at the top);
 - there is no driving variable, or it wasn't tested against alternatives;
 - it is really a P&L, issue tree or KPI list in tree form;
 - a label doesn't match its contents (e.g. "CAPEX" holding rent and staffing), a unit is wrong (e.g. a demand charge in $/MWh), or an item that can go either way (e.g. net risk equalisation) has a fixed sign;
 - a focused tree has lost its link to company profit;
 - it is deeper than needed, or the biggest drivers aren't obvious at a glance.
+- there is no benchmark, or it says "not possible" without listing the peers and sources tried.
 
 ## Evidence rules
 - Every figure has a source and a year, and is marked **reported** (as published), **derived** (with the formula) or **estimated** (with the method).
@@ -40,7 +46,7 @@ Run `scripts/check_outline.py` for the mechanical checks, then review the tree a
 - Licensed databases (IBISWorld and similar): summarise only, through the user's own signed-in session, and never save exports unless the user's licence allows it.
 
 ## Benchmarking: own history and peers
-Compare the company two ways, because they tell different stories: against its own history (the same per-unit metrics over the last three to five years) and against peers (the same metrics for comparable companies in the same market).
+Compare the company two ways, because they tell different stories: against its own history (the same per-unit metrics over the last three to five years) and against peers (the same metrics for comparable companies in the same market). The method (choosing metrics and peers, where to find the figures, making them comparable, the minimum data for a quadrant) is in `benchmarking.md`.
 
 | | Better than peers | Worse than peers |
 |---|---|---|
