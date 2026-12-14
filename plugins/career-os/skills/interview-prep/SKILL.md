@@ -8,7 +8,7 @@ description: Prepares for and debriefs job interviews using the bundled intervie
 The **interview-coach** skill (Noam Segal's, bundled in this plugin) does the coaching: prep briefs, likely questions, mock interviews, transcript analysis, debriefs, thank-you notes, salary and negotiation. This skill gives it the right material for **one job** and saves its progress back to that job in Notion. Each job's coaching stays separate, so nothing from one employer leaks into another.
 
 ## 1. Load settings and find the job
-- Search Notion for "Career OS – Settings" (legacy title: "Job Search OS – Settings") and parse its JSON block (format: `../career-setup/references/settings-and-schema.md`). If it's missing, tell the user to run setup and stop.
+- Find "Career OS – Settings" as described in `../career-setup/references/settings-and-schema.md` (Google Drive first, then Notion, legacy title "Job Search OS – Settings") and parse its JSON block. If it's missing, tell the user to run setup and stop.
 - Find the job in the Pipeline (`notion.pipeline_data_source`) by the employer or role the user named. If several match, ask which. If none match, offer to create a Pipeline entry first (ROLE, EMPLOYER, URL, STATUS 02 - SUBMITTED or the stage they're at).
 - Read the job's fields (JOB DESC., RESPONSIBILITIES, REQS., EMPLOYER DESC., NOTES, STATUS) and its page body, which holds the research brief. Note the attached APP - CV resume as the version they applied with.
 
@@ -53,6 +53,15 @@ Follow the coach's own rules on pacing (one question at a time), evidence and vo
 
 ## 5. Feed improvements back to the experience library
 If the coach sharpened a story (a better Earned Secret, a clearer result, new numbers) or uncovered a new one, list the changes at the end and ask whether to update My Experiences. Hand new stories to the **story-interviewer** skill. Never overwrite My Experiences fields without the user's yes.
+
+## On Google storage
+If the settings have a `storage` block, follow `../career-setup/references/google-storage.md`. The steps above apply, with these differences:
+- **Find the job** in the Pipeline sheet. Read its Job details doc (job fields, research brief, status history), its Links doc, and the resume PDF linked in RESUME.
+- **Storybank** from the My Experiences sheet: skip STATE Retired and Stub rows, and use the row's STORY DOC and SOURCES for detail. Put the story doc link in the story's Notes.
+- **Coaching file**: keep the coach's memory in a Google Doc named "Interview coaching" in the job folder. At the start, read it into `coaching_state.md` in the working folder; if it doesn't exist, build `coaching_state.md` as described above.
+- **Save back**: rewrite the "Interview coaching" doc in place (read it to get its end index, delete the body and insert the new text in one `update_doc` call). Put the plain-language summary first (next round and date, top 3 concerns with counters, stories to lead with, questions to ask, latest scores or takeaways), then the full `coaching_state.md` text, then the dated session history. Add one dated line to the job's Job details (e.g. `[2026-11-12] Interview prep: mock behavioural, scores Sub 4 / Str 3 …`).
+- **Outcomes the user tells you directly**: update STATUS and STATUS LOGGED in the sheet and log the line in Job details, as the tracker does.
+- **Story improvements** go back to the My Experiences sheet through the same yes-first rule.
 
 ## Rules
 - Never send email or messages, and never contact employers or interviewers. Thank-you notes and outreach are drafts only.

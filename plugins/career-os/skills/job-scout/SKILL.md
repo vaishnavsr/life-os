@@ -1,6 +1,6 @@
 ---
 name: job-scout
-description: Suggests new roles from the user's job-alert emails and an optional watch list of careers pages. Use when the user says "find me new jobs", "any new roles?", "check my job alerts", "scout for jobs", or on a scheduled Career OS run. Adds a few well-matched roles to the Notion Job Pipeline as SUGGESTED, each with a one-line fit note, so the user can move the ones they want to 00 - INBOX for drafting.
+description: Suggests new roles from the user's job-alert emails and an optional watch list of careers pages. Use when the user says "find me new jobs", "any new roles?", "check my job alerts", "scout for jobs", or on a scheduled Career OS run. Adds a few well-matched roles to the Job Pipeline (Google Sheet or Notion) as SUGGESTED, each with a one-line fit note, so the user can move the ones they want to 00 - INBOX for drafting.
 ---
 
 # Job scout
@@ -8,7 +8,7 @@ description: Suggests new roles from the user's job-alert emails and an optional
 Turn the job-alert emails the user already gets (SEEK, LinkedIn, Indeed and others) into a short daily list of roles worth a look. The user decides; this skill only suggests.
 
 ## Load settings first
-Search Notion for "Career OS – Settings" (legacy title: "Job Search OS – Settings"), fetch it and parse the JSON block (format: `../career-setup/references/settings-and-schema.md`). If it's missing, tell the user to run setup and stop. Use `notion.pipeline_data_source`, `targets`, `job_alerts`, `owner.email` and `locale`.
+Find "Career OS – Settings" as described in `../career-setup/references/settings-and-schema.md` (Google Drive first, then Notion, legacy title "Job Search OS – Settings") and parse its JSON block. If it's missing, tell the user to run setup and stop. Use `notion.pipeline_data_source`, `targets`, `job_alerts`, `owner.email` and `locale`.
 
 If `job_alerts.enabled` is false, say so in one line and stop. If no email tools are connected, check only the watch list, and say that alerts will be read once email is connected.
 
@@ -44,6 +44,13 @@ Re-read the Pipeline's STATUS options. If there's no "SUGGESTED" option, add it 
    - NOTES: `[YYYY-MM-DD] Suggested from <source>. Fit: <strongest angle from their experience>; <main gap>.` Add "Recruiter listing, client unnamed" where it applies.
    If more listings fit than the cap allows, name the next few in the summary without adding them.
 8. **Summarise** in full sentences: each suggested role with employer, title, closing date if known and its fit note; how many alerts and listings were read; how many were skipped and the main reasons; and any watch-list pages skipped. If no alerts arrived, say so plainly, because that usually means an alert stopped or is going to another address. Then tell the user that moving a row to 00 - INBOX gets it drafted at the next run.
+
+## On Google storage
+If the settings have a `storage` block, the Pipeline is the Google Sheet in `storage.pipeline_sheet_id`; follow `../career-setup/references/google-storage.md`. The steps above apply with these differences:
+- **Load the Pipeline** from the sheet (do the Pipeline housekeeping first). SUGGESTED is already in the `Lists` tab; if it's missing, add it as the first status in Lists and mention it once.
+- **Read job alerts** by `job_alerts.gmail_label` first, then `job_alerts.senders`, alerts sent to `job_alerts.plus_address`, and the usual alert senders of the boards in `job_alerts.boards` and `targets.job_boards`.
+- **Add rows** with a new JOB ID, ROLE, EMPLOYER, STATUS SUGGESTED, STATUS LOGGED SUGGESTED, APP. DUE if shown, URL, ADDED and LAST UPDATED (today), and the fit note in CURRENT: `Suggested from <source>. Fit: <strongest angle>; <main gap>.` No job folder yet; that comes when the row is drafted.
+- If the Notion mirror is on, create the matching Notion page too (see "Notion mirror").
 
 ## Unattended runs
 Do every step without asking questions. Include the summary in the run's combined summary, or send it with SendUserMessage if this skill runs alone.

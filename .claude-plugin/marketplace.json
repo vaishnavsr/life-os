@@ -1,6 +1,6 @@
 {
   "name": "life-os",
-  "description": "Life OS: Claude plugins that run parts of your life on Notion and email, one plugin per life area.",
+  "description": "Life OS: Claude plugins that run parts of your life on your own Google Drive (or Notion) and email, one plugin per life area.",
   "owner": {
     "name": "Vash"
   },
@@ -8,8 +8,8 @@
     {
       "name": "career-os",
       "source": "./plugins/career-os",
-      "description": "Career OS: your experience library, job search, application pipeline and (coming) career check-ins, on Notion and email.",
-      "version": "0.7.1"
+      "description": "Career OS: your experience library, job search, application pipeline and (coming) career check-ins, in your Google Drive (or Notion) with email.",
+      "version": "0.8.0"
     },
     {
       "name": "strategy-tools",

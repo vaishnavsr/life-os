@@ -1,6 +1,6 @@
 # Life OS
 
-Claude plugins that run parts of your life on Notion and email. There's one plugin per life area, and each area follows the same pattern:
+Claude plugins that run parts of your life on your own Google Drive (or Notion) and email. There's one plugin per life area, and each area follows the same pattern:
 
 - **Check**: periodically measure progress against your long-term targets.
 - **Change**: adjust course when a check shows you're off track.
@@ -10,13 +10,13 @@ Claude plugins that run parts of your life on Notion and email. There's one plug
 
 | Plugin | Life area | What it does | Status |
 |---|---|---|---|
-| [**career-os**](plugins/career-os) | Contributions: career, voluntary work, creations | Experience library from old resumes and story interviews; a researched resume and cover letter for every job you save; an application pipeline that updates itself from your inbox; interview prep and debriefs | Available (v0.7.1) |
+| [**career-os**](plugins/career-os) | Contributions: career, voluntary work, creations | Experience library from old resumes and story interviews; a researched resume and cover letter for every job you save; an application pipeline that updates itself from your inbox; interview prep and debriefs | Available (v0.8.0) |
 | [**strategy-tools**](plugins/strategy-tools) | Contributions: strategy and company research | Value Driver Mapper: a clear picture of how any company makes money, with the biggest drivers per unit, benchmarked against its own history and its peers; works for any industry and country | Available (v0.1.1) |
 
 More areas (health, home, relationships, learning, wealth, legacy) may follow.
 
 ## Install
-1. In Claude, open **Settings → Connectors** and connect **Notion** and **Gmail**.
+1. In Claude, open **Settings → Connectors** and connect **Gmail**, **Google Drive**, **Google Sheets** and **Google Docs** (and **Notion**, if you want to use it).
 2. In Claude's plugin settings, add the marketplace `vaishnavsr/life-os`, then install the plugins you want (start with **career-os**, or **strategy-tools** if you only want to map how companies make money). In Claude Code, run:
 
    ```
@@ -35,7 +35,7 @@ Career OS bundles **Interview Coach** by Noam Segal (https://github.com/noamseg/
 See the [changelog](CHANGELOG.md) for what was added, changed or removed in each version.
 
 ## Safety by design
-These plugins never send email, never submit applications or forms on your behalf, and never type or store your passwords. Your data stays in your own Notion; nothing personal lives in this repository.
+These plugins never send email, never submit applications or forms on your behalf, and never type or store your passwords. Your data stays in your own Google Drive or Notion; nothing personal lives in this repository.
 
 ## Licence
 MIT.

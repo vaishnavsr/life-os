@@ -1,6 +1,8 @@
 # Career OS: Notion structure, schemas and settings
 
-Every Career OS skill depends on this file. It defines the Notion workspace that setup creates and the Settings page that every other skill reads.
+Every Career OS skill depends on this file. It defines the Settings that every skill reads, the statuses, and the Notion workspace and schemas.
+
+**Two stores.** From 0.8.0, Career OS can keep everything in Google Drive and Sheets instead: see `google-storage.md` in this folder. The Settings JSON, statuses, field meanings and rules here apply to both. The Notion workspace and database schemas below apply to Notion users, and to the Notion mirror of a Google user who keeps one.
 
 ## Workspace layout
 
@@ -29,6 +31,7 @@ If the user already has their own life or career structure in Notion (for exampl
 
 ## How skills find the settings
 
+0. First look in Google Drive for a Google Doc titled "Career OS – Settings" (see "Which store a user is on" in `google-storage.md`). If it exists and has a `storage` block, the user is on Google: follow `google-storage.md`. Otherwise carry on below. If no Google connectors are connected, go straight to step 1.
 1. Search Notion for the page titled exactly **"Career OS – Settings"**. If it isn't found, also try the legacy title "Job Search OS – Settings". If several pages match, prefer the one under the Job Pipeline or Career OS page.
 2. Fetch it and parse the first JSON code block. That object is `settings`.
 3. If no page is found, stop and tell the user to say "set up Career OS" first. Never guess IDs.
@@ -181,7 +184,7 @@ Below the JSON block, add a short plain-language explanation for the user of wha
 - `targets.check_fit_industries` and `check_fit_rule` (both empty by default): jobs from employers in these industries are still captured and suggested, but flagged "Check fit", and the drafter waits for the user's go-ahead before drafting them. Use it for industries the user is unsure about, e.g. on values grounds.
 - `targets.watch_list`: optional careers-page URLs or employer names that job-scout checks each run. Pages that block automated reading are skipped.
 - `targets.max_suggestions_per_day` (default 5): the most SUGGESTED rows job-scout adds per run.
-- `job_alerts.enabled` (default true) turns job-scout on or off. `gmail_label` and `senders` (both optional) help it find alerts, e.g. if the user files them under a label with a Gmail filter.
+- `job_alerts.enabled` (default true) turns job-scout on or off. `gmail_label` and `senders` (both optional) help it find alerts, e.g. if the user files them under a label with a Gmail filter. `plus_address` (optional) is the address the user signed up for alerts with, e.g. `name+jobs@gmail.com`, and `boards` lists the boards they get alerts from.
 - Settings without these fields behave as the defaults above, with check-fit off.
 
 ### Stale rule options

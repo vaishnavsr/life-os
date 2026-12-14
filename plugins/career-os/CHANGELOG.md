@@ -8,6 +8,31 @@ To update: in Claude, plugins installed from the `vaishnavsr/life-os` marketplac
 
 ---
 
+## Career OS 0.8.0 (2026-12-14)
+
+### Added
+- **Google Drive and Sheets as the home.** New users keep everything in their own Google Drive: a "Career OS" folder with a Settings doc, a **My Experiences** sheet, a **Pipeline** sheet, `Templates/`, `Stories/`, `Driver trees/` and a folder for every job (`YYYY-MM - Employer - Role`) holding the resume and cover letter (.docx and .pdf), a **Job details** doc (job, research brief and dated status history) and a **Links** doc, with research files in `refs/`. Layout, columns and rules: `skills/career-setup/references/google-storage.md`.
+- **A board on your phone with AppSheet**, Google's free no-code app builder, built on the Pipeline sheet: jobs grouped by status, a form for adding jobs, and tappable links to each job's files. Step-by-step guide in `board/appsheet-guide.md`, tested on a phone. Status changes made in the app are picked up and logged at the next run.
+- **"Move my Career OS to Google"** (career-setup): copies an existing Notion setup's stories, jobs, files, templates and settings into Google, shows a reconciliation, and can keep Notion updated as a one-way mirror (`storage.notion_mirror`). Nothing in Notion is ever deleted. Steps in `skills/career-setup/references/migration.md`.
+- **Notion mirror** (optional): Google is the store of record; Career OS writes statuses and Drive links to Notion, picks up new jobs saved with the Notion share sheet, and runs a weekly difference check.
+- **Evidence for stories** (story-interviewer): with the user's permission (`sources.search_drive`, `sources.search_gmail`), searches their Drive and Gmail for documents that back up a story, shows likely matches, and links only the ones they confirm. New SOURCES and SOURCE NOTES fields record which figure came from which document. Background runs only suggest sources.
+- **Job alert set-up** in career-setup: which boards and search terms to use, a Gmail "plus" address and filter that label alerts "Career OS/Job alerts", recorded in `job_alerts` (`gmail_label`, `plus_address`, `senders`, `boards`).
+- Setup now suggests improvements to the user's own resume template (or a free template) before locking it in, and reads old cover letters as well as resumes.
+- Library database research is saved as a short written summary in the job's `refs/` folder by default; PDF exports only if `research.library_database.save_exports` is true.
+- A plugin icon.
+
+### Changed
+- **Google is the default for new users; Notion is optional.** Every skill finds Settings in Google Drive first, then Notion.
+- Because the Google Drive connector can't replace a file's contents, a **redraft** uploads the new version, moves the old one to Drive's bin (kept 30 days) and updates the links in the sheet and Notion. Files Career OS needs to edit later (Settings, Job details, Links, story docs, interview coaching) are Google Docs.
+- Sheet validation doesn't stop the connector writing a wrong value, so skills check statuses and story states against each sheet's `Lists` tab before writing.
+
+### Upgrade notes
+- **Notion users: nothing changes** until you say "move my Career OS to Google". Without a `storage` block in Settings, every skill works on Notion exactly as in 0.7.1.
+- To try Google: connect Google Drive, Sheets and Docs in Claude, then say "move my Career OS to Google". Afterwards, update any scheduled task whose prompt names Notion IDs; the move offers to do this with you.
+- Coming in 0.8.1: a role impact hypothesis for each job, built on the Strategy Tools value-driver-mapper skill.
+
+---
+
 ## Career OS 0.7.1 (2026-12-12)
 
 ### Added

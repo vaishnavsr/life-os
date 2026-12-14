@@ -1,20 +1,20 @@
 ---
 name: pipeline-status-tracker
-description: Keeps the Career OS pipeline in step with the user's email. Use when the user says "check my email for job updates", "update my pipeline", "any news on my applications?", or on a scheduled Career OS email run. Reads application confirmations, interview invites, offers, rejections and withdrawals, then updates job statuses in Notion.
+description: Keeps the Career OS pipeline in step with the user's email. Use when the user says "check my email for job updates", "update my pipeline", "any news on my applications?", or on a scheduled Career OS email run. Reads application confirmations, interview invites, offers, rejections and withdrawals, then updates job statuses in the Pipeline (Google Sheet or Notion).
 ---
 
 # Pipeline status tracker
 
-Keep the Job Pipeline in Notion in step with the user's email. This skill is read-only on email and writes only to the Pipeline.
+Keep the Job Pipeline in step with the user's email. This skill is read-only on email and writes only to the Pipeline (and, on Google storage, each job's Job details doc and the Notion mirror).
 
 ## Load settings first
-Search Notion for "Career OS – Settings" (legacy title: "Job Search OS – Settings"), fetch it and parse the JSON block (format: `../career-setup/references/settings-and-schema.md`). If it's missing, tell the user to run setup and stop. Use `notion.pipeline_data_source`, `statuses`, `stale_rule`, `owner.email` and `locale.timezone`. Re-read the STATUS options from the data source every run, and match statuses by their number prefix.
+Find "Career OS – Settings" as described in `../career-setup/references/settings-and-schema.md` (Google Drive first, then Notion, legacy title "Job Search OS – Settings") and parse its JSON block. If it's missing, tell the user to run setup and stop. Use `notion.pipeline_data_source`, `statuses`, `stale_rule`, `owner.email` and `locale.timezone`. Re-read the STATUS options from the data source every run, and match statuses by their number prefix.
 
 If no email tools are connected, say so in one line and stop.
 
 ## Hard limits
 - Never send, reply to, forward, label, archive or delete email.
-- Never delete or archive Notion entries.
+- Never delete or archive Notion entries or Pipeline rows.
 - Never set 08 (Accepted). Accepting is the user's decision; flag offers instead.
 - Never move an entry out of a closed status (08 to 12) unless an email clearly reopens it. Flag any reopened entry.
 - Ignore job alerts, newsletters and marketing ("jobs you may like"). They never create entries here; the job-scout skill handles alerts.
@@ -83,3 +83,18 @@ If no email tools are connected, say so in one line and stop.
    - stale and silent rows when the check ran, and follow-ups due;
    - flagged items: ambiguous, couldn't match, reopened, a possible further stage, or an offer awaiting the user's decision.
    If nothing changed, say so in one line. On unattended runs, send the summary with SendUserMessage, starting with the Career OS version (from `version` in the plugin's `.claude-plugin/plugin.json`, two folders above this skill), e.g. "Career OS 0.7.1".
+
+## On Google storage
+If the settings have a `storage` block, the Pipeline is the Google Sheet in `storage.pipeline_sheet_id`; follow `../career-setup/references/google-storage.md`. Every step above applies, with these differences:
+- **Load**: read the Pipeline sheet and do the Pipeline housekeeping first (JOB IDs, new jobs saved in Notion when the mirror is on, status changes the user made in the board app). For duplicate checks and dates, read each open job's Job details doc (status history) where the step needs NOTES.
+- **Where things are written**:
+  - STATUS, then STATUS LOGGED (set to the same value), LAST UPDATED and CURRENT in the sheet. Check the status against `Lists` first;
+  - the dated line (e.g. `[YYYY-MM-DD] STATUS 02 → 03 from email "<subject>" (<sender>).`) at the end of the job's Job details doc, under Status history. If the job has no folder yet (not drafted), put the line in CURRENT instead;
+  - on hold: keep STATUS, log the line in Job details, and put `On hold: <reason>. Follow up: YYYY-MM-DD` in CURRENT;
+  - the Notion mirror, if on.
+- **Duplicates**: check the job's Job details status history (or CURRENT) for the same email subject before writing.
+- **Keeping NOTES short** doesn't apply: CURRENT is always one line, and the full history lives in Job details.
+- **New entries** (step 5): add a sheet row with a new JOB ID, the STATUS the email shows (STATUS LOGGED the same), ADDED today, and the source email in CURRENT. The job folder is created later if it's drafted.
+- **Calendar events**: put the job's folder link (or the sheet link, if it has no folder) in the description instead of the Notion link.
+- **Stale and silent checks**: count days from the application line in Job details, or ADDED if there's none.
+- **Weekly mirror check**: on `schedule.weekly_review_day`, run the Notion difference check from `google-storage.md` if the mirror is on, and include the result in the summary.

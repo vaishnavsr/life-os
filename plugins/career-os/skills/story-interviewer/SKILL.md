@@ -1,6 +1,6 @@
 ---
 name: story-interviewer
-description: Builds the Career OS experience library. Use when the user wants to add, tell, record or finish a career story or achievement ("let's add a story", "I want to talk about the X project", "finish my draft stories"), pastes a story transcript or voice-memo text, or on a scheduled Career OS story-tidy run. Interviews the user and writes structured entries to the My Experiences database in Notion.
+description: Builds the Career OS experience library. Use when the user wants to add, tell, record or finish a career story or achievement ("let's add a story", "I want to talk about the X project", "finish my draft stories"), pastes a story transcript or voice-memo text, or on a scheduled Career OS story-tidy run. Interviews the user, finds supporting evidence in their Drive and Gmail when allowed, and writes structured entries to My Experiences (Google Sheet or Notion).
 ---
 
 # Story interviewer
@@ -8,7 +8,7 @@ description: Builds the Career OS experience library. Use when the user wants to
 Turn the user's spoken or written career stories into complete, consistent entries in **My Experiences**. These entries feed every resume, cover letter and interview answer, so accuracy matters more than speed.
 
 ## Load settings first
-Search Notion for "Career OS – Settings" (legacy title: "Job Search OS – Settings"), fetch it and parse the JSON block (format: `../career-setup/references/settings-and-schema.md`). If it's missing, tell the user to run setup and stop. Use `notion.experiences_data_source`, `owner.preferred_name`, `locale` (currency, spelling) and `writing_rules`. Re-read the database schema at the start, because users add options.
+Find "Career OS – Settings" as described in `../career-setup/references/settings-and-schema.md` (Google Drive first, then Notion, legacy title "Job Search OS – Settings") and parse its JSON block. If it's missing, tell the user to run setup and stop. Use `notion.experiences_data_source`, `owner.preferred_name`, `locale` (currency, spelling) and `writing_rules`. Re-read the database schema at the start, because users add options.
 
 ## Pick the mode from what the user says (never ask them to name a mode)
 
@@ -56,6 +56,22 @@ Numbers carry the most weight in a resume, so each one needs a source the user w
 - Use the owner's spelling and currency. Convert other currencies and note the original in NOTES.
 - Never invent numbers, names or outcomes. Unknown means blank plus a question. Approximations only when the user gives them. Follow the evidence rules above.
 - Multi-selects (FIRM, PARENT ORG., INDUSTRY, SKILLS): reuse existing options; add new ones only when nothing fits.
+
+## Finding evidence (source discovery)
+Only if `sources.search_drive` or `sources.search_gmail` is true. If the settings have no `sources` block, ask once in a live session ("May I search your Google Drive and Gmail for evidence for your stories? I'll only read, and link what you choose.") and save the answer in Settings, saying where it was saved.
+- **Live sessions**: after the first telling, search Drive and Gmail by employer, client, project names, people and dates. Show the likely matches (title, date, one line on why each looks relevant) and ask which to attach. Add only the ones the user confirms to SOURCES (Notion users: a `Sources:` line in NOTES), and record in SOURCE NOTES which figures each one supports.
+- **Background tidy**: may search, but adds matches to NOTES as `Suggested sources (unconfirmed): Title – URL; …` for the user to confirm, never straight into SOURCES.
+- **Read-only**: never move, rename, share, copy or label the user's files or emails. Link to them in place, and quote only what's needed to support a figure.
+- A figure found in a source still follows the evidence rules: the user confirms it before it goes into a field.
+
+## On Google storage
+If the settings have a `storage` block, My Experiences is the Google Sheet in `storage.experiences_sheet_id` (tab `Stories`); follow `../career-setup/references/google-storage.md`. Everything above applies, with these differences:
+- **Entry states**: use the STATE column (Stub, Draft, Complete, Retired) instead of working the state out, but apply the same rules when setting it. Update STATE whenever an entry changes state. Check the value against `Lists` before writing.
+- **Page body** becomes the story doc: transcripts, "Source (from resume)" text and long notes go in the Google Doc linked in STORY DOC (create it in `Stories/` as `<NO.> – <MY ROLE>` the first time it's needed).
+- **Run log lines** go in NOTES as before. When NOTES grow past about 1,500 characters, move the older log lines word for word to the end of the story doc.
+- **What has changed** (background tidy): instead of Notion's last-edited time, an entry has changed if its CHECK value no longer matches the SHA-1 of its text fields (see `google-storage.md`), or its story doc was modified after the latest run-log line. Set CHECK after each tidy or save.
+- **Writing a row**: find it by NO., write only the cells that change, set LAST UPDATED, and update the Notion mirror if it's on.
+- **Multi-value fields** are comma-separated; reuse values from `Lists` and append new ones there when nothing fits.
 
 ## Live interview
 1. Let them tell it first; don't interrupt the first telling.

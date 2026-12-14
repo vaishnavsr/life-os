@@ -1,6 +1,6 @@
 ---
 name: job-application-drafter
-description: Researches saved jobs and drafts a tailored resume and cover letter for each. Use when the user says "process my inbox", "draft my new jobs", "do the Canva job (any employer name)", pastes a job ad URL asking for an application, or on a scheduled Career OS drafting run. Attaches the files in the Notion Job Pipeline and moves the job to 01 - DRAFT.
+description: Researches saved jobs and drafts a tailored resume and cover letter for each. Use when the user says "process my inbox", "draft my new jobs", "do the Canva job (any employer name)", pastes a job ad URL asking for an application, or on a scheduled Career OS drafting run. Saves the files to the job's Google Drive folder (or Notion) and moves the job to 01 - DRAFT.
 ---
 
 # Job application drafter
@@ -8,7 +8,7 @@ description: Researches saved jobs and drafts a tailored resume and cover letter
 Turn each job the user saved to their Job Pipeline into a researched brief, a tailored resume and a cover letter, ready for them to review and submit.
 
 ## Load settings first
-Search Notion for the page "Career OS – Settings" (legacy title: "Job Search OS – Settings"), fetch it and parse the JSON block (format: `../career-setup/references/settings-and-schema.md`). If it's missing, tell the user to run setup ("set up Career OS") and stop. Use from it: the owner details, locale (currency, spelling, page size), notion IDs, writing_rules, cover_letter, age_bias, targets, template, research and local_folder. Re-read the Pipeline STATUS options from the data source.
+Find "Career OS – Settings" as described in `../career-setup/references/settings-and-schema.md` (Google Drive first, then Notion, legacy title "Job Search OS – Settings") and parse its JSON block. If it's missing, tell the user to run setup ("set up Career OS") and stop. Use from it: the owner details, locale (currency, spelling, page size), notion IDs, writing_rules, cover_letter, age_bias, targets, template, research and local_folder. Re-read the Pipeline STATUS options from the data source.
 
 ## Standing rules
 - Follow every entry in `settings.writing_rules`.
@@ -90,6 +90,19 @@ Search Notion for the page "Career OS – Settings" (legacy title: "Job Search O
    - jobs waiting on a pasted description or library research;
    - jobs held under the check-fit rule;
    - any job whose careers page looked "filled" or whose closing date is near or has passed.
+
+## On Google storage
+If the settings have a `storage` block, follow `../career-setup/references/google-storage.md`. The steps above apply, with these differences:
+1. **Find work** in the Pipeline sheet after the Pipeline housekeeping: rows at 00 - INBOX, including ones the user just moved there in the board app. Holds and flags ("Check fit: …", "Job description needed", "<name> pending") go in CURRENT instead of NOTES.
+2. **Capture the ad** from the URL, or from text the user pasted into the chat or into the job's Job details doc.
+3. **Create the job folder** in `Jobs/` (`YYYY-MM - Employer - Role` from ADDED) with a `refs/` subfolder, unless the row already has a JOB FOLDER. Create **Job details** with the job fields, the research brief, the stories used and things to check, ending with a Status history section. Create **Links** with the research sources.
+   - Public documents (annual reports, investor presentations, regulator reports) go in `refs/` as PDFs where they can be downloaded. For a library database, save a short written summary as a Google Doc in `refs/`; save its PDF export only if `research.library_database.save_exports` is true.
+4. **Pick stories** from the My Experiences sheet: skip STATE Retired, and never use Stub rows. Respect "Do not use yet" in NOTES and SOURCE NOTES. In the brief, cite each story's SOURCES where a claim rests on them, so the user can check it before sending.
+5. **Draft** as above. In own mode, download the templates from `Templates/` with `download_file_content` (the map names each file by its Drive file name).
+6. **Save instead of attaching**: upload the resume and cover letter (.docx and .pdf each, unconverted) to the job folder. Write the PDF links to RESUME and COVER LETTER and the folder link to JOB FOLDER. Set STATUS and STATUS LOGGED to 01 - DRAFT, CURRENT to a one-line summary ("Drafted; check …"), and LAST UPDATED. Add `[YYYY-MM-DD] 00 → 01 drafted` to Job details. Update the Notion mirror, if it's on.
+   - **Redrafts** (the user asks for changes later): upload the new version under the same name, move the old file to Drive's trash, update the sheet links, add a line to Job details saying what changed, and update the mirror. Tell the user the old version is in Drive's bin for 30 days.
+   - If an upload fails, never lose the draft: see "Files and redrafts" in `google-storage.md`.
+7. **Deliver**: the job folder is the home for the files. If the user is present, also send the PDFs with SendUserFile.
 
 ## Unattended runs
 Do steps 1–6 with whatever is reachable, without asking questions. Then send the step 8 summary with SendUserMessage, starting with the Career OS version (from `version` in the plugin's `.claude-plugin/plugin.json`, two folders above this skill), unless it goes into a combined run summary that already names it.

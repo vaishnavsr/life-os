@@ -1,7 +1,7 @@
 {
   "name": "career-os",
-  "version": "0.7.1",
-  "description": "Career OS, part of Life OS: builds your experience library from old resumes and story interviews, drafts a researched resume and cover letter for every job you save, and keeps your application pipeline up to date from your inbox. Organised as Check, Change and Concentrate.",
+  "version": "0.8.0",
+  "description": "Career OS, part of Life OS: builds your experience library from old resumes and story interviews, drafts a researched resume and cover letter for every job you save, and keeps your application pipeline up to date from your inbox, all in your own Google Drive (or Notion). Organised as Check, Change and Concentrate.",
   "author": {
     "name": "Vash"
   },
@@ -11,6 +11,8 @@
     "job search",
     "resume",
     "cover letter",
+    "google drive",
+    "google sheets",
     "notion",
     "life os"
   ]
