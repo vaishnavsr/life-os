@@ -61,11 +61,18 @@ Find "Career OS – Settings" as described in `../career-setup/references/settin
      - Early career, one plain line;
      - Education.
    - **Cover letter**: one page whose job is to make the reader study the resume and call the user. Write natural, articulate prose with varied sentence length; avoid a run of short, clipped sentences. Five paragraphs:
-     1. **Opening hook** (two or three sentences): the user's hypothesis about the key problem or challenge the business faces right now, why the role interests them, and what they bring. Base it on the role impact hypothesis (step 3b) where there is one, written as the user's view ("It looks to me as if…"), never as inside knowledge. This is the reason to keep reading.
-     2. **Why this company**: the business and that key problem, using the research and the strategy in a nutshell.
+     1. **Opening hook** (two or three sentences): what the user noticed about the business and the challenge it seems to face, why the role interests them, and what they bring. Base it on the role impact hypothesis (step 3b) where there is one. This is the reason to keep reading. See **Grounded, not presumptuous** below for how to phrase it.
+     2. **Why this company**: the business and that challenge, using the research and the strategy in a nutshell, ending where it fits on something the user would like to understand or explore with them.
      3. **Why this role, and why now**: what about this specific role interests the user at this point in their career.
      4. **Why me**: what they would bring, with evidence and numbers from My Experiences. Lead with the stories that matched the role's drivers in step 3b.
      5. **Close**: invite contact. If `cover_letter.contact_in_close` is true (the default), give the phone and email, then end with "I look forward to hearing from you."
+     - **Grounded, not presumptuous** (applies when `cover_letter.hook_style` is `"grounded"`, the default). The reader knows their business far better than any outsider, so the letter shows curiosity and a point of view without telling them what their business is:
+       - Start from the evidence, not the conclusion: what the user read or noticed in the employer's own material ("Reading <company>'s latest annual report, I was struck by…"), then the observation.
+       - Mark it as an outside view: "from the outside", "looks to me like", "as I read it". Never "your key challenge is…" or "I suspect your problem is…".
+       - Use only **published facts** in the letter (annual report, the ad, the regulator, reputable news), ideally in the employer's own terms. Keep the user's own estimates and derived figures (e.g. from the driver tree) **out of the letter**: they become interview talking points, where the user can show the working and invite correction. Note them in Job details under the role impact section.
+       - One observation, not a list of problems. Link it to what the ad itself says the role is for.
+       - Close the company paragraph with genuine curiosity where it fits ("I would be keen to understand how the team is setting its priorities for the next phase").
+       - If `hook_style` is `"direct"`, the hook may state the user's hypothesis more firmly, but it is still the user's view, never inside knowledge, and estimates are still labelled as estimates.
      - **Phone format**: if the job is in the same country as `owner.phone_country`, use `owner.phone_local` (no international prefix). If the job is in another country, use `owner.phone` in full international format. Work out the job's country from the ad's location; for remote roles, use the employer's country.
      - **Emphasis**: if `cover_letter.emphasise_contact` is true (the default), wrap the phone in `**…**` (bold) and the email in `*…*` (italic) in the content JSON; both builders honour these markers.
      - **Sign-off**: closing line from `cover_letter.closing`, then the name chosen by `cover_letter.sign_off_name` ("first" → `owner.first_name`, "preferred" → `owner.preferred_name`, "full" → `owner.name`). If the setting is missing, use the preferred name and suggest the user picks one in "change my Career OS settings".
@@ -78,6 +85,7 @@ Find "Career OS – Settings" as described in `../career-setup/references/settin
    - **Check the result.** Convert each DOCX to PDF with LibreOffice, one file per conversion call, because converting two at once can fail silently. Render the pages with pdftoppm and look at every page, and fix what you find before attaching:
      - the resume fits 2 pages and the cover letter 1 page (trim words, never shrink fonts or margins), and the resume's last page is close to full;
      - no address line in the cover letter wraps;
+     - with the default `hook_style`, every figure in the cover letter is published (no own estimates) and the opening reads as an outside observation, not a diagnosis;
      - no role title, heading or intro line sits alone at the bottom of a page;
      - **no orphan words**: no bullet, summary, role intro or cover letter paragraph ends with one or two words alone on its last line. Tighten the wording until every last line is reasonably full;
      - each core capability stays whole on one line, if `capabilities_nowrap` is set;

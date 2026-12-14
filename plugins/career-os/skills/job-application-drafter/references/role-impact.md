@@ -70,7 +70,7 @@ Building a company tree is the slow part, so reuse one where it still fits:
 - **Notion storage**: the same three sections in the job page's body after the research brief; attach the pictures to ADD. INFO.
 
 ## How other parts of Career OS use it
-- **Cover letter**: the "Why this company" paragraph draws on the strategy in a nutshell (the problem the company solves and why its customers choose it). The opening hook states the user's hypothesis about the business's key problem, informed by this work, in plain words and as their view ("It looks to me as if…"), never as a claim of inside knowledge. The "Why me" paragraph leans on the story matches.
+- **Cover letter**: the "Why this company" paragraph draws on the strategy in a nutshell (the problem the company solves and why its customers choose it). The opening hook turns the hypothesis into an outside observation grounded in published facts ("Reading <company>'s annual report, I was struck by…"), never a diagnosis of their business or a claim of inside knowledge. Estimates from the trees (e.g. "each extra point costs about $6m a year") stay out of the letter and go to interview prep as talking points with the working shown. See "Grounded, not presumptuous" in the drafter's SKILL.md. The "Why me" paragraph leans on the story matches.
 - **Interview prep** builds its questions and talking points from it, and updates it after each debrief (see the interview-prep skill).
 - **Never put the trees or the word "hypothesis" analysis into the resume.** They are the user's preparation, not application content.
 

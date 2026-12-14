@@ -9,7 +9,7 @@
       "name": "career-os",
       "source": "./plugins/career-os",
       "description": "Career OS: your experience library, job search, application pipeline and (coming) career check-ins, in your Google Drive (or Notion) with email.",
-      "version": "0.8.2"
+      "version": "0.8.3"
     },
     {
       "name": "strategy-tools",

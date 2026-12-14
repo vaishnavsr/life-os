@@ -8,6 +8,19 @@ To update: in Claude, plugins installed from the `vaishnavsr/life-os` marketplac
 
 ---
 
+## Career OS 0.8.3 (2026-12-14)
+
+### Changed
+- **Cover letters show a point of view without presuming.** By default the opening hook is now an outside observation grounded in the employer's own material ("Reading <company>'s latest annual report, I was struck by…", "from the outside, … looks to me like…"), not a diagnosis of their business. The letter uses published facts only; the user's own estimates from the driver trees move to interview prep, where they're offered with the working shown and an invitation to correct them. The "Why this company" paragraph can end on something the user would like to understand. A new check confirms this before the letter is saved.
+
+### Added
+- `cover_letter.hook_style`: `"grounded"` (default) or `"direct"` (states the hypothesis more firmly, still as the user's view).
+
+### Upgrade notes
+- Nothing to do: existing settings without `hook_style` get the grounded style. Set `"direct"` in your settings to keep the bolder opening.
+
+---
+
 ## Career OS 0.8.2 (2026-12-14)
 
 ### Added

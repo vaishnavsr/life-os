@@ -93,7 +93,8 @@ If the user already has their own life or career structure in Notion (for exampl
     "sign_off_name": "preferred",
     "closing": "Warm regards,",
     "contact_in_close": true,
-    "emphasise_contact": true
+    "emphasise_contact": true,
+    "hook_style": "grounded"
   },
   "age_bias": {
     "state_total_years": "senior_only",
@@ -183,7 +184,8 @@ Below the JSON block, add a short plain-language explanation for the user of wha
 - `cover_letter.contact_in_close`: if true, the closing paragraph invites contact and gives the phone and email.
 - `cover_letter.emphasise_contact`: if true, the phone number is bold and the email address is italic in that paragraph, so a reader's eye finds them quickly.
 - **Phone format by country.** For a job in the same country as `owner.phone_country`, use `owner.phone_local` (national format, without the international prefix). For a job in another country, or a remote role for an overseas employer, use `owner.phone` (full international format). If `phone_local` is missing, derive it from `phone` by dropping the country code and adding the national trunk prefix where that country uses one (e.g. 0 in Australia, New Zealand and the UK; none in the US or Canada).
-- Existing settings without a `cover_letter` block behave as `{"sign_off_name": "preferred", "closing": "Kind regards,", "contact_in_close": true, "emphasise_contact": true}`.
+- `cover_letter.hook_style`: how the opening hook and "Why this company" paragraph hold the user's point of view. `"grounded"` (the default) writes it as an outside observation from the employer's own material, uses published facts only, and keeps the user's own estimates for interview prep. `"direct"` states the hypothesis more firmly, still as the user's view. Missing means `"grounded"`.
+- Existing settings without a `cover_letter` block behave as `{"sign_off_name": "preferred", "closing": "Kind regards,", "contact_in_close": true, "emphasise_contact": true, "hook_style": "grounded"}`.
 
 ### Targets and job scout options
 - `targets.roles`, `level`, `industries` and `locations` decide which job-alert listings job-scout suggests. `min_contract_months` (default 6) skips short contracts, and `exclude_terms` skips listings containing any of those words.
