@@ -27,7 +27,9 @@ Every tree is built from first principles and a set of rules (`references/vdt-ru
 
 ### Requirements
 - Web access for research (annual reports, regulator data).
-- To make PNG and PDF pictures: Chrome or Chromium on the machine that runs the scripts (the SVG is always made). Python 3 only; nothing to install.
+- Python 3. The SVG picture is always made.
+- For PNG and PDF pictures: Chrome or Chromium (or, failing those, rsvg-convert or ImageMagick) on the machine that runs the scripts.
+- To put the strategy in a nutshell page first in one PDF: pypdf, pdfunite or qpdf; without them you get two separate PDFs.
 
 ### Career OS
-Career OS (0.8.1 and later) uses the strategy in a nutshell and the tree to work out how a role links to a company's economics (a "role impact hypothesis"), and falls back to words only when this plugin isn't installed.
+Career OS (0.8.1 and later) uses the strategy in a nutshell and the tree to work out how a role links to a company's economics (a "role impact hypothesis"), draws a focused "role impact" tree for each job, and falls back to words only when this plugin isn't installed. Company trees are saved by country and industry, so the next job at a similar company starts from them.

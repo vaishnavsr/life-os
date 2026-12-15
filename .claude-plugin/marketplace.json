@@ -8,13 +8,13 @@
     {
       "name": "career-os",
       "source": "./plugins/career-os",
-      "description": "Career OS: your experience library, job search, application pipeline and (coming) career check-ins, in your Google Drive (or Notion) with email.",
+      "description": "Career OS: experience library, job suggestions from your alerts, and for every job you save a strategy in a nutshell, a role impact hypothesis and a tailored resume and cover letter; an application pipeline that updates itself from your inbox. In your own Google Drive (or Notion).",
       "version": "0.8.3"
     },
     {
       "name": "strategy-tools",
       "source": "./plugins/strategy-tools",
-      "description": "Strategy Tools: Value Driver Mapper draws a clear picture of how any company makes money, benchmarked against its own history and its peers.",
+      "description": "Strategy Tools: Value Driver Mapper explains how any company makes money: a strategy in a nutshell, then a plain-language driver tree benchmarked against its own history and its peers.",
       "version": "0.1.2"
     }
   ]

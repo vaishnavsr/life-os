@@ -2,7 +2,7 @@
 
 Part of **Life OS**. Career OS runs your career on Claude, your Google Drive and email (or Notion, if you prefer).
 
-Save a job from your phone, and Claude researches the company, drafts a tailored resume and cover letter, and files them in a folder for that job in your Google Drive. Your application statuses update themselves from your inbox, and your experience library grows through short story interviews.
+Save a job from your phone, and Claude researches the company, works out how the role creates value for it, drafts a tailored resume and cover letter, and files them in a folder for that job in your Google Drive. New roles are suggested from your job alerts, your application statuses update themselves from your inbox, and your experience library grows through short story interviews.
 
 ## What you need
 - A **Claude** account. Free works when you ask; automatic runs need Pro or higher (see "Which Claude plan do I need?" below).
@@ -39,18 +39,20 @@ Claude will then:
 - help you set up job alerts, and a board app for your phone (AppSheet, about 10 minutes);
 - read 1–3 of your old resumes and turn every achievement into a draft story;
 - use your own Word resume as the template (or a clean standard layout if you prefer) and show you a sample;
-- set up background runs on a schedule you choose. The default is once a day on weekdays only (email check, then drafting, then story tidy) and nothing on weekends. Change any of it, then or later, by saying "change my schedule";
+- set up background runs on a schedule you choose. The default is once a day on weekdays only (email check, then job scout, then drafting, then story tidy) and nothing on weekends. Change any of it, then or later, by saying "change my schedule";
 - start interviewing you about your stories to fill in the gaps.
 
 ## Already on Notion?
-Nothing changes until you ask. Career OS 0.8.0 keeps working on Notion exactly as before. When you're ready, say **"move my Career OS to Google"**: Claude copies your stories, jobs, files and settings into Google Drive and Sheets, shows you the counts side by side, and can keep your Notion pages updated as a one-way copy while you try it. Nothing in Notion is deleted.
+Nothing changes until you ask. Career OS 0.8.0 and later keep working on Notion exactly as before. When you're ready, say **"move my Career OS to Google"**: Claude copies your stories, jobs, files and settings into Google Drive and Sheets, shows you the counts side by side, and can keep your Notion pages updated as a one-way copy while you try it. Nothing in Notion is deleted.
 
 ## Day to day
 - **Found a job?** Tap **+** in your board app and add the role, employer and link (it starts at **00 - INBOX**), or share the ad to Claude and say "add this job". Notion users: in the Seek, LinkedIn or Indeed app, tap **Share → Notion**, choose Job Pipeline and set STATUS to **00 - INBOX**.
-- **Drafts appear** at the next run, with status **01 - DRAFT**: the resume, cover letter, a Job details doc with the research brief, and a Links doc, all in the job's Drive folder. Review them, ask for tweaks, then apply yourself.
+- **Drafts appear** at the next run, with status **01 - DRAFT**: the resume, cover letter, a Job details doc with the research brief, and a Links doc, all in the job's Drive folder (pictures such as driver trees go in its `refs` folder). Review them, ask for tweaks, then apply yourself.
+- **Cover letters** answer why this company, why this role and why now, and why you, in natural prose on one page. They open with something you noticed about the business, written as an outside observation from its own published material rather than a diagnosis of it, and use published facts only; your own estimates are kept for the interview. Prefer a bolder opening? Set `cover_letter.hook_style` to `direct`.
 - **Strategy in a nutshell, then role impact**, in every brief. First, three plain answers about the company: what problem it solves, for whom, when and where; why its customers think it's better; and how it keeps delivering that. Then the role impact hypothesis: how the role probably drives the company's results, traced from what the role does to the drivers it moves and up to profit, with 3–5 questions to test it at interview and the stories of yours that fit. With the free **Strategy Tools** plugin from the same marketplace, it comes with a company driver tree and a focused "role impact" tree picture; without it, it's written in words. It's always labelled as a hypothesis, and interview prep updates it after each interview.
 - **New roles are suggested** from your job-alert emails as SUGGESTED rows, each with a fit note. Move the ones you want to 00 - INBOX to have them drafted.
 - **Statuses update** from your email: screening, interviews, case studies, offers and rejections. Applications with no reply for a while are listed (or, if you choose, moved to Rejected), and "on hold" emails are kept open with a follow-up date.
+- **Track it on your phone.** The AppSheet board groups your jobs by status; tap a job to move it, open its files or add a note. The Pipeline sheet is the master copy, and the board and Notion (if you keep the copy) follow it.
 - **Add stories** any time by saying "let's add a story", or by pasting a voice-memo transcript.
 
 ## How Career OS is organised: Check, Change, Concentrate
@@ -67,9 +69,9 @@ Life OS splits every life area into three parts. Spend about 80% of your effort 
 | Skill | What it does |
 |---|---|
 | career-setup | One-time setup from nothing; also changes settings and your schedule, and moves a Notion setup to Google |
-| story-interviewer | Interviews you and writes structured stories (background, challenge, actions, outcome) |
+| story-interviewer | Interviews you and writes structured stories (background, challenge, actions, outcome), finding evidence in your Drive and Gmail if you allow it |
 | job-scout | Suggests new roles from your job-alert emails and an optional watch list of careers pages |
-| job-application-drafter | Research, resume and cover letter for every job in the Inbox |
+| job-application-drafter | Research, strategy in a nutshell, role impact hypothesis, resume and cover letter for every job in the Inbox |
 | pipeline-status-tracker | Reads email, moves jobs through the pipeline, and adds interviews and prep slots to your calendar |
 | interview-prep | Prepares you for and debriefs each interview, one job at a time, using the interview coach and your own stories |
 | interview-coach | Noam Segal's Interview Coach, bundled with credit (see below) |
@@ -80,8 +82,13 @@ Say "prep for my Canva interview", "mock interview for the Xero role" or "debrie
 ## Credits
 The interview coaching is **Interview Coach** by Noam Segal (https://github.com/noamseg/interview-coach-skill), included unmodified under the MIT licence. See `skills/interview-coach/LICENSE` and `UPSTREAM.md`.
 
-## Changes
-See the [changelog](CHANGELOG.md) for what was added, changed or removed in each version.
+## What's new
+- **0.8.3**: cover letters show a point of view without presuming (an outside observation, published facts only).
+- **0.8.2**: a strategy in a nutshell before the role impact; driver tree boxes in plain terms, money in $.
+- **0.8.1**: a role impact hypothesis for every job, used in the cover letter and interview prep.
+- **0.8.0**: Google Drive and Sheets as the home, the AppSheet phone board, and moving from Notion.
+
+See the [changelog](CHANGELOG.md) for everything added, changed or removed in each version.
 
 ## Safety by design
 - Claude never sends email, never submits applications, and never types or stores your passwords.

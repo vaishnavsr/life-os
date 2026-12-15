@@ -10,8 +10,8 @@ Claude plugins that run parts of your life on your own Google Drive (or Notion) 
 
 | Plugin | Life area | What it does | Status |
 |---|---|---|---|
-| [**career-os**](plugins/career-os) | Contributions: career, voluntary work, creations | Experience library from old resumes and story interviews; a researched resume and cover letter for every job you save; an application pipeline that updates itself from your inbox; interview prep and debriefs | Available (v0.8.3) |
-| [**strategy-tools**](plugins/strategy-tools) | Contributions: strategy and company research | Value Driver Mapper: a clear picture of how any company makes money, with the biggest drivers per unit, benchmarked against its own history and its peers; works for any industry and country | Available (v0.1.2) |
+| [**career-os**](plugins/career-os) | Contributions: career, voluntary work, creations | Experience library from old resumes and story interviews; new roles suggested from your job alerts; for every job you save, a strategy in a nutshell, a role impact hypothesis, and a tailored resume and cover letter; an application pipeline that updates itself from your inbox, with a board on your phone; interview prep and debriefs | Available (v0.8.3) |
+| [**strategy-tools**](plugins/strategy-tools) | Contributions: strategy and company research | Value Driver Mapper: a one-page strategy in a nutshell, then a clear picture of how any company makes money, with the biggest drivers per unit in plain terms, benchmarked against its own history and its peers; works for any industry and country | Available (v0.1.2) |
 
 More areas (health, home, relationships, learning, wealth, legacy) may follow.
 

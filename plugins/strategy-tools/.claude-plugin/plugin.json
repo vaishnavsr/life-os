@@ -1,7 +1,7 @@
 {
   "name": "strategy-tools",
   "version": "0.1.2",
-  "description": "Strategy tools for Claude. Value Driver Mapper draws a clear visual schematic of how any business makes money: the biggest value drivers per unit of its natural driving variable, benchmarked against its own history and its peers.",
+  "description": "Strategy tools for Claude. Value Driver Mapper explains how any business makes money: a one-page strategy in a nutshell, then a plain-language visual driver tree with the biggest drivers per unit of its natural driving variable, benchmarked against its own history and its peers.",
   "author": {
     "name": "Vash"
   },
