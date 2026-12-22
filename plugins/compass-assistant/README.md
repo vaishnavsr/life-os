@@ -11,9 +11,11 @@ Most parents just want to know three things: **what's new, is there any concern,
 Compass Assistant **greatly reduces how often you need to log in to Compass.** It uses your own signed-in browser on your computer to go into Compass, find what's relevant, and tell you.
 
 - **An end-of-day summary.** Each school-day evening you get one short message with the day's news, what needs you (forms, payments, things to bring or wear, deadlines), what's coming up, and any new results. On Sunday there's a look-ahead for the week. Anything due today or tomorrow comes to you straight away.
-- **School dates in your calendars, and your child's.** It reads every notice and the Compass school calendar, and adds what matters to the calendars of both parents and the child: "Book Week: wear your costume" on the day, with reminders five days before and the evening before so there's time to find one. Also pupil-free days (so you can arrange care), excursions, swimming, early finishes, concerts and parent-teacher interviews. No video-call links.
+- **School dates in your calendars, and your child's.** It reads every notice and the Compass school calendar, and adds what matters to the calendars of both parents and the child: "Book Week: wear your costume" on the day, with reminders five days before and the evening before so there's time to find one. Also pupil-free days (so you can arrange care), excursions, swimming, early finishes, concerts, parent-teacher interviews, term dates, and school council and staff meetings as "for your information" entries. No video-call links.
 - **A digital record of the school years.** Every assessed learning task (rubric) and semester report is saved as a PDF in Google Drive.
 - **What the results mean.** For each result: what it shows, whether there's any concern, and one or two 10-minute practice ideas for home. Once a year, a one- or two-page summary of trends.
+- **A learning coach.** Each week, based on your child's latest results and your state's curriculum (in Victoria, the Victorian Curriculum F–10 Version 2.0), it suggests two or three things to practise, with sample exercises, a game, and a printable practice sheet: about 10 minutes a day, aimed at moving each skill one level up and, over the year, towards the top of the scale. Take a photo of the finished sheet and send it; the coach marks it, gives an unofficial level, files the photo with the sheet in Drive, and keeps a progress tracker (a Google Sheet) of school results next to practice results for each skill. It's unofficial and never goes back into Compass. (Progress charts are planned for a later version.)
+- **Your child's timetable in their own calendar.** With a child address, their daily classes go into a calendar of their own, so they, or a smart speaker or display, can see what's on each day without opening Compass. Classes never clutter the parents' calendars.
 - **Help talking to the teacher, when it matters.** Only when a result is below the expected level, drops sharply, or the teacher raises a concern, it drafts a short email in your Gmail for you to check and send. When the teacher replies with a time, it books it in the parents' calendars with a short agenda.
 
 It doesn't remove the need for Compass entirely. Payments, excursion consent, interview bookings and anything that can only be downloaded still happen in Compass, and the summary tells you when one is waiting.
@@ -22,6 +24,8 @@ It doesn't remove the need for Compass entirely. Payments, excursion consent, in
 > "What's on at school this week?"
 > "What did the excursion note say?"
 > "Back up this year's reports."
+> "What should he practise this week?"
+> "Mark this." (with a photo of the practice sheet)
 
 ## Recommended: give your child their own email address
 At setup you're asked for every parent's email address (one or two) and, **optionally**, your child's own email address, for example a Gmail account you create for them.

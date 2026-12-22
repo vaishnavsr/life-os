@@ -20,8 +20,8 @@
     {
       "name": "compass-assistant",
       "source": "./plugins/compass-assistant",
-      "description": "Compass Assistant: greatly reduces how often you need to log in to Compass. Reads each notice and the school calendar in your signed-in browser, sends an end-of-day summary, puts school dates in the parents' and the child's calendars, keeps reports and rubrics in Google Drive (master copy in the child's own account, if they have one), and explains results. Drafts teacher emails; never sends, pays or consents.",
-      "version": "0.2.0"
+      "description": "Compass Assistant: greatly reduces how often you need to log in to Compass. Reads each notice and the school calendar in your signed-in browser, sends an end-of-day summary, puts school dates in the parents' and the child's calendars, keeps reports and rubrics in Google Drive (master copy in the child's own account, if they have one), explains results, and coaches with a weekly practice plan against the state's curriculum, marked from photos. Drafts teacher emails; never sends, pays or consents.",
+      "version": "0.3.0"
     }
   ]
 }

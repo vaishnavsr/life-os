@@ -1,5 +1,18 @@
 # Compass Assistant changelog
 
+## 0.3.0 (2026-12-22)
+
+### Added
+- **Learning coach** (new `learning-coach` skill). Each week, from the child's latest Compass results and the state's curriculum (Victorian Curriculum F–10 Version 2.0 in Victoria; sources for other states listed), a plan of two or three focus skills with sample exercises, a game, and a printable practice sheet (`scripts/make_practice_sheet.py`), pitched one level above where the child is now. Photos of completed sheets are marked with an unofficial level and filed in Drive. A per-child Google Sheet tracker keeps school results and practice results side by side, ready for progress charts in a later version.
+- **Child's timetable calendar.** Timetabled classes from Compass go into a calendar of the child's own (shared with their account), never the parents' calendars.
+- School council, staff meetings, information sessions, public holidays and term dates are added as calendar entries (meetings as "for your information").
+- Setup asks for the school's state, coaching preferences, the child's interests and any areas to start gently.
+
+### Upgrade notes
+- 0.2.0 settings still work, without coaching or the timetable. Say "update my Compass Assistant settings" to add `state`, `coach` and the timetable calendar.
+
+---
+
 ## 0.2.0 (2026-12-22)
 
 ### Added

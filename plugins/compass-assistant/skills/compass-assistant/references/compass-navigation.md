@@ -29,10 +29,10 @@ School events, pupil-free days, excursions and the school's own calendar entries
 - **Fast way (read-only):** from a Compass page in the same session, Compass's own calendar page calls
   `POST /Services/Calendar.svc/GetCalendarEventsByUser?includeEvents=true&includeExams=true&includeVolunteeringEvent=true&ExcludeNonRelevantPd=false&includeClubs=true&includeCompassExams=true`
   with a JSON body like `{"userId": <parent's Compass user id>, "homePage": true, "startDate": "YYYY-MM-DD", "endDate": "YYYY-MM-DD"}`. It returns `d[]`, each with `title`, `longTitleWithoutTime`, `start`, `finish` (UTC), `allDay`, `activityType`, `activityTypeName`, `location`, `description` and `guid`. Use the **parent's** user ID (from their "User Profile" link): it returns the school calendar plus their children's events.
-  - `activityType` 1 (`StandardClass`) is the child's timetabled classes: ignore.
+  - `activityType` 1 (`StandardClass`) is the child's timetabled classes. These go to the **child's timetable calendar only** (see `calendar-rules.md`), never the parents'. Call with the child's user ID to get just that child's classes.
   - 2 (`Event`): excursions, swimming programs, celebrations, class parties. Usually relevant.
   - 5 (`Generic`): includes pupil-free and professional practice days. Relevant when it says pupil free, curriculum day or school closed.
-  - Others (the school calendar, often with no type name): curriculum days, public holidays, orientation sessions, assemblies, school council, information sessions. Keep what a family acts on (see `calendar-rules.md`); skip staff and governance meetings (school council, staff PD) unless the parent asked for them.
+  - Others (the school calendar, often with no type name): curriculum days, public holidays, orientation sessions, assemblies, school council, staff meetings, information sessions. Include them all (see `calendar-rules.md`); council and staff meetings go in as low-key "for your information" events.
   - Convert `start`/`finish` to the local time zone before use. Record each `guid` in the log so changes and duplicates are caught.
 - **If that call fails** (Compass changes its services from time to time), open the Calendar page, switch to the month or list view, and read the entries with the page-text tool or screenshots.
 

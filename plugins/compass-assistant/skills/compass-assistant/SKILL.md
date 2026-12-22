@@ -10,6 +10,8 @@ Compass emails parents "a news item has been posted" without saying what it is, 
 
 Compass Assistant uses the parent's own signed-in browser to go into Compass, find what's relevant, and tell them in a short summary at the end of the day. It puts important dates in the calendars of the parents **and the child** (for example "Book Week: wear your costume" on the day, with a reminder a few days before so there's time to find one). It keeps a digital record of the child's school year in Google Drive.
 
+With the `learning-coach` skill it is also a coach: each week it suggests a few short practice activities, based on the latest results and the state's curriculum, to help the child move towards the top of the scale, marks the practice from photos, and keeps an unofficial progress tracker.
+
 It **greatly reduces** the need to log in to Compass; it doesn't remove it. Payments, consent, interview bookings and anything that can only be downloaded still happen in Compass, and the assistant says when they're needed. Never promise more than that.
 
 ## Read first
@@ -18,8 +20,10 @@ It **greatly reduces** the need to log in to Compass; it doesn't remove it. Paym
 - `references/calendar-rules.md`: which notices and Compass calendar entries become calendar events, for whom, and how.
 - `references/reading-results.md`: how to read rubrics and reports, spot trends, suggest home practice and meetings.
 - `references/safety.md`: the hard rules. They override everything else here.
+- The `learning-coach` skill, for the weekly practice plan in the summary and for marking practice work.
 
 ## Who gets what
+- **Timetabled classes** go only to the child's timetable calendar (`children[].timetable_calendar_id`), never the parents'.
 - **Invitees** for a child's school event: every parent in `parents`, the child's `child_email` if set, and `calendar.extra_invitees`. Events go on the running parent's calendar (`calendar.calendar_id`) with those people invited. School-wide dates that affect every child (pupil-free days, term dates) invite all children with a `child_email`.
 - **Records**: if `master_copy` is `"child"`, save to the child's folder first (the master copy), then the same file with the same name to the parent mirror. If `"parent"`, the parent folder only.
 - Settings from 0.1.0 (`calendar.invitees`, `digest`) still work: use `calendar.invitees` as the invitee list and `digest` as the summary days.
@@ -35,7 +39,7 @@ It **greatly reduces** the need to log in to Compass; it doesn't remove it. Paym
 2. **Find new Compass emails** in Gmail: `from:compass@compass.email after:<last run date>`, plus any from the school's own domain. Skip ones in the log. Read-only: never label, archive, mark read or delete email.
 3. **Open each item** in the browser. The email's "View news item" link opens the post directly. Read the full text with the page-text tool, and read any attachments (open PDFs in the browser's viewer and read them there). If a file would have to be downloaded, don't in a scheduled run; list it for the parent.
 4. **Decide what matters** for each item, in this order: action needed (form, consent, payment, something to bring or wear, a deadline), dates, learning (new results, reports), general news. Routine newsletters with nothing actionable get one line.
-5. **Sync the school calendar.** Read the Compass calendar for the next eight weeks (see `compass-navigation.md`): school events, pupil-free and curriculum days, excursions, incursions, theme days, swimming, assemblies parents are invited to, term start and end. Compare with the log. Create or update events as `calendar-rules.md` describes, so a date that appears only in the Compass calendar (never in a notice) still reaches the family.
+5. **Sync the school calendar.** Read the Compass calendar for the next eight weeks (see `compass-navigation.md`): school events, pupil-free and curriculum days, excursions, incursions, theme days, swimming, assemblies, school council and staff meetings (as FYI), term start and end. Also sync each child's timetabled classes two weeks ahead into their timetable calendar, if they have one. Compare with the log. Create or update events as `calendar-rules.md` describes, so a date that appears only in the Compass calendar (never in a notice) still reaches the family.
 6. **Calendar events from notices.** For dates found in notices in step 4, follow `calendar-rules.md` too. Search the calendar first so nothing is duplicated; if a date changed, update the event and say so.
 7. **Learning tasks.** Check each child's learning tasks for newly assessed tasks not in the log. For each: read the rubric, save a PDF record (`scripts/make_rubric_pdfs.py`) to the master copy and the mirror, and write a short reading of it (`reading-results.md`).
 8. **Semester reports.** When a report is published, save it as `<Year> - Semester <n> Report - <Year level>.pdf`. If it can only be fetched by downloading, ask in a live session; in a scheduled run, list it as waiting.
@@ -51,6 +55,7 @@ Run a quick check first so the summary is current. Then one message, plain words
 3. **Coming up** (next 7 days on school days; next two weeks on the weekly look-ahead), marking which dates were added to the calendars.
 4. **Learning**: new results per child: what it shows, any concern, one 10-minute practice idea.
 5. **Waiting on you**: unsent teacher drafts, files that need downloading.
+6. **This week's practice** (weekly look-ahead only, when `coach.enabled` is true): run the `learning-coach` skill's weekly plan and include its short section and the practice sheet link.
 If there was no news, say so in one line (and on the weekly look-ahead, still list the coming week). During school holidays, send nothing on school-day evenings; on the look-ahead day, one line with the date school resumes.
 
 ## Backfill mode
