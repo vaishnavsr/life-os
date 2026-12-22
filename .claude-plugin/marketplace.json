@@ -15,7 +15,7 @@
       "name": "strategy-tools",
       "source": "./plugins/strategy-tools",
       "description": "Strategy Tools: Value Driver Mapper explains how any company makes money: a strategy in a nutshell, then a plain-language driver tree benchmarked against its own history and its peers. Also one-page business concept maps (the forces that make a business grow or shrink) and one-page venture plans.",
-      "version": "0.2.0"
+      "version": "0.2.1"
     },
     {
       "name": "compass-assistant",
@@ -27,6 +27,12 @@
       "name": "checker",
       "source": "./plugins/checker",
       "description": "Checker: goes through your Gmail for bills, deadlines, confirmed appointments and emails you haven't answered. Puts what's due and what's booked on your Google Calendar, and keeps a running reply list in a private Google Sheet. Reads PDF bills, skips what's on direct debit, and learns from your corrections. Never sends email and never pays anything.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "wealth-tools",
+      "source": "./plugins/wealth-tools",
+      "description": "Wealth Tools: Mortgage Rate Monitor checks your Australian home loans against the market each month: reads lender emails in Gmail, compares verified rates, works out switching costs, and leaves a negotiation email in Gmail Drafts when it's worthwhile. Never sends email or contacts lenders.",
       "version": "0.1.0"
     }
   ]

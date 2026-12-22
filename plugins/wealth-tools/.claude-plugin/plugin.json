@@ -1,0 +1,19 @@
+{
+  "name": "wealth-tools",
+  "version": "0.1.0",
+  "description": "Wealth Tools, part of Life OS. Mortgage Rate Monitor checks your Australian home loans against the market each month: reads lender emails in Gmail, compares verified rates, works out switching costs, and leaves a negotiation email in Gmail Drafts when it's worthwhile. Never sends email or contacts lenders.",
+  "author": {
+    "name": "Vash"
+  },
+  "license": "MIT",
+  "keywords": [
+    "mortgage",
+    "home loan",
+    "refinancing",
+    "interest rates",
+    "open banking",
+    "australia",
+    "gmail",
+    "life os"
+  ]
+}

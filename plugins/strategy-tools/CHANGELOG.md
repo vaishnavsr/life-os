@@ -4,6 +4,13 @@ Newest first. Versions follow [Semantic Versioning](https://semver.org/). The fu
 
 ---
 
+## Strategy Tools 0.2.1 (2026-12-22)
+
+### Fixed
+- `value-driver-mapper`: the skill's description is now quoted. Without quotes, its header wasn't valid YAML, which could stop the skill loading.
+
+---
+
 ## Strategy Tools 0.2.0 (2026-12-22)
 
 ### Added

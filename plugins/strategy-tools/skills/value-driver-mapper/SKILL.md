@@ -1,6 +1,6 @@
 ---
 name: value-driver-mapper
-description: Maps a company's value driver tree: a clear visual schematic of how it makes money, with the biggest drivers per unit of its natural driving variable (per account, per km of network, per tonne, per chair), benchmarked against its own history and its peers. Works for any industry and country, including not-for-profits and government. Use when the user says "map the value drivers for a company", "how does a company make money", "build a driver tree for a company", "driver tree for a department at a company", or wants to get up to speed on an unfamiliar business before an interview. Produces a picture, a half-page summary and a JSON outline.
+description: "Maps a company's value driver tree: a clear visual schematic of how it makes money, with the biggest drivers per unit of its natural driving variable (per account, per km of network, per tonne, per chair), benchmarked against its own history and its peers. Works for any industry and country, including not-for-profits and government. Use when the user says \"map the value drivers for a company\", \"how does a company make money\", \"build a driver tree for a company\", \"driver tree for a department at a company\", or wants to get up to speed on an unfamiliar business before an interview. Produces a picture, a half-page summary and a JSON outline."
 ---
 
 # Value Driver Mapper

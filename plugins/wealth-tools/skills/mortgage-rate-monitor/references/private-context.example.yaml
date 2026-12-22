@@ -1,0 +1,16 @@
+# Example of the PRIVATE context passed to the skill by the scheduled task prompt.
+# Do not commit a filled-in copy. All values below are placeholders.
+loans:
+  - label: "Suburb A"            # suburb only, no street address
+    purpose: OWNER_OCCUPIED      # or INVESTMENT
+    repayment: PRINCIPAL_AND_INTEREST   # or INTEREST_ONLY
+    approx_balance: 400000
+    lvr: null                    # e.g. 0.65; null = unknown (skill assumes 0.80)
+    lender_hint: "Lender X"
+    contact_hint: "relationship.manager@lender.example"
+thresholds:
+  negotiate_gap_pct: 0.15
+  negotiate_min_saving: 500
+  switch_min_net_saving_24m: 2000
+  cooldown_days: 60
+  followup_business_days: 7
