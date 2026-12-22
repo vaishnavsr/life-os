@@ -1,6 +1,6 @@
 {
   "name": "compass-assistant",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Compass Assistant, part of Life OS: greatly reduces how often parents need to log in to Compass. Using your own signed-in browser, it reads each new Compass notice and the school calendar, sends an end-of-day summary of what matters, puts dress-up days, pupil-free days and excursions in the calendars of the parents and the child, keeps the child's reports and rubrics in Google Drive (a master copy in the child's own account, if they have one), explains results, and coaches: a weekly practice plan and printable sheet based on the latest results and the state's curriculum, marked from photos, with an unofficial progress tracker. Drafts teacher emails for you to send; never sends, pays or consents for you.",
   "author": {
     "name": "Vash"

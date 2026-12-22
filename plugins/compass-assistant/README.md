@@ -14,7 +14,7 @@ Compass Assistant **greatly reduces how often you need to log in to Compass.** I
 - **School dates in your calendars, and your child's.** It reads every notice and the Compass school calendar, and adds what matters to the calendars of both parents and the child: "Book Week: wear your costume" on the day, with reminders five days before and the evening before so there's time to find one. Also pupil-free days (so you can arrange care), excursions, swimming, early finishes, concerts, parent-teacher interviews, term dates, and school council and staff meetings as "for your information" entries. No video-call links.
 - **A digital record of the school years.** Every assessed learning task (rubric) and semester report is saved as a PDF in Google Drive.
 - **What the results mean.** For each result: what it shows, whether there's any concern, and one or two 10-minute practice ideas for home. Once a year, a one- or two-page summary of trends.
-- **A learning coach.** Each week, based on your child's latest results and your state's curriculum (in Victoria, the Victorian Curriculum F–10 Version 2.0), it suggests two or three things to practise, with sample exercises, a game, and a printable practice sheet: about 10 minutes a day, aimed at moving each skill one level up and, over the year, towards the top of the scale. Take a photo of the finished sheet and send it; the coach marks it, gives an unofficial level, files the photo with the sheet in Drive, and keeps a progress tracker (a Google Sheet) of school results next to practice results for each skill. It's unofficial and never goes back into Compass. (Progress charts are planned for a later version.)
+- **A learning coach.** Each week, based on your child's latest results and your state's curriculum (the Victorian Curriculum in Victoria, NSW syllabuses, the Australian Curriculum in Queensland, SA, Tasmania, the ACT and the NT, and the WA Curriculum; in Years 11 and 12, the subject's study design or syllabus and past exams), it suggests two or three things to practise, with sample exercises, a game, and a printable practice sheet: about 10 minutes a day, aimed at moving each skill one level up and, over the year, towards the top of the scale. Take a photo of the finished sheet and send it; the coach marks it, gives an unofficial level, files the photo with the sheet in Drive, and keeps a progress tracker (a Google Sheet) of school results next to practice results for each skill. It's unofficial and never goes back into Compass. (Progress charts are planned for a later version.)
 - **Your child's timetable in their own calendar.** With a child address, their daily classes go into a calendar of their own, so they, or a smart speaker or display, can see what's on each day without opening Compass. Classes never clutter the parents' calendars.
 - **Help talking to the teacher, when it matters.** Only when a result is below the expected level, drops sharply, or the teacher raises a concern, it drafts a short email in your Gmail for you to check and send. When the teacher replies with a time, it books it in the parents' calendars with a short agenda.
 
@@ -26,6 +26,10 @@ It doesn't remove the need for Compass entirely. Payments, excursion consent, in
 > "Back up this year's reports."
 > "What should he practise this week?"
 > "Mark this." (with a photo of the practice sheet)
+
+## See an example
+- `skills/learning-coach/examples/practice-plan-foundation-to-year1.json` is a sample weekly plan for a child starting Year 1. Turn it into a printable sheet with `python3 skills/learning-coach/scripts/make_practice_sheet.py <plan.json> sheet.pdf`.
+- The tracker is a Google Sheet with four tabs: **Skills** (what's being worked on, the curriculum link, the latest school result, the latest practice result, the target and status), **School results** (every rubric criterion and report rating from Compass), **Practice log** (each marked sheet) and **About**. Senior students also get **Assessments** and **Errors** tabs.
 
 ## Recommended: give your child their own email address
 At setup you're asked for every parent's email address (one or two) and, **optionally**, your child's own email address, for example a Gmail account you create for them.
@@ -60,4 +64,4 @@ At setup you're asked for every parent's email address (one or two) and, **optio
 ## Limits
 - Compass changes its pages from time to time. If a step stops working, the assistant says what it saw so the skill can be updated.
 - It reads what Compass shows; it doesn't replace the teacher's judgement.
-- Built and tested with a Victorian government primary school. Other states' scales are read from each report's own legend.
+- Built and first tested with a Victorian government primary school. It's written for any Australian state and any year from Foundation to Year 12: the coach reads each state's own curriculum (and, in Years 11 and 12, the VCE, HSC, QCE, SACE, WACE, TCE or ACT course documents), and results are read using each report's own legend. Tell us if something in your state reads differently.

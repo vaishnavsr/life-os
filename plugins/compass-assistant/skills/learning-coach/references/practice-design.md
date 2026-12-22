@@ -10,6 +10,18 @@ Rotate: a skill leaves focus after two good weeks of practice (most items right 
 ## Pitching the level
 Write exercises for the descriptor **one level above** the child's current one. For example, if a rubric says "starts at the smaller number on the number track", the target is "starts at the larger number and jumps forward by the smaller". Each sheet: two or three warm-up items they can already do, then the target items, then one stretch item.
 
+## By stage
+Pitch the format to the child's age. The method (find the gap, aim one level up, short and regular, mark the strategy) is the same at every stage.
+
+| Stage | Session | What practice looks like |
+|---|---|---|
+| Foundation to Year 2 | 10 minutes, mostly hands-on | Objects and games first, then a short sheet. Lots of pictures, big spaces. A parent reads instructions aloud. |
+| Years 3 to 6 | 15 to 20 minutes | A sheet with worked example, practice and a challenge; times tables and spelling practice; short reading-response writing. NAPLAN-style formats (online, adaptive) in the months before Years 3 and 5, so the format isn't a surprise. |
+| Years 7 to 10 | 20 to 30 minutes, 3 to 4 times a week | Topic practice from the current unit (from Compass learning tasks), mixed revision of older topics, short written responses with a marking guide; NAPLAN-style practice before Years 7 and 9. The student marks first, then the coach checks. |
+| Years 11 and 12 | Built around the assessment calendar | For each subject: the next SAC or internal assessment and the exam. Past-paper questions under timed conditions, marked against the official marking guide or examiners' report; a log of errors by topic; a revision plan that works back from each assessment date in Compass. |
+
+For older students, talk to the student directly in the plan, and agree goals with them, not only the parent.
+
 ## Exercise patterns (early primary; adapt for older children)
 - **Counting on**: "Start at 7. Jump 3 more. Where do you land?" with a drawn number track; "What's 8 + 2? Start at the bigger number."
 - **Subtraction**: take-away stories ("9 Lego bricks, 4 fall off the table…"), counting back on a number track, "how many more to make 10?".
@@ -25,8 +37,15 @@ Make story problems about the child's interests (from settings).
 ## Games and everyday practice
 Board games with number tracks; card games (make 10, snap with sums); shopping with coins; cooking (measuring, halving); counting steps on a walk; reading road signs; Lego builds with a count of bricks by colour. Offer one each week.
 
+## Exercise patterns (secondary)
+- **Mathematics**: three worked examples at the current level, five practice questions one level up, one problem-solving question; for seniors, a timed past-paper section.
+- **English and humanities**: a paragraph response to a short text or prompt, marked against the rubric's criteria (for example TEEL structure, use of evidence); for seniors, a timed essay plan and one full paragraph.
+- **Science**: interpret a graph or data table; explain a result using the key terms; design a fair test.
+- **Languages**: vocabulary recall, a short translation, a short spoken response recorded and played back.
+
 ## Marking
 - Count items correct out of total for the target items only; warm-ups don't count towards the level.
+- For written responses, mark against the school's own rubric criteria where Compass has them, or the official marking guide (seniors), and say which criterion each comment relates to.
 - Level estimate (unofficial): most target items right on their own → the target level; about half → still at the current level, moving; few → stay at the current level and make next week easier.
 - Look for the *strategy*, not just the answer (for example, counted all from one versus counted on). Note it; it's what the next sheet targets.
 

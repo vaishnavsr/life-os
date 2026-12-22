@@ -6,7 +6,8 @@ The parent wants three answers: **what does this show, is there any concern, wha
 - Semester reports rate each curriculum area A to E against the Victorian Curriculum: **C = at the expected level**, B above, A well above, D below, E well below. A dot on a scale shows where in the band the child sits; a hollow circle with a dashed line shows the previous result. "At the expected level" is not "average".
 - Learning-confidence or school-values grids (A to E) describe attitude and effort, not achievement.
 - Specialist "learner profiles" (Developing, Consolidating, Usually, Consistently, Outstanding) describe engagement.
-- Other states and schools use different scales: read the report's own legend and follow it.
+- Other states and schools use different scales (for example NSW A–E against syllabus outcomes, or "Exceeding / Achieving / Developing"): read the report's own legend and follow it.
+- **Secondary school** learning tasks in Compass often show a percentage, a grade (for example A+ to E, or "Very high" to "Not shown") or a rubric. Senior results may be SAC or internal assessment scores and, at the end, a study score or certificate result. Record the result exactly as the school reports it, then describe it in plain words.
 
 ## Rubrics (continuous reporting)
 - Levels are usually Not shown → Beginning → Establishing (or Established) → Strengthening → Mastering, worth 0–4. Use the descriptor, not the column label, when the labels are out of order.

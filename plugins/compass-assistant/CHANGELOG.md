@@ -1,5 +1,15 @@
 # Compass Assistant changelog
 
+## 0.4.0 (2026-12-22)
+
+### Added
+- **Every Australian state, Foundation to Year 12.** The coach's curriculum sources now cover Victoria (Victorian Curriculum F–10 Version 2.0), NSW (NESA syllabuses, by stage), Queensland, South Australia, Tasmania, the ACT and the NT (Australian Curriculum, with each state's version notes), and Western Australia (WA Curriculum); and for Years 11 and 12 the VCE, HSC, QCE, SACE/NTCET, WACE, TCE and ACT course documents, with past exams.
+- Practice by stage: hands-on for Foundation to Year 2, sheets with worked examples for Years 3 to 6, unit-based practice and NAPLAN-style formats for Years 7 to 10, and assessment-calendar revision with timed past-paper questions for Years 11 and 12.
+- Senior trackers get Assessments and Errors tabs. Secondary tasks graded by percentage or grade are read straight from Compass's task list.
+- An example weekly plan (`skills/learning-coach/examples/`).
+
+---
+
 ## 0.3.0 (2026-12-22)
 
 ### Added

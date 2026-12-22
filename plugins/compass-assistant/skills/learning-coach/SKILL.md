@@ -5,6 +5,8 @@ description: The coaching half of Compass Assistant. Turns a child's latest scho
 
 # Learning Coach
 
+It works for any Australian state and any year from Foundation to Year 12, using that state's curriculum (and, in Years 11 and 12, the subject's study design or syllabus).
+
 Compass tells a family where their child is. The coach helps them decide **what to practise next, a little each week, to keep moving up the scale**, and keeps track so progress is visible.
 
 Everything here is **unofficial**. It isn't the school's assessment and nothing goes back into Compass. Say so once in each plan.
@@ -17,16 +19,16 @@ Everything here is **unofficial**. It isn't the school's assessment and nothing 
 
 ## The tracker
 One Google Sheet per child, "<Child> – Learning Tracker", in the child's records folder (the master copy) with a mirror link noted in settings. Tabs:
-1. **Skills**: one row per skill being worked on. Columns: Learning area, Strand, Curriculum code (for example VC2M1N03), Skill in plain words, Expected by end of year (from the achievement standard, a short paraphrase), Latest school level (from the rubric, with task name and date), Latest practice level (unofficial), Target level, Status (focus, maintaining, mastered).
+1. **Skills**: one row per skill being worked on. Columns: Learning area (or subject), Strand, Curriculum code (for example VC2M1N03), Skill in plain words, Expected by end of year (from the achievement standard, a short paraphrase), Latest school level (from the rubric, with task name and date), Latest practice level (unofficial), Target level, Status (focus, maintaining, mastered).
 2. **School results**: one row per rubric criterion from Compass: date, task, criterion, level (0–4), curriculum code if given.
 3. **Practice log**: one row per marked practice sheet: date, sheet name, skill, items correct out of total, level estimate (unofficial), notes, link to the photo.
-Create it with the Sheets connector if it doesn't exist. Keep formulas simple. (Charts of progress over time are planned for a later version; keep the data clean so they can be added.)
+For Years 11 and 12, add an **Assessments** tab: subject, assessment (SAC, internal or external assessment, exam), date, weighting if published, result, and an **Errors** tab: date, subject, topic, what went wrong, fixed (yes/no). Create the tracker with the Sheets connector if it doesn't exist. Keep formulas simple. (Charts of progress over time are planned for a later version; keep the data clean so they can be added.)
 
 ## Weekly plan (default on the summary's weekly look-ahead day)
 1. **Find the child's level.** Use the year level for this school year. At the start of a new year, use last year's final results and the new year level's curriculum.
-2. **Read the curriculum** for that year level and state from the official source (`curriculum-sources.md`): the achievement standard and content descriptions for each learning area the school reports on. Quote at most a short line; paraphrase the rest and link the source.
-3. **Pick two or three focus skills** (`practice-design.md`): the lowest rubric results first, especially where the school's recent result or a teacher comment points to a gap, then the next step towards the end-of-year standard. Keep one strength in the mix so practice isn't all about weaknesses. Aim each skill one level higher than it is now, working towards the top of the scale over the year.
-4. **Write the plan** for the week: for each focus skill, what it is in plain words, why now (the result it comes from), and three to five sample exercises at the right level, plus one game or everyday activity. About 10 minutes a day, 3 to 5 days a week, unless settings say otherwise.
+2. **Read the curriculum** for that state and year from the official source (`curriculum-sources.md`): for Foundation to Year 10, the achievement standard and content descriptions for each learning area the school reports on; for Years 11 and 12, each subject's study design or syllabus and the dates of the next school assessments and exams (from Compass learning tasks and the school calendar). Quote at most a short line; paraphrase the rest and link the source.
+3. **Pick focus skills** (two or three for younger children; for secondary students, one or two per subject the student wants coaching in) (`practice-design.md`): the lowest rubric results first, especially where the school's recent result or a teacher comment points to a gap, then the next step towards the end-of-year standard. Keep one strength in the mix so practice isn't all about weaknesses. Aim each skill one level higher than it is now, working towards the top of the scale over the year.
+4. **Write the plan** for the week: for each focus skill, what it is in plain words, why now (the result it comes from), and three to five sample exercises at the right level, plus one game or everyday activity (younger children) or one past-paper or exam-style task (older students). Session length follows the stage table in `practice-design.md` unless settings say otherwise. For Years 11 and 12, plan backwards from the next assessment date.
 5. **Make the practice sheet**: a printable PDF (`scripts/make_practice_sheet.py`) with that week's exercises, space to write, and the child's name and date. Save it to the child's `Practice` folder (master copy, then the mirror).
 6. **Add the plan to the weekly summary** in a short "This week's practice" section with the sheet's link. Don't send a separate message unless asked.
 
