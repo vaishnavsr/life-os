@@ -12,6 +12,7 @@ Claude plugins that run parts of your life on your own Google Drive (or Notion) 
 |---|---|---|---|
 | [**career-os**](plugins/career-os) | Contributions: career, voluntary work, creations | Experience library from old resumes and story interviews; new roles suggested from your job alerts; for every job you save, a strategy in a nutshell, a role impact hypothesis, and a tailored resume and cover letter; an application pipeline that updates itself from your inbox, with a board on your phone; interview prep and debriefs | Available (v0.8.3) |
 | [**strategy-tools**](plugins/strategy-tools) | Contributions: strategy and company research | Value Driver Mapper: a one-page strategy in a nutshell, then a clear picture of how any company makes money, with the biggest drivers per unit in plain terms, benchmarked against its own history and its peers; works for any industry and country | Available (v0.1.2) |
+| [**compass-assistant**](plugins/compass-assistant) | Relationships: family and school | Reads your child's Compass school portal for you: each new notice summarised to what needs you, school dates added to your calendar, reports and rubrics filed to Google Drive (yours and your child's), results explained with home practice ideas, teacher emails drafted when it matters | Available (v0.1.0) |
 
 More areas (health, home, relationships, learning, wealth, legacy) may follow.
 
@@ -23,10 +24,11 @@ More areas (health, home, relationships, learning, wealth, legacy) may follow.
    /plugin marketplace add vaishnavsr/life-os
    /plugin install career-os@life-os
    /plugin install strategy-tools@life-os
+   /plugin install compass-assistant@life-os
    ```
 3. Start a new chat and say **"set me up"**.
 
-See the [Career OS README](plugins/career-os/README.md) for what setup does, the Claude plan you need, and day-to-day use.
+See the [Career OS README](plugins/career-os/README.md) for what setup does, the Claude plan you need, and day-to-day use. For Compass Assistant, say **"set up Compass Assistant"** instead; see its [README](plugins/compass-assistant/README.md).
 
 ## Credits
 Career OS bundles **Interview Coach** by Noam Segal (https://github.com/noamseg/interview-coach-skill) under the MIT licence.
@@ -35,7 +37,7 @@ Career OS bundles **Interview Coach** by Noam Segal (https://github.com/noamseg/
 See the [changelog](CHANGELOG.md) for what was added, changed or removed in each version.
 
 ## Safety by design
-These plugins never send email, never submit applications or forms on your behalf, and never type or store your passwords. Your data stays in your own Google Drive or Notion; nothing personal lives in this repository.
+These plugins never send email, never submit applications or forms on your behalf, never pay or give consent for you, and never type or store your passwords. Your data stays in your own Google Drive or Notion; nothing personal lives in this repository.
 
 ## Licence
 MIT.

@@ -8,6 +8,16 @@ To update: in Claude, plugins installed from the `vaishnavsr/life-os` marketplac
 
 ---
 
+## Compass Assistant 0.1.0 (2026-12-22)
+
+### Added
+- **New plugin: Compass Assistant**, for parents whose school uses Compass. Reads each new Compass notice in your own signed-in browser and tells you only what matters; adds dress-up days, pupil-free days, excursions and other dates to your calendar; saves every assessed rubric and semester report as a PDF to your Google Drive and optionally your child's own; explains results with home practice ideas; drafts teacher emails (never sends) when a result calls for it, and books meetings from teacher replies. School update digest on the days you choose.
+
+### Upgrade notes
+- Install `compass-assistant@life-os`, then say "set up Compass Assistant".
+
+---
+
 ## Career OS 0.8.3 (2026-12-14)
 
 ### Changed
