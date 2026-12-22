@@ -8,6 +8,14 @@ To update: in Claude, plugins installed from the `vaishnavsr/life-os` marketplac
 
 ---
 
+## Compass Assistant 0.5.0 (2026-12-22)
+
+### Added
+- **Example sources for the coach** (`learning-coach/references/example-sources.md`): Bridges Intervention (Math Learning Center), Math in English, SolveMe Mobiles, Love Maths, the free browser worksheet generator, Beast Academy, CEMC Waterloo, Art of Problem Solving, Mathematics Hub and House Learning, each with what it's good for, the stages it suits and how it fits Australian curricula. Used for inspiration only; the coach writes fresh items and links sources rather than copying them. CTC Math is noted as a paid program, not a sheet source.
+- **Balance mobile puzzles** on practice sheets (`mobile` item): a hanging mobile with a total weight and balanced arms, for early algebraic thinking, with a check that every mobile balances with whole numbers.
+
+---
+
 ## Compass Assistant 0.4.2 (2026-12-22)
 
 ### Fixed

@@ -22,6 +22,9 @@ Item kinds
                   (cross_out draws that many faint X guides only if "show_cross": true)
   share           a pile of pictures and empty groups to share them into   {"count": 12, "picture": "wheel", "groups": 3, "group_picture": "car_body", "names": ["Ava", "Leo", "Mia"]}
                   group_picture: plate, child (a face with a plate in front), car_body (a car with NO wheels, top view)
+  mobile          a balanced hanging mobile (early algebra, after SolveMe Mobiles): the total weight is at the top,
+                  both arms weigh the same, find each shape's value   {"total": 12, "arms": [["circle", "circle"], ["triangle"]]}
+                  shapes: circle, triangle, square, diamond, heart (same shape = same value)
   tick_boxes      a row of tick boxes                {"boxes": ["Capital letter", "Finger spaces", "Full stop"]}
 Pictures: car, car_body (no wheels), child (a face), wheel, brick, apple, star, strawberry, plate, rocket, flower.
 """
@@ -255,6 +258,46 @@ def objects(it):
             c.line(x, yy, x + s, yy + s); c.line(x, yy + s, x + s, yy); c.setDash()
     y -= rows * (s + 4 * mm) + 4 * mm
 
+SHAPE_COL = {"circle": "#1f77b4", "triangle": "#f39c12", "square": "#2ca02c", "diamond": "#9b59b6", "heart": "#e84393"}
+def shape(name, cx, cy, r):
+    c.setFillColor(colors.HexColor(SHAPE_COL.get(name, "#888888"))); c.setStrokeColor(colors.black); c.setLineWidth(0.6)
+    if name == "circle": c.circle(cx, cy, r, fill=1, stroke=1)
+    elif name == "square": c.rect(cx - r, cy - r, 2 * r, 2 * r, fill=1, stroke=1)
+    elif name == "triangle":
+        p = c.beginPath(); p.moveTo(cx - r, cy + r * 0.8); p.lineTo(cx + r, cy + r * 0.8); p.lineTo(cx, cy - r); p.close(); c.drawPath(p, fill=1, stroke=1)
+    elif name == "diamond":
+        p = c.beginPath(); p.moveTo(cx, cy + r); p.lineTo(cx + r, cy); p.lineTo(cx, cy - r); p.lineTo(cx - r, cy); p.close(); c.drawPath(p, fill=1, stroke=1)
+    elif name == "heart":
+        c.circle(cx - r * 0.45, cy + r * 0.25, r * 0.5, fill=1, stroke=0); c.circle(cx + r * 0.45, cy + r * 0.25, r * 0.5, fill=1, stroke=0)
+        p = c.beginPath(); p.moveTo(cx - r * 0.93, cy + r * 0.1); p.lineTo(cx, cy - r); p.lineTo(cx + r * 0.93, cy + r * 0.1); p.close(); c.drawPath(p, fill=1, stroke=0)
+
+def mobile(it):
+    global y
+    arms = it.get("arms", [["circle"], ["triangle"]]); r = 3.8 * mm; gap = 2.4 * r + 1 * mm
+    depth = max(len(a) for a in arms); h = 22 * mm + depth * gap + 14 * mm; need(h)
+    cx = M + 55 * mm; top = y - 2 * mm
+    c.setFillColor(colors.white); c.setStrokeColor(colors.black); c.setLineWidth(1)
+    c.circle(cx, top - 5 * mm, 5 * mm, fill=1, stroke=1)
+    c.setFillColor(colors.black); c.setFont("Helvetica-Bold", 12); c.drawCentredString(cx, top - 6.6 * mm, str(it.get("total", "")))
+    c.line(cx, top - 10 * mm, cx, top - 15 * mm)
+    span = 28 * mm * max(1, len(arms) - 1); x0 = cx - span / 2
+    c.setLineWidth(2); c.line(x0 - 4 * mm, top - 15 * mm, x0 + span + 4 * mm, top - 15 * mm); c.setLineWidth(1)
+    for i, arm in enumerate(arms):
+        ax = x0 + (span / max(1, len(arms) - 1)) * i if len(arms) > 1 else cx
+        c.setStrokeColor(colors.black); c.line(ax, top - 15 * mm, ax, top - 15 * mm - len(arm) * gap)
+        for j, shp in enumerate(arm):
+            shape(shp, ax, top - 15 * mm - (j + 0.6) * gap, r)
+    # answer boxes, one per distinct shape
+    kinds = []
+    for a in arms:
+        for shp in a:
+            if shp not in kinds: kinds.append(shp)
+    bx = M + 110 * mm; by = top - 14 * mm
+    for k in kinds:
+        shape(k, bx, by, r); c.setFillColor(colors.black); c.setFont("Helvetica-Bold", 13); c.drawString(bx + 6 * mm, by - 2 * mm, "=")
+        c.setStrokeColor(colors.black); c.rect(bx + 11 * mm, by - 4.5 * mm, 14 * mm, 9 * mm); by -= 13 * mm
+    y -= h
+
 def block_height(it):
     """Height a visual item needs, so its question and picture stay on the same page."""
     k = it.get("kind", "answer")
@@ -266,6 +309,7 @@ def block_height(it):
         ps = it.get("size", 11) * mm; pr = max(1, int((W - 2 * M - 8 * mm) // (ps + 3 * mm)))
         return math.ceil(it.get("count", 6) / pr) * (ps + 4 * mm) + 20 * mm
     if k == "number_track": return 45 * mm
+    if k == "mobile": return 55 * mm
     if k == "draw": return it.get("lines", 4) * 9 * mm + 20 * mm
     return 20 * mm
 
@@ -334,6 +378,8 @@ for si, sec in enumerate(plan.get("sections", [])):
             objects(it)
         elif k == "share":
             share(it)
+        elif k == "mobile":
+            mobile(it)
         elif k == "tick_boxes":
             need(10 * mm); x = M + 10 * mm
             for b in it.get("boxes", []):
