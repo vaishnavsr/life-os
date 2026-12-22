@@ -1,0 +1,18 @@
+{
+  "name": "checker",
+  "version": "0.1.0",
+  "description": "Checker, part of Life OS: goes through your Gmail for bills, deadlines, confirmed appointments and emails you haven't answered. Puts what's due and what's booked on your Google Calendar, and keeps a running reply list in a private Google Sheet. Reads PDF bills, skips what's on direct debit, and learns from your corrections. Never sends email and never pays anything.",
+  "author": {
+    "name": "Vash"
+  },
+  "license": "MIT",
+  "keywords": [
+    "gmail",
+    "bills",
+    "reminders",
+    "google calendar",
+    "inbox",
+    "life admin",
+    "life os"
+  ]
+}
