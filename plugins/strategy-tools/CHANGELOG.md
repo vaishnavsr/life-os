@@ -4,6 +4,17 @@ Newest first. Versions follow [Semantic Versioning](https://semver.org/). The fu
 
 ---
 
+## Strategy Tools 0.2.0 (2026-12-22)
+
+### Added
+- **Business concept map** (`business-concept-map` skill, moved from Career OS 0.9.0). A one-page map of how any business works: the business model, the market chart where price and volume settle, and a +/− influence diagram of the forces on each side, on a whiteboard. It pairs with the Value Driver Mapper, which covers the money side.
+- **One-page venture plan** (`one-page-venture-plan` skill, moved from Career OS 0.9.0). Interviews a founder and builds a one-page plan for a new venture: vision, objectives, roadblocks, KPIs, 1 and 3 year targets, and quarterly actions. Also reviews an existing plan each quarter.
+
+### Upgrade notes
+- If you already saved these as personal skills in Claude, remove those copies after updating so you don't have two of each.
+
+---
+
 ## Strategy Tools 0.1.2 (2026-12-14)
 
 ### Added

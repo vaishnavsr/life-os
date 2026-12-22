@@ -19,6 +19,19 @@ It is built for people getting up to speed on an unfamiliar business, with no ba
 
 Every tree is built from first principles and a set of rules (`references/vdt-rules.md`), not copied from the web. Five anonymised worked examples show what a good tree looks like.
 
+## Business Concept Map
+> "Concept map Uber."
+> "What forces drive demand for a toll road operator?"
+
+One page on a whiteboard that answers: what makes this business grow or shrink, and why? It shows the business model, the market chart where price and volume settle, and an influence diagram of the forces on each side, with every arrow marked + or −. It covers the outside forces behind the numbers in a driver tree.
+
+## One-Page Venture Plan
+> "Help me plan my new venture on one page."
+> "Let's do the quarterly review of my venture plan."
+
+Claude interviews you, challenges weak answers, then builds one landscape page: the vision, a strategy grid (objectives, roadblocks, KPIs, 1 and 3 year targets, issues, what to do now) and a quarterly action plan. It reviews the plan with you each quarter.
+
+## Setup
 ### Install
 ```
 /plugin marketplace add vaishnavsr/life-os
@@ -26,6 +39,7 @@ Every tree is built from first principles and a set of rules (`references/vdt-ru
 ```
 
 ### Requirements
+For the Value Driver Mapper:
 - Web access for research (annual reports, regulator data).
 - Python 3. The SVG picture is always made.
 - For PNG and PDF pictures: Chrome or Chromium (or, failing those, rsvg-convert or ImageMagick) on the machine that runs the scripts.

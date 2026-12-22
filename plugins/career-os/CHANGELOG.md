@@ -8,6 +8,16 @@ To update: in Claude, plugins installed from the `vaishnavsr/life-os` marketplac
 
 ---
 
+## Career OS 0.9.1 (2026-12-22)
+
+### Removed
+- `business-concept-map` and `one-page-venture-plan`, added in 0.9.0, now live in **Strategy Tools** 0.2.0. Nothing else changes.
+
+### Upgrade notes
+- To use the two skills, install or update Strategy Tools to 0.2.0.
+
+---
+
 ## Career OS 0.9.0 (2026-12-22)
 
 ### Added

@@ -75,8 +75,6 @@ Life OS splits every life area into three parts. Spend about 80% of your effort 
 | pipeline-status-tracker | Reads email, moves jobs through the pipeline, and adds interviews and prep slots to your calendar |
 | interview-prep | Prepares you for and debriefs each interview, one job at a time, using the interview coach and your own stories |
 | interview-coach | Noam Segal's Interview Coach, bundled with credit (see below) |
-| business-concept-map | Maps how any business works on one page: business model, market chart, and the forces that make it grow or shrink |
-| one-page-venture-plan | Interviews you and builds a one-page plan for a new venture, then reviews it each quarter |
 
 ## Interview prep and debriefs
 Say "prep for my Canva interview", "mock interview for the Xero role" or "debrief my interview". Claude gives the interview coach only that job's research and your most relevant stories. It saves the coaching progress in an "Interview coaching" doc in that job's Drive folder (or a page under the job in Notion), so each job's prep stays separate. For debriefs, chat with Claude, paste a voice-memo transcript, or paste a meeting transcript. Improvements to your stories are offered back to My Experiences, never written without your okay.
@@ -85,7 +83,6 @@ Say "prep for my Canva interview", "mock interview for the Xero role" or "debrie
 The interview coaching is **Interview Coach** by Noam Segal (https://github.com/noamseg/interview-coach-skill), included unmodified under the MIT licence. See `skills/interview-coach/LICENSE` and `UPSTREAM.md`.
 
 ## What's new
-- **0.9.0**: one-page business concept maps and venture plans, when you ask for them.
 - **0.8.3**: cover letters show a point of view without presuming (an outside observation, published facts only).
 - **0.8.2**: a strategy in a nutshell before the role impact; driver tree boxes in plain terms, money in $.
 - **0.8.1**: a role impact hypothesis for every job, used in the cover letter and interview prep.
