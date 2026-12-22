@@ -8,6 +8,17 @@ To update: in Claude, plugins installed from the `vaishnavsr/life-os` marketplac
 
 ---
 
+## Career OS 0.9.0 (2026-12-22)
+
+### Added
+- **Business concept map** (new `business-concept-map` skill). A one-page map of how any business works: the business model, the market chart where price and volume settle, and a +/− influence diagram of the forces on each side, on a whiteboard. Useful for getting up to speed on a company before an interview.
+- **One-page venture plan** (new `one-page-venture-plan` skill). Interviews a founder and builds a one-page plan for a new venture: vision, objectives, roadblocks, KPIs, 1 and 3 year targets, and quarterly actions. Also reviews an existing plan each quarter.
+
+### Upgrade notes
+- Both skills run only when you ask; scheduled runs are unchanged. If you already saved them as personal skills in Claude, remove those copies after updating so you don't have two of each.
+
+---
+
 ## Career OS 0.8.3 (2026-12-14)
 
 ### Changed
