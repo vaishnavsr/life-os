@@ -24,6 +24,17 @@ Compass changes its pages from time to time. If a step below no longer matches w
 ## Semester reports
 - Home page banner "Semester Report Available to View" and the child's **Reports** tab list them. They open as PDFs. Saving one needs a download: ask in a live session; in a scheduled run, list it as waiting. If the parent uploads the PDF to the chat or to the records folder, use that.
 
-## Compass calendar and events
-- The Calendar (top bar) shows school events, pupil-free days and excursions. Read upcoming weeks when building the digest's "Coming up" section and when a notice mentions an event without a full date.
-- The Events page lists excursions with consent and payment. Read them to remind the parent. **Never** give consent or pay: those are the parent's to do.
+## The school calendar
+School events, pupil-free days, excursions and the school's own calendar entries are in Compass's Calendar (top bar, `/Organise/Calendar/`). Many dates appear only here, never in a notice, so read it on every check.
+- **Fast way (read-only):** from a Compass page in the same session, Compass's own calendar page calls
+  `POST /Services/Calendar.svc/GetCalendarEventsByUser?includeEvents=true&includeExams=true&includeVolunteeringEvent=true&ExcludeNonRelevantPd=false&includeClubs=true&includeCompassExams=true`
+  with a JSON body like `{"userId": <parent's Compass user id>, "homePage": true, "startDate": "YYYY-MM-DD", "endDate": "YYYY-MM-DD"}`. It returns `d[]`, each with `title`, `longTitleWithoutTime`, `start`, `finish` (UTC), `allDay`, `activityType`, `activityTypeName`, `location`, `description` and `guid`. Use the **parent's** user ID (from their "User Profile" link): it returns the school calendar plus their children's events.
+  - `activityType` 1 (`StandardClass`) is the child's timetabled classes: ignore.
+  - 2 (`Event`): excursions, swimming programs, celebrations, class parties. Usually relevant.
+  - 5 (`Generic`): includes pupil-free and professional practice days. Relevant when it says pupil free, curriculum day or school closed.
+  - Others (the school calendar, often with no type name): curriculum days, public holidays, orientation sessions, assemblies, school council, information sessions. Keep what a family acts on (see `calendar-rules.md`); skip staff and governance meetings (school council, staff PD) unless the parent asked for them.
+  - Convert `start`/`finish` to the local time zone before use. Record each `guid` in the log so changes and duplicates are caught.
+- **If that call fails** (Compass changes its services from time to time), open the Calendar page, switch to the month or list view, and read the entries with the page-text tool or screenshots.
+
+## Events, consent and payments
+The Events page lists excursions with consent and payment. Read it to remind the parent what's outstanding and by when. **Never** give consent or pay: those are the parent's to do in Compass.
