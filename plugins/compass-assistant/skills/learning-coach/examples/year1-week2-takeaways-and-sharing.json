@@ -1,21 +1,106 @@
-{"child":"Sam","week_of":"Mon 9 Feb 2027 (Grade 1, week 2)","title":"Takeaways and Sharing","theme":"race","track_name":"Pit Lane",
-"note":"About 10 minutes a day, 4 days. Use real Lego bricks first: take them away, then do it on paper. Unofficial home practice, not a school assessment.",
-"sections":[
- {"skill":"Takeaways (subtraction)","icon":"brick","why":"Count them all, cross out the ones that go away, count what's left.",
-  "items":[
-   {"q":"Warm-up: 5 bricks. 2 fall off the table. Cross out 2. How many are left? ____","kind":"objects","count":5,"picture":"brick","colour":"blue","cross_out":2,"show_cross":true},
-   {"q":"There are 9 red bricks. Take away 3. Cross them out. How many are left? ____","kind":"objects","count":9,"picture":"brick","colour":"red"},
-   {"q":"9 take away 3 = ____","kind":"answer"},
-   {"q":"10 strawberries. You eat 4. How many are left? Cross out the ones you ate.","kind":"objects","count":10,"picture":"strawberry"},
-   {"q":"10 - 4 = ____","kind":"answer"}]},
- {"skill":"Takeaways on the track","icon":"car","why":"Start at the number and jump BACK.",
-  "items":[
-   {"q":"The car is on 12. It reverses 4 squares into the pit. Where does it stop? Draw the jumps back.","kind":"number_track","from":0,"to":20,"car_at":12},
-   {"q":"Stretch: 15 - 5 = ____   Can you do it in your head?","kind":"answer"}]},
- {"skill":"Sharing (early division)","icon":"strawberry","why":"Share them out one at a time, like dealing cards, until they're all gone.",
-  "items":[
-   {"q":"Share 12 strawberries onto 3 plates. Draw them on the plates.","kind":"share","count":12,"picture":"strawberry","groups":3,"group_picture":"plate"},
-   {"q":"12 shared between 3 is ____ each.","kind":"answer"},
-   {"q":"Stretch: 10 apples shared between 2 friends. How many each? Draw it.","kind":"draw","lines":3}]}
-],
-"game":"Bowling takeaways: stand up 10 Lego towers or plastic bottles. Roll a ball. Say the number sentence out loud: '10 take away 4 is 6!' Then share snack time: deal crackers onto plates one at a time."}
+{
+ "child": "Sam",
+ "week_of": "Mon 9 Feb 2027 (Grade 1, week 2)",
+ "title": "Takeaways and Sharing",
+ "theme": "race",
+ "track_name": "Pit Lane",
+ "note": "About 10 minutes a day, 4 days. Use real Lego bricks first: take them away, then do it on paper. Unofficial home practice, not a school assessment.",
+ "sections": [
+  {
+   "skill": "Takeaways (subtraction)",
+   "icon": "brick",
+   "why": "Count them all, cross out the ones that go away, count what's left.",
+   "items": [
+    {
+     "q": "Warm-up: 5 bricks. 2 fall off the table. Cross out 2. How many are left? ____",
+     "kind": "objects",
+     "count": 5,
+     "picture": "brick",
+     "colour": "blue",
+     "cross_out": 2,
+     "show_cross": true
+    },
+    {
+     "q": "There are 9 red bricks. Take away 3. Cross them out. How many are left? ____",
+     "kind": "objects",
+     "count": 9,
+     "picture": "brick",
+     "colour": "red"
+    },
+    {
+     "q": "9 take away 3 = ____",
+     "kind": "answer"
+    },
+    {
+     "q": "10 strawberries. You eat 4. How many are left? Cross out the ones you ate.",
+     "kind": "objects",
+     "count": 10,
+     "picture": "strawberry"
+    },
+    {
+     "q": "10 - 4 = ____",
+     "kind": "answer"
+    }
+   ]
+  },
+  {
+   "skill": "Takeaways on the track",
+   "icon": "car",
+   "why": "Start at the number and jump BACK.",
+   "items": [
+    {
+     "q": "The car is on 12. It reverses 4 squares. Where does it stop? Draw the jumps back.",
+     "kind": "number_track",
+     "from": 0,
+     "to": 20,
+     "car_at": 12
+    },
+    {
+     "q": "Stretch: 15 - 5 = ____   Can you do it in your head?",
+     "kind": "answer"
+    }
+   ]
+  },
+  {
+   "skill": "Sharing (early division)",
+   "icon": "strawberry",
+   "why": "Share them out one at a time, like dealing cards, until they're all gone. Everyone should get the same, so nobody is sad.",
+   "items": [
+    {
+     "q": "Ava, Leo and Mia want strawberries. Share these 12 strawberries so each child gets the same. Draw them on the plates.",
+     "kind": "share",
+     "count": 12,
+     "picture": "strawberry",
+     "groups": 3,
+     "group_picture": "child",
+     "names": [
+      "Ava",
+      "Leo",
+      "Mia"
+     ]
+    },
+    {
+     "q": "12 strawberries shared between 3 children is ____ each.",
+     "kind": "answer"
+    },
+    {
+     "q": "Stretch: 10 apples shared between 2 friends. How many each? Draw it.",
+     "kind": "share",
+     "count": 10,
+     "picture": "apple",
+     "groups": 2,
+     "group_picture": "child",
+     "names": [
+      "Sam",
+      "Zoe"
+     ]
+    },
+    {
+     "q": "10 apples shared between 2 friends is ____ each.",
+     "kind": "answer"
+    }
+   ]
+  }
+ ],
+ "game": "Bowling takeaways: stand up 10 Lego towers or plastic bottles. Roll a ball. Say the number sentence out loud: '10 take away 4 is 6!' Then share snack time: deal crackers onto plates one at a time."
+}

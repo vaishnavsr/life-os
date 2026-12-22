@@ -37,6 +37,16 @@ Make story problems about the child's interests (from settings).
 ## Make it look like fun
 Younger children engage far more with a sheet that looks like a game. Use `make_practice_sheet.py`'s visual items: a looped `race_track` (or a `number_track` with a car on it) for counting on and back, `objects` rows of bricks, strawberries or stars to count and cross out for takeaways, `share` piles with plates or cars to share them onto, `ten_frame`s and `tick_boxes` checklists. Pick a `theme` (race, space, garden) from the child's interests, and put the child's own words for things in the sheet: if they call subtraction "takeaways", say "takeaways" (alongside "subtraction" once, so they meet the school word too). Older students get the `plain` theme and fewer pictures.
 
+## Check every sheet before it goes out
+A child takes a sheet literally, so one mismatch spoils the activity. Before saving a sheet, render it (`pdftoppm -r 60 -png sheet.pdf preview`) and look at every page, checking:
+- **Pictures match the question.** If the task is to give something to a picture, the picture mustn't already have it: share wheels onto cars drawn *without* wheels (`car_body`), share food onto plates in front of children (`child`) rather than bare plates, so "share so nobody is sad" makes sense.
+- **Counts match.** The number of pictures drawn equals the number in the question (8 wheels means 8 wheels drawn), and the answer works out exactly (12 shared between 3, not 13).
+- **Words match pictures.** "The red car is on 9" only if a red car is drawn on 9; don't mention a pit, a ball or a colour that isn't there.
+- **The answer is reachable.** A number track or race track includes the landing square.
+- **Layout.** Each question stays on the same page as its pictures; nothing overlaps the text.
+- **Level.** Warm-ups first, then the target items, then one stretch item.
+Fix the plan and rebuild until every check passes.
+
 ## Games and everyday practice
 Board games with number tracks; card games (make 10, snap with sums); shopping with coins; cooking (measuring, halving); counting steps on a walk; reading road signs; Lego builds with a count of bricks by colour. Offer one each week.
 

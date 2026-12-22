@@ -1,5 +1,16 @@
 # Compass Assistant changelog
 
+## 0.4.2 (2026-12-22)
+
+### Fixed
+- Sharing questions no longer contradict their pictures: wheels are shared onto race cars drawn without wheels (`car_body`), and food onto plates in front of children's faces (`child`, with optional names), so "share so nobody is sad" makes sense.
+- Questions stay on the same page as their pictures, section headers stay with their first question, and a car on a number track no longer overlaps the question text.
+
+### Added
+- A pre-send check for every practice sheet: render it, look at every page, and confirm that pictures, counts and words match each question and that every answer is reachable.
+
+---
+
 ## 0.4.1 (2026-12-22)
 
 ### Changed

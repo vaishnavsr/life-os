@@ -20,9 +20,10 @@ Item kinds
   ten_frame       two empty ten frames
   objects         a row of pictures to count or cross out     {"count": 9, "picture": "brick", "colour": "red", "cross_out": 3}
                   (cross_out draws that many faint X guides only if "show_cross": true)
-  share           a pile of pictures and empty groups to share them into   {"count": 12, "picture": "wheel", "groups": 3, "group_picture": "car"}
+  share           a pile of pictures and empty groups to share them into   {"count": 12, "picture": "wheel", "groups": 3, "group_picture": "car_body", "names": ["Ava", "Leo", "Mia"]}
+                  group_picture: plate, child (a face with a plate in front), car_body (a car with NO wheels, top view)
   tick_boxes      a row of tick boxes                {"boxes": ["Capital letter", "Finger spaces", "Full stop"]}
-Pictures: car, wheel, brick, apple, star, strawberry, plate, rocket, flower.
+Pictures: car, car_body (no wheels), child (a face), wheel, brick, apple, star, strawberry, plate, rocket, flower.
 """
 import json, sys, math
 from reportlab.lib.pagesizes import A4
@@ -110,7 +111,29 @@ def pic_flower(x, y, s, fill=None):
     for i in range(5):
         a = i * 2 * math.pi / 5; c.circle(x + s / 2 + s * 0.17 * math.cos(a), y + s * 0.7 + s * 0.17 * math.sin(a), s * 0.13, fill=1, stroke=1)
     c.setFillColor(colors.HexColor("#ffe066")); c.circle(x + s / 2, y + s * 0.7, s * 0.09, fill=1, stroke=1)
-PICS = {"car": pic_car, "wheel": pic_wheel, "brick": pic_brick, "apple": pic_apple, "strawberry": pic_strawberry,
+def pic_car_body(x, y, s, fill=None):
+    """Top-down race car body with NO wheels, so children can draw the wheels on."""
+    fill = fill or T["main"]; w, h = s * 0.42, s * 0.95; x0 = x + (s - w) / 2
+    c.setFillColor(fill); c.setStrokeColor(colors.black); c.setLineWidth(0.8)
+    c.roundRect(x0, y, w, h, w * 0.35, fill=1, stroke=1)                                   # body
+    c.setFillColor(colors.HexColor("#cfe8ff")); c.roundRect(x0 + w * 0.2, y + h * 0.52, w * 0.6, h * 0.16, w * 0.08, fill=1, stroke=1)  # windscreen
+    c.setFillColor(colors.HexColor("#333333")); c.circle(x0 + w / 2, y + h * 0.38, w * 0.18, fill=1, stroke=0)   # driver's helmet
+    c.setFillColor(fill); c.rect(x0 - w * 0.25, y + h * 0.9, w * 1.5, h * 0.07, fill=1, stroke=1)                 # front wing
+    c.rect(x0 - w * 0.2, y - h * 0.03, w * 1.4, h * 0.07, fill=1, stroke=1)                                       # rear wing
+SKIN = ["#f1c27d", "#c68642", "#8d5524", "#ffdbac", "#e0ac69"]
+HAIR = ["#3b2219", "#e6b04a", "#1b1b1b", "#a0522d", "#6d4c41"]
+def pic_child(x, y, s, fill=None, k=0):
+    """A simple smiling child's face."""
+    cx, cy, r = x + s / 2, y + s / 2, s * 0.4
+    c.setStrokeColor(colors.black); c.setLineWidth(0.7)
+    c.setFillColor(colors.HexColor(HAIR[k % len(HAIR)])); c.circle(cx, cy + r * 0.15, r * 1.08, fill=1, stroke=0)   # hair
+    c.setFillColor(colors.HexColor(SKIN[k % len(SKIN)])); c.circle(cx, cy - r * 0.05, r * 0.9, fill=1, stroke=1)    # face
+    c.setFillColor(colors.black)
+    for ex in (-0.32, 0.32): c.circle(cx + ex * r, cy + r * 0.12, r * 0.09, fill=1, stroke=0)                      # eyes
+    c.setFillColor(colors.HexColor("#f4a6a6"))
+    for ex in (-0.5, 0.5): c.circle(cx + ex * r, cy - r * 0.2, r * 0.12, fill=1, stroke=0)                         # cheeks
+    c.setStrokeColor(colors.black); c.setLineWidth(1.1); p = c.beginPath(); p.arc(cx - r * 0.35, cy - r * 0.6, cx + r * 0.35, cy - r * 0.05, 200, 140); c.drawPath(p, stroke=1, fill=0)  # smile
+PICS = {"car": pic_car, "car_body": pic_car_body, "child": pic_child, "wheel": pic_wheel, "brick": pic_brick, "apple": pic_apple, "strawberry": pic_strawberry,
         "star": pic_star, "plate": pic_plate, "rocket": pic_rocket, "flower": pic_flower}
 def pic(name, x, y, s, fill=None):
     PICS.get(name, pic_star)(x, y, s, fill)
@@ -168,7 +191,8 @@ if plan.get("note"): text(plan["note"], 9, colour=T["dark"])
 # ---------- items ----------
 def number_track(a, b, car_at=None):
     global y
-    cells = b - a + 1; cw = min(8.5 * mm, (W - 2 * M - 6 * mm) / cells); need(22 * mm)
+    cells = b - a + 1; cw = min(8.5 * mm, (W - 2 * M - 6 * mm) / cells); need(32 * mm)
+    if car_at is not None: y -= 9 * mm   # room for the car above the track
     for i in range(cells):
         x = M + 4 * mm + i * cw
         c.setFillColor(T["soft"] if i % 2 else colors.white); c.setStrokeColor(T["dark"]); c.rect(x, y - 9 * mm, cw, 9 * mm, fill=1, stroke=1)
@@ -231,21 +255,47 @@ def objects(it):
             c.line(x, yy, x + s, yy + s); c.line(x, yy + s, x + s, yy); c.setDash()
     y -= rows * (s + 4 * mm) + 4 * mm
 
+def block_height(it):
+    """Height a visual item needs, so its question and picture stay on the same page."""
+    k = it.get("kind", "answer")
+    if k == "share":
+        ps = it.get("size", 8) * mm; pr = max(1, int((W - 2 * M - 8 * mm) // (ps + 3 * mm)))
+        return math.ceil(it.get("count", 12) / pr) * (ps + 4 * mm) + (46 if it.get("group_picture") == "child" else 34) * mm + 22 * mm
+    if k == "race_track": return 90 * mm
+    if k == "objects":
+        ps = it.get("size", 11) * mm; pr = max(1, int((W - 2 * M - 8 * mm) // (ps + 3 * mm)))
+        return math.ceil(it.get("count", 6) / pr) * (ps + 4 * mm) + 20 * mm
+    if k == "number_track": return 45 * mm
+    if k == "draw": return it.get("lines", 4) * 9 * mm + 20 * mm
+    return 20 * mm
+
 def share(it):
     global y
+    gp0 = it.get("group_picture", "plate")
+    pile_s = it.get("size", 8) * mm; per_row = max(1, int((W - 2 * M - 8 * mm) // (pile_s + 3 * mm)))
+    gh0 = 46 * mm if gp0 == "child" else 34 * mm
+    need(math.ceil(it.get("count", 12) / per_row) * (pile_s + 4 * mm) + gh0 + 10 * mm)
     objects({"count": it.get("count", 12), "picture": it.get("picture", "wheel"), "size": it.get("size", 8), "colour": it.get("colour")})
-    g = it.get("groups", 3); gw = (W - 2 * M - 6 * mm - (g - 1) * 4 * mm) / g; gh = 30 * mm; need(gh + 4 * mm)
+    g = it.get("groups", 3); gw = (W - 2 * M - 6 * mm - (g - 1) * 4 * mm) / g
+    gh = 46 * mm if it.get("group_picture") == "child" else 34 * mm; need(gh + 4 * mm)
     for k in range(g):
         x = M + 4 * mm + k * (gw + 4 * mm)
         c.setFillColor(T["soft"]); c.setStrokeColor(T["accent"]); c.setLineWidth(1.2); c.roundRect(x, y - gh, gw, gh, 3 * mm, fill=1, stroke=1)
-        gp = it.get("group_picture", "plate")
+        gp = it.get("group_picture", "plate"); names = it.get("names", [])
         if gp == "car": pic_car(x + gw / 2 - 11 * mm, y - gh + 2 * mm, 22 * mm, col(["red", "blue", "green", "purple", "orange"][k % 5]))
+        elif gp == "car_body": pic_car_body(x + gw / 2 - 15 * mm, y - gh + 3 * mm, 30 * mm, col(["red", "blue", "green", "purple", "orange"][k % 5]))
+        elif gp == "child":   # a child's face at the top, their plate below
+            pic_child(x + gw / 2 - 9 * mm, y - 20 * mm, 18 * mm, k=k)
+            pic_plate(x + gw / 2 - 16 * mm, y - gh + 3 * mm, 32 * mm)
         else: pic(gp, x + gw / 2 - 11 * mm, y - gh + 3 * mm, 22 * mm)
+        if k < len(names):
+            c.setFillColor(T["dark"]); c.setFont("Helvetica-Bold", 10); c.drawString(x + 3 * mm, y - 5 * mm, names[k])
     y -= gh + 6 * mm
 
 n = 0
 for si, sec in enumerate(plan.get("sections", [])):
-    need(20 * mm)
+    first = (sec.get("items") or [{}])[0]
+    need(block_height(first) + 22 * mm)   # keep the section header with its first question
     y -= 2 * mm
     band = 9 * mm
     c.setFillColor(T["accent"] if si % 2 else T["main"]); c.roundRect(M, y - band, W - 2 * M, band, 2 * mm, fill=1, stroke=0)
@@ -256,7 +306,7 @@ for si, sec in enumerate(plan.get("sections", [])):
     for it in sec.get("items", []):
         n += 1
         k = it.get("kind", "answer")
-        need(18 * mm)
+        need(block_height(it))
         c.setFillColor(T["main"]); c.circle(M + 3.5 * mm, y - 3.2 * mm, 3.2 * mm, fill=1, stroke=0)
         c.setFillColor(colors.white); c.setFont("Helvetica-Bold", 9); c.drawCentredString(M + 3.5 * mm, y - 4.4 * mm, str(n))
         text(it["q"], 12, indent=9 * mm, gap=4)

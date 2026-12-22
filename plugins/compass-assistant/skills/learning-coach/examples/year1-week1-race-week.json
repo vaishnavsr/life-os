@@ -1,20 +1,88 @@
-{"child":"Sam","week_of":"Mon 2 Feb 2027 (Grade 1, week 1)","title":"Race Week","theme":"race","track_name":"Backyard Grand Prix",
-"note":"About 10 minutes a day, 4 days. Do a little, then stop. Grown-up: start with real Lego or toy cars before the paper. Unofficial home practice, not a school assessment.",
-"sections":[
- {"skill":"Counting on: race to the finish","icon":"car","why":"Start at the BIGGER number and jump forward.",
-  "items":[
-   {"q":"The red car is on 9. It drives 3 more squares. Where does it stop? Draw the jumps.","kind":"race_track","from":0,"to":20,"car_at":9},
-   {"q":"2 + 8 = ____   Which number do you start at? Circle it.","kind":"answer"},
-   {"q":"Lap race: 6 + 5 = ____   Start at 6, count on 5.","kind":"answer"},
-   {"q":"Stretch: The blue car is on 14. It drives back 3. Where is it now?","kind":"answer"}]},
- {"skill":"Share the wheels fairly","icon":"wheel","why":"Every car gets the same number of wheels. Draw them, then write the number sentence.",
-  "items":[
-   {"q":"Share these 8 wheels between 2 cars. Draw the wheels on each car.","kind":"share","count":8,"picture":"wheel","groups":2,"group_picture":"car"},
-   {"q":"8 wheels shared between 2 cars is ____ wheels each.","kind":"answer"}]},
- {"skill":"A sentence about racing","icon":"star","why":"Check your sentence and tick the boxes.",
-  "items":[
-   {"q":"Write one sentence about your favourite race car.","kind":"write","lines":2},
-   {"q":"Check it:","kind":"tick_boxes","boxes":["Capital letter","Finger spaces","Full stop"]}]},
- {"skill":"Your win: ten frames","icon":"star","why":"You're great at this already!","items":[{"q":"Show 15 on the ten frames.","kind":"ten_frame"}]}
-],
-"game":"Lego Grand Prix: make a floor track numbered 0 to 20 with tape. Roll a die, say your square, then count on out loud. First to 20 wins!"}
+{
+ "child": "Sam",
+ "week_of": "Mon 2 Feb 2027 (Grade 1, week 1)",
+ "title": "Race Week",
+ "theme": "race",
+ "track_name": "Backyard Grand Prix",
+ "note": "About 10 minutes a day, 4 days. Do a little, then stop. Grown-up: start with real Lego or toy cars before the paper. Unofficial home practice, not a school assessment.",
+ "sections": [
+  {
+   "skill": "Counting on: race to the finish",
+   "icon": "car",
+   "why": "Start at the BIGGER number and jump forward.",
+   "items": [
+    {
+     "q": "The red car is on 9. It drives 3 more squares. Where does it stop? Draw the jumps.",
+     "kind": "race_track",
+     "from": 0,
+     "to": 20,
+     "car_at": 9
+    },
+    {
+     "q": "2 + 8 = ____   Which number do you start at? Circle it.",
+     "kind": "answer"
+    },
+    {
+     "q": "Lap race: 6 + 5 = ____   Start at 6, count on 5.",
+     "kind": "answer"
+    },
+    {
+     "q": "Stretch: The blue car is on 14. It drives back 3. Where is it now?",
+     "kind": "answer"
+    }
+   ]
+  },
+  {
+   "skill": "Share the wheels fairly",
+   "icon": "wheel",
+   "why": "These race cars have lost their wheels! Share the wheels so every car gets the same number.",
+   "items": [
+    {
+     "q": "Share these 8 wheels between the 2 cars. Draw the wheels on each car.",
+     "kind": "share",
+     "count": 8,
+     "picture": "wheel",
+     "groups": 2,
+     "group_picture": "car_body"
+    },
+    {
+     "q": "8 wheels shared between 2 cars is ____ wheels each.",
+     "kind": "answer"
+    }
+   ]
+  },
+  {
+   "skill": "A sentence about racing",
+   "icon": "star",
+   "why": "Check your sentence and tick the boxes.",
+   "items": [
+    {
+     "q": "Write one sentence about your favourite race car.",
+     "kind": "write",
+     "lines": 2
+    },
+    {
+     "q": "Check it:",
+     "kind": "tick_boxes",
+     "boxes": [
+      "Capital letter",
+      "Finger spaces",
+      "Full stop"
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "Your win: ten frames",
+   "icon": "star",
+   "why": "You're great at this already!",
+   "items": [
+    {
+     "q": "Show 15 on the ten frames.",
+     "kind": "ten_frame"
+    }
+   ]
+  }
+ ],
+ "game": "Lego Grand Prix: make a floor track numbered 0 to 20 with tape. Roll a die, say your square, then count on out loud. First to 20 wins!"
+}
