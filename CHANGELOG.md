@@ -8,6 +8,15 @@ To update: in Claude, plugins installed from the `vaishnavsr/life-os` marketplac
 
 ---
 
+## Compass Assistant 0.4.1 (2026-12-22)
+
+### Changed
+- **Practice sheets look like a game.** Colour themes (race, space, garden, plain), a header picture and star chart, a looped race track with numbered squares and a start/finish line, pictures to count and cross out (bricks, strawberries, apples, stars), sharing piles with plates or cars, tick-box checklists and a game-of-the-week panel.
+- The coach uses the child's own words for things (for example "takeaways" for subtraction), set in `children[].words`.
+- Two example plans: Race Week and Takeaways and Sharing.
+
+---
+
 ## Career OS 0.9.0 (2026-12-22)
 
 ### Added

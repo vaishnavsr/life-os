@@ -28,7 +28,7 @@ It doesn't remove the need for Compass entirely. Payments, excursion consent, in
 > "Mark this." (with a photo of the practice sheet)
 
 ## See an example
-- `skills/learning-coach/examples/practice-plan-foundation-to-year1.json` is a sample weekly plan for a child starting Year 1. Turn it into a printable sheet with `python3 skills/learning-coach/scripts/make_practice_sheet.py <plan.json> sheet.pdf`.
+- `skills/learning-coach/examples/` has two sample weekly plans for a child starting Year 1: "Race Week" (counting on around a race track, sharing wheels between cars) and "Takeaways and Sharing" (subtraction by crossing out bricks and strawberries, counting back on a track, sharing strawberries onto plates). Turn one into a colourful printable sheet with `python3 skills/learning-coach/scripts/make_practice_sheet.py <plan.json> sheet.pdf`.
 - The tracker is a Google Sheet with four tabs: **Skills** (what's being worked on, the curriculum link, the latest school result, the latest practice result, the target and status), **School results** (every rubric criterion and report rating from Compass), **Practice log** (each marked sheet) and **About**. Senior students also get **Assessments** and **Errors** tabs.
 
 ## Recommended: give your child their own email address

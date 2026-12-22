@@ -23,7 +23,7 @@ Ask only for what you can't find yourself, in this order.
 7. **Meeting threshold**: when should the assistant suggest a catch-up with a teacher? Default: only for a result below the expected level, a drop of two or more levels on the same skill, or a teacher comment that raises a concern.
 8. **Video-call links** on calendar events: default none.
 9. **State or territory** of the school (often in the Compass address, for example `-vic`), so the coach uses the right curriculum.
-10. **Coaching** (on by default): a short weekly practice plan with a printable sheet in the Sunday look-ahead. Ask how many minutes a day and days a week suit the family (default 10 minutes, 3 to 5 days), and the child's interests to use in practice examples (for example Lego, cars, animals). Ask if there's any area the child is anxious about, so practice starts gently there.
+10. **Coaching** (on by default): a short weekly practice plan with a printable sheet in the Sunday look-ahead. Ask how many minutes a day and days a week suit the family (default 10 minutes, 3 to 5 days), and the child's interests to use in practice examples (for example Lego, cars, animals). Ask if there's any area the child is anxious about, so practice starts gently there, and whether the child has their own words for things (for example "takeaways" for subtraction).
 11. **Child's timetable calendar** (only with a child address): offer to put the child's daily classes into a calendar of their own, so they (and a smart speaker or display) can see what's on each day without Compass. Classes never go on the parents' calendars.
 
 ## Steps
@@ -51,7 +51,7 @@ Ask only for what you can't find yourself, in this order.
         "master_copy": "child",
         "child_year_folder_id": "", "parent_year_folder_id": "",
         "timetable_calendar_id": "",
-        "interests": ["Lego", "cars"], "gentle_areas": ["maths"],
+        "interests": ["Lego", "cars"], "gentle_areas": ["maths"], "words": {"subtraction": "takeaways"},
         "tracker_sheet_id": ""}
      ],
      "state": "VIC",

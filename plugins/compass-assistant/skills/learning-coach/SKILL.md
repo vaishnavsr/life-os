@@ -29,7 +29,7 @@ For Years 11 and 12, add an **Assessments** tab: subject, assessment (SAC, inter
 2. **Read the curriculum** for that state and year from the official source (`curriculum-sources.md`): for Foundation to Year 10, the achievement standard and content descriptions for each learning area the school reports on; for Years 11 and 12, each subject's study design or syllabus and the dates of the next school assessments and exams (from Compass learning tasks and the school calendar). Quote at most a short line; paraphrase the rest and link the source.
 3. **Pick focus skills** (two or three for younger children; for secondary students, one or two per subject the student wants coaching in) (`practice-design.md`): the lowest rubric results first, especially where the school's recent result or a teacher comment points to a gap, then the next step towards the end-of-year standard. Keep one strength in the mix so practice isn't all about weaknesses. Aim each skill one level higher than it is now, working towards the top of the scale over the year.
 4. **Write the plan** for the week: for each focus skill, what it is in plain words, why now (the result it comes from), and three to five sample exercises at the right level, plus one game or everyday activity (younger children) or one past-paper or exam-style task (older students). Session length follows the stage table in `practice-design.md` unless settings say otherwise. For Years 11 and 12, plan backwards from the next assessment date.
-5. **Make the practice sheet**: a printable PDF (`scripts/make_practice_sheet.py`) with that week's exercises, space to write, and the child's name and date. Save it to the child's `Practice` folder (master copy, then the mirror).
+5. **Make the practice sheet**: a colourful printable PDF (`scripts/make_practice_sheet.py`; see `examples/` and "Make it look like fun" in `practice-design.md`) with that week's exercises, space to write, and the child's name and date. Save it to the child's `Practice` folder (master copy, then the mirror).
 6. **Add the plan to the weekly summary** in a short "This week's practice" section with the sheet's link. Don't send a separate message unless asked.
 
 ## Marking (when a parent sends photos of completed work)
@@ -45,6 +45,6 @@ From the tracker: skills mastered, in focus and next up; school results next to 
 ## Rules
 - Kind, short and playful. Practice should feel like a game more often than a test. If a parent says the child is anxious about an area, lead with confidence-building, easier wins and objects before paper.
 - Never compare the child with other children. Talk about the next step, not about being behind.
-- Use the child's interests from settings in examples and story problems.
+- Use the child's interests from settings in examples and story problems, and the child's own words for things (settings `children[].words`, for example "takeaways" for subtraction).
 - Photos are of the child's work only. If a photo shows the child's face or other people, don't keep it; ask for a photo of the page.
 - Records go only to the family's folders in settings.

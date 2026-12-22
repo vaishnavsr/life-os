@@ -34,6 +34,9 @@ For older students, talk to the student directly in the plan, and agree goals wi
 - **Science and STEAM**: observe something for a minute and write two describing words and one number; build something and say the steps (first, then, last).
 Make story problems about the child's interests (from settings).
 
+## Make it look like fun
+Younger children engage far more with a sheet that looks like a game. Use `make_practice_sheet.py`'s visual items: a looped `race_track` (or a `number_track` with a car on it) for counting on and back, `objects` rows of bricks, strawberries or stars to count and cross out for takeaways, `share` piles with plates or cars to share them onto, `ten_frame`s and `tick_boxes` checklists. Pick a `theme` (race, space, garden) from the child's interests, and put the child's own words for things in the sheet: if they call subtraction "takeaways", say "takeaways" (alongside "subtraction" once, so they meet the school word too). Older students get the `plain` theme and fewer pictures.
+
 ## Games and everyday practice
 Board games with number tracks; card games (make 10, snap with sums); shopping with coins; cooking (measuring, halving); counting steps on a walk; reading road signs; Lego builds with a count of bricks by colour. Offer one each week.
 
