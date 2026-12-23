@@ -8,6 +8,16 @@ To update: in Claude, plugins installed from the `vaishnavsr/life-os` marketplac
 
 ---
 
+## Career OS 0.9.2 (2026-12-23)
+
+### Changed
+- **Every example names its context.** Resumes, cover letters and selection criteria responses now say where each example happened at the start of the sentence or bullet ("In the Navy, I led…", "At AGL, I…"), so no sentence starts with a bare "I led…" that leans on the one before. The drafter checks for this before saving.
+
+### Upgrade notes
+- Nothing to do. Drafts and redrafts from 0.9.2 follow the rule.
+
+---
+
 ## Wealth Tools 0.1.0 (2026-12-22)
 
 ### Added

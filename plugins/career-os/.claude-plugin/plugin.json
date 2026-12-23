@@ -1,6 +1,6 @@
 {
   "name": "career-os",
-  "version": "0.9.1",
+  "version": "0.9.2",
   "description": "Career OS, part of Life OS: builds your experience library from old resumes and story interviews, suggests roles from your job alerts, and for every job you save writes a strategy in a nutshell, a role impact hypothesis and a tailored resume and cover letter. Keeps your application pipeline up to date from your inbox, with a phone board, all in your own Google Drive (or Notion). Organised as Check, Change and Concentrate.",
   "author": {
     "name": "Vash"
