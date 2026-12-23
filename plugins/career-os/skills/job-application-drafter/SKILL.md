@@ -21,6 +21,7 @@ Find "Career OS – Settings" as described in `../career-setup/references/settin
 - **Describe the decision work, not the paperwork.** Never write "wrote board papers" or "prepared executive papers" on its own. Say what the user did to reach the recommendation (laid out the options, weighed payoffs and risks, recommended a path) and what was then decided.
 - **Say what an endorsement led to.** "Endorsed by the GM" isn't enough: add what followed, such as initiatives set up, workstreams assigned, a plan being delivered or a campaign launched, using only what My Experiences supports.
 - Resume bullets are short and plain, with one point each.
+- **Name the context first.** Every sentence or bullet that starts a new example says where it happened (the employer, client or organisation), for example "In the Navy, I led 16 junior sailors…" or "At AGL, I…", so it reads clearly on its own. Never start an example with a bare "I led…" that relies on the sentence before. This applies to resumes, cover letters and selection criteria responses.
 - Never submit an application or contact an employer.
 
 ## Steps
@@ -87,6 +88,7 @@ Find "Career OS – Settings" as described in `../career-setup/references/settin
      - no address line in the cover letter wraps;
      - with the default `hook_style`, every figure in the cover letter is published (no own estimates) and the opening reads as an outside observation, not a diagnosis;
      - no role title, heading or intro line sits alone at the bottom of a page;
+     - **every example names its context**: no sentence or bullet starting a new example begins with a bare "I led…" (see Standing rules);
      - **no orphan words**: no bullet, summary, role intro or cover letter paragraph ends with one or two words alone on its last line. Tighten the wording until every last line is reasonably full;
      - each core capability stays whole on one line, if `capabilities_nowrap` is set;
      - the footer page count reads correctly.
