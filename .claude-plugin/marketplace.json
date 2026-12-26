@@ -34,6 +34,12 @@
       "source": "./plugins/wealth-tools",
       "description": "Wealth Tools: Mortgage Rate Monitor checks your Australian home loans against the market each month: reads lender emails in Gmail, compares verified rates, works out switching costs, and leaves a negotiation email in Gmail Drafts when it's worthwhile. Never sends email or contacts lenders.",
       "version": "0.1.0"
+    },
+    {
+      "name": "storypark-archive",
+      "source": "./plugins/storypark-archive",
+      "description": "Storypark Archive: saves your child's Storypark stories, photos and videos from your own signed-in browser into dated folders in Google Drive, and only fetches what's new after that. Never types passwords, and never posts or changes anything in Storypark.",
+      "version": "0.1.0"
     }
   ]
 }
