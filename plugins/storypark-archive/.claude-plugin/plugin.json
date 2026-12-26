@@ -1,0 +1,19 @@
+{
+  "name": "storypark-archive",
+  "version": "0.1.0",
+  "description": "Storypark Archive, part of Life OS: saves your child's Storypark stories, photos and videos from your own signed-in browser into dated folders in Google Drive, and only fetches what's new after that. Never types passwords, and never posts or changes anything in Storypark.",
+  "author": {
+    "name": "Vash"
+  },
+  "license": "MIT",
+  "keywords": [
+    "storypark",
+    "childcare",
+    "kinder",
+    "photos",
+    "archive",
+    "google drive",
+    "family",
+    "life os"
+  ]
+}
